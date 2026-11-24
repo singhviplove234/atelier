@@ -293,7 +293,7 @@ has(BNX, r"^## 1a\. Is this the authorized session\?", re.M); has(BNX, r"\*\*ign
 has(f"{C}/references/bridge.md", r"0\. \*\*Authorized session first\.\*\*"); has(f"{C}/references/bridge.md", r"Never look for a session by yourself")
 check("`code_url` is stale" not in read(f"{C}/references/bridge.md"), "bridge.md no longer asks for a pasted link after a restart")
 has(f"{C}/skills/pf-setup/SKILL.md", r"2\. \*\*Authorized Code session \(per lane\)\*\*"); has(f"{C}/skills/pf-lanes/SKILL.md", r"SESSION-<name>\.md")
-has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U19")
+has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U20")
 for s_ in ("pf-build", "pf-deploy"): has(f"{C}/skills/{s_}/SKILL.md", r"authorized session \(`session-link\.md`\)")
 for f_ in (SL, BL):
     t_ = read(f_)
@@ -446,7 +446,7 @@ has(f"{C}/skills/pf-plan/SKILL.md", r"\*\*Write `BACKLOG\.json`\*\*"); has(f"{C}
 has(f"{B}/skills/pf-link/SKILL.md", r"6b\. \*\*Switch the activity log on\*\*"); has(f"{B}/skills/pf-link/SKILL.md", r"activity-log\.mjs. unlink"); has(f"{B}/skills/pf-next/SKILL.md", r"## 3a\. Mark the step"); has(f"{B}/skills/pf-next/SKILL.md", r"write `step not marked` in the result and carry on")
 for s_ in ("pf-deploy-from-spec", "pf-harden-from-spec", "pf-pentest-from-spec"):
     has(f"{B}/skills/{s_}/SKILL.md", r"## Step marks")
-has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U19"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
+has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U20"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
 
 # --- guided founder steps
 FS = read(f"{C}/references/founder-steps.md")
@@ -510,7 +510,7 @@ check(AC == read(f"{B}/references/attack-checks.md"), "attack-checks.md identica
 for bad_ in ("child_process", "fetch(", "http", "writeFile", "appendFile", "unlink", "rename", "process.env", "eval("):
     check(bad_ not in SCS, f"sec-check has no {bad_}: read-only, no network")
 rows_ = re.findall(r"^\| ([ABC]\d+) \|", AC, re.M)
-check(rows_ == ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "B6"] + [f"C{i}" for i in range(1, 11)], "attack-checks.md: exactly the twenty sourced rules")
+check(rows_ == ["A1", "A2", "A3", "A4"] + [f"B{i}" for i in range(1, 11)] + [f"C{i}" for i in range(1, 12)], "attack-checks.md: exactly the twenty-five sourced rules")
 for row_ in [l for l in AC.split("\n") if re.match(r"^\| [ABC]\d+ \|", l)]:
     check(row_.count('"') >= 2 and len(row_.split("|")[-2].strip()) > 20, f"attack rule {row_[2:5].strip()} carries its source and a quoted line")
 for out_ in ("timingSafeEqual", "alias"):
@@ -587,5 +587,52 @@ has(f"{B}/skills/pf-next/SKILL.md", r"web-check\.mjs"); has(f"{C}/references/upg
 for n_ in ("sec-check.mjs", "web-check.mjs"):
     check(read(f"{C}/scripts/{n_}") == read(f"{B}/scripts/{n_}"), f"{n_} identical in both plugins")
 check("what a live tracker reads" in read("CHANGELOG.md"), "changelog entry for the port")
+
+# --- the design-match checker and the newer attack rules
+DC = os.path.abspath(f"{C}/scripts/design-check.py"); DCS = read(DC)
+check(DCS == read(f"{B}/scripts/design-check.py"), "design-check.py identical in both plugins")
+for bad_ in ("subprocess", "urllib", "socket", "requests", "open(path, \"w", "os.remove", "os.rename", "eval(", "exec(", "os.environ", "import PIL", "from PIL"):
+    check(bad_ not in DCS, f"design-check has no {bad_}: read-only, no network, standard library only")
+check(len(re.findall(r"\bopen\(", DCS)) == 1 and 'open(path, "rb")' in DCS, "design-check opens files for reading only")
+import zlib as _z, struct as _st
+def png_(path_, w_, h_, fn_, alpha_=False):
+    ch_ = 4 if alpha_ else 3; raw_ = bytearray()
+    for y_ in range(h_):
+        raw_.append(0)
+        for x_ in range(w_):
+            raw_ += bytes(fn_(x_, y_)) + (b"\xff" if alpha_ else b"")
+    def ck_(k_, d_): return _st.pack(">I", len(d_)) + k_ + d_ + _st.pack(">I", _z.crc32(k_ + d_) & 0xffffffff)
+    os.makedirs(os.path.dirname(path_), exist_ok=True)
+    open(path_, "wb").write(b"\x89PNG\r\n\x1a\n" + ck_(b"IHDR", _st.pack(">IIBBBBB", w_, h_, 8, 6 if alpha_ else 2, 0, 0, 0)) + ck_(b"IDAT", _z.compress(bytes(raw_))) + ck_(b"IEND", b""))
+td_ = tempfile.mkdtemp()
+page_ = lambda x_, y_: (20, 90, 80) if y_ < 30 else ((255, 255, 255) if (x_ // 40 + y_ // 40) % 2 else (240, 240, 236))
+png_(f"{td_}/d/same.png", 240, 300, page_); png_(f"{td_}/s/same.png", 240, 300, page_)
+png_(f"{td_}/d/half.png", 240, 300, page_); png_(f"{td_}/s/half.png", 120, 150, lambda x_, y_: page_(x_ * 2, y_ * 2))
+png_(f"{td_}/d/alpha.png", 240, 300, page_, True); png_(f"{td_}/s/alpha.png", 240, 300, page_)
+png_(f"{td_}/d/broken.png", 240, 300, page_); png_(f"{td_}/s/broken.png", 240, 300, lambda x_, y_: (30, 30, 30) if y_ >= 200 else page_(x_, y_))
+png_(f"{td_}/d/long.png", 240, 300, page_); png_(f"{td_}/s/long.png", 240, 420, lambda x_, y_: page_(x_, y_) if y_ < 300 else (255, 255, 255))
+png_(f"{td_}/s/alone.png", 240, 300, page_)
+r_ = subprocess.run([sys.executable, DC, f"{td_}/d", f"{td_}/s", "--json"], capture_output=True, text=True)
+o_ = json.loads(r_.stdout) if r_.stdout.strip().startswith("{") else {}
+by_ = {x_["screen"]: x_ for x_ in o_.get("results", [])}
+check(r_.returncode == 1 and o_.get("compared") == 5, "design-check compares every pair and exits 1 when one says look")
+check(by_.get("same", {}).get("alike") == 100.0 and by_["same"]["verdict"] == "close", "design-check: identical pictures are 100% alike")
+check(by_.get("half", {}).get("verdict") == "close" and by_["half"]["alike"] >= 97, "design-check: the same page at another pixel size is still close")
+check(by_.get("alpha", {}).get("alike") == 100.0, "design-check reads a picture with transparency")
+check(by_.get("broken", {}).get("verdict") == "look" and by_["broken"]["lowest"] == "bottom" and by_["broken"]["alike"] < 75, "design-check: an altered bottom third says look, and says where")
+check(by_.get("long", {}).get("verdict") == "look" and by_["long"]["length_change_pct"] == 40.0 and by_["long"]["alike"] == 100.0, "design-check: a longer page is reported as its own number")
+check(o_.get("no_design_image") == ["alone"], "design-check lists a screen with no design image as by eye")
+for a_ in ([f"{td_}/nope", f"{td_}/s"], [f"{td_}/d"], [f"{td_}/d/same.png", f"{td_}/s"]):
+    r_ = subprocess.run([sys.executable, DC] + a_, capture_output=True, text=True); check(r_.returncode == 2 and "not run" in r_.stdout, "design-check that cannot run says so and exits 2, never 0")
+open(f"{td_}/s/same.png", "wb").write(b"not a picture"); r_ = subprocess.run([sys.executable, DC, f"{td_}/d/same.png", f"{td_}/s/same.png"], capture_output=True, text=True)
+check(r_.returncode == 2 and "not run" in r_.stdout, "design-check: an unreadable picture is never a pass")
+VF_ = read(f"{C}/references/verification.md"); check(VF_ == read(f"{B}/references/verification.md") or "design-check.py" in read(f"{B}/references/verification.md"), "both plugins' verification rules name the checker")
+has(f"{C}/references/verification.md", r"never a number that was not measured"); has(f"{C}/skills/pf-build/SKILL.md", r"design-check\.py"); has(f"{C}/references/upgrade.md", r"^\| U20 \|", re.M)
+AC2_ = read(f"{C}/references/attack-checks.md")
+for n_ in ("B7", "B8", "B9", "B10", "C11"):
+    row_ = [l for l in AC2_.split("\n") if l.startswith(f"| {n_} |")]
+    check(len(row_) == 1 and row_[0].count('"') >= 2 and "opened 24 Nov 2026" in row_[0], f"attack rule {n_} carries a quoted source and the day it was opened")
+check("deleted content must stop being readable" in AC2_ and "a refund by itself" in AC2_, "the rules that could not be confirmed are named as left out, not added")
+has(f"{C}/references/growth.md", r"mainly to carry a link back")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

@@ -39,3 +39,6 @@ So that the live tracker can show what is happening, this plugin logs each step 
 
 ## The web platform checker
 `scripts/web-check.mjs` reads a web project's pages, styles and scripts and fails the build on eleven outdated or harmful patterns: deprecated browser features, pages that stop people zooming, a page with no language set, and a focus outline removed with nothing in its place. It is read-only and makes no network call. The rules and the pages they were written from are in `references/web-checks.md`.
+
+## The design-match checker
+`scripts/design-check.py` compares each built screen with the image of its approved design and says how alike they are, which third of the page differs most and whether the page length changed. It reads two folders of images, uses only Python's standard library, makes no network call and writes nothing. The number guides the reviewer; it does not replace reading the screen.

@@ -160,7 +160,7 @@ if [ "$STAGE" -ge 10 ]; then
   need_grep $P/references/bridge.md 'pf-next'
   need_grep $P/README.md 'pf-next'
   need_grep atelier-builder/README.md 'pf-next'
-  if [ -d atelier-builder/hooks ]; then bad "builder must not ship a hooks module"; else ok "builder ships no hooks module"; fi
+  if [ "$(ls atelier-builder/hooks 2>/dev/null | sort | tr '\n' ' ')" = "activity-log.mjs hooks.json " ]; then ok "builder ships only the read-only activity logger hook"; else bad "builder hooks folder must hold only activity-log.mjs and hooks.json"; fi
 fi
   need_grep atelier-builder/references/targets/vercel.md 'prebuilt'
 

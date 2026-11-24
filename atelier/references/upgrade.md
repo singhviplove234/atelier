@@ -27,10 +27,11 @@ Added in 2.2.0. A project built with an earlier version of the factory keeps wor
 | U17 | Hand-offs go only to the authorized session | every lane that has a `code_url` has a `SESSION-<lane>.md` with `status: linked` (`session-link.md`) | invitations written; the user runs `/pf-link` once in each lane's Code session | account |
 | U18 | The live tracker has something to read | `BACKLOG.json` is in the project folder and passes its check; each lane's checkout has `.pf-activity.json` | write `BACKLOG.json` from the plan and the lane files (`backlog.md`); the user runs `/pf-link` once more in each lane's Code session | state |
 | U19 | The code passes the attack checks | the last build or harden result has `sec-check: pass` (`attack-checks.md`) and, for a web product, `web-check: pass` (`web-checks.md`) | run both checkers read-only, fix each `FAIL` as its own commit through the normal build path | code |
+| U20 | The design check carries a measured number, and the newer attack rules were reviewed | the last build result's design table has an `alike %` column or `design-check: not run` with a reason; the last build or harden result lists B7-B10 (and C11 when Stripe subscriptions are used) | at the next build run `scripts/design-check.py` (`verification.md` F); at the next build or harden review the new rules in `attack-checks.md` | code |
 A capability that an option controls (a status page, infrastructure as code, a canary) is not "missing" on a project that never chose it (`options.md`).
 
 ## The order — safety nets first
-1. **Assess, read-only.** Report U1–U19 with evidence, effort (small / medium / large) and risk. Nothing is changed.
+1. **Assess, read-only.** Report U1–U20 with evidence, effort (small / medium / large) and risk. Nothing is changed.
 2. **The owner picks** by number.
 3. **State and docs** items first (U1–U3, U7, U9, U18): no code risk.
 4. **Then the nets** (U4, U5, U6): so that every later change is checked by them. If e2e written for the current product fails, that is a real bug found — it is reported and fixed as its own build, not hidden inside the upgrade.

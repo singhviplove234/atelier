@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.0 - a measured design check and five more security rules
+- **Design-match checker.** A read-only script compares each built screen with the image of its approved design and reports how alike they are, where they differ most and whether the page length changed. The number goes beside each screen in the design table; it guides the reviewer and never replaces reading the screen.
+- **Five more security rules**, each quoting the page it came from: a password reset that answers the same way for any email, fields only the server may set, other sessions ended after a reset, picture metadata removed on upload, and paid access that follows the subscription's state.
+- **Off-site presence** now names pages made on other sites only to carry a link back as link spam, quoting the search engine's own policy.
+- `/pf-upgrade` gains U20 for existing projects.
+
 ## 2.13.0 - what a live tracker reads, guided owner steps, and three new checks
 - **Activity log and step marks.** The Code plugin now records each step of a linked session by itself: names only, never a command, a prompt, a file's content or a value. It starts nothing and cannot block or fail the work. `/pf-link` switches it on for a checkout and every request checks it is on. This replaces the earlier promise that the Code plugin runs nothing by itself with a narrower one: its one hook is a read-only logger.
 - **Step marks.** Each build, deploy, merge, hardening pass and security test marks which step it is at, in a `PROGRESS-<lane>.json` file. Work given in plain words marks its steps too.
