@@ -29,7 +29,7 @@ The **foundation** (tokens, accessibility, licensed fonts/icons, the non-negotia
 - **Radii & elevation:** 2–3 radii (e.g. 8 / 12 / full); shadows soft and sparing for depth, not decoration.
 - **Components:** Button (primary/secondary/ghost), Card, Input + field states, Nav, Hero, Footer, plus whatever the brief needs — each with hover/focus/active/disabled states and a visible keyboard focus ring.
 - **Icons:** an open set — **Lucide** or **Heroicons** — never Apple SF Symbols on the web (allowed only inside a native Apple app build, where they are licensed; see Mobile apps below).
-- **Motion (baseline):** short, purposeful transitions (~150–250 ms, ease-out); respect `prefers-reduced-motion`; never block interaction.
+- **Motion (baseline):** short, purposeful transitions (~150–250 ms, ease-out); respect `prefers-reduced-motion`; never block interaction. The sourced limits for anything a person operates (how long, leaving shorter than arriving, never a constant speed, which properties may animate) are rules M1-M5 in `interaction-rules.md`; its rules X1-X13 cover how the interface behaves (feedback, undo, errors, target size, defaults).
 - **"Liquid-glass" look (optional, tasteful):** a frosted translucent surface (`backdrop-blur` + translucent bg) may be used for a nav bar or an overlay when the direction wants a premium feel — but sparingly, always with a solid fallback and AA text contrast over it, and it must not break the performance budget (blur is costly) or `prefers-reduced-transparency`.
 
 ## Component sources (shadcn-compatible, free — adapt, don't hand-write plain Tailwind)
@@ -75,7 +75,7 @@ Mostly reuses tools already in the build — this adds taste rules, not new scan
 - Scrubbed/parallax/in-view-video scenes lazy-load their heavy media (in-view or `fetchpriority="low"`, not on first paint), and the **scroll-motion weight budget** in `performance-budget.md` is met (first-visit and full-scroll payload ceilings, no frame > 50 ms during a continuous scroll, no empty rectangle on screen). Overlay/hero elements are positioned with CSS `translate`, not library `x`/`y` stacked on it.
 - The chosen `brief.design_direction` is actually expressed (a `brand` site looks premium/motion-led, a `product` app looks clean and dense) — not every project rendered as the same minimal template.
 - Fonts are self-hosted `Inter` (or the chosen open font), not Apple fonts; icons are the chosen open set — no SF Symbols, no SF Pro/New York files in a **web** repo (a native Apple app build uses the system font/symbols and ships no font files).
-- Spacing and radii come from the scale (no stray values). Report a short design table in `notes:`: tokens-only? · one-h1? · focus states? · reduced-motion? · fonts/icons licensed? — fix any "no" within the simplicity/perf/a11y limits.
+- Spacing and radii come from the scale (no stray values). Report a short design table in `notes:`: tokens-only? · one-h1? · focus states? · reduced-motion? · fonts/icons licensed? · interaction rules (`interaction-rules.md`: the numbers a screen breaks, or ok)? — fix any "no" within the simplicity/perf/a11y limits.
 
 The aim is Apple-grade feel — clear, calm, consistent, premium — using only assets we may freely ship, and never at the cost of speed, accessibility or the other contracts.
 

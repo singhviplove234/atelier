@@ -293,7 +293,7 @@ has(BNX, r"^## 1a\. Is this the authorized session\?", re.M); has(BNX, r"\*\*ign
 has(f"{C}/references/bridge.md", r"0\. \*\*Authorized session first\.\*\*"); has(f"{C}/references/bridge.md", r"Never look for a session by yourself")
 check("`code_url` is stale" not in read(f"{C}/references/bridge.md"), "bridge.md no longer asks for a pasted link after a restart")
 has(f"{C}/skills/pf-setup/SKILL.md", r"2\. \*\*Authorized Code session \(per lane\)\*\*"); has(f"{C}/skills/pf-lanes/SKILL.md", r"SESSION-<name>\.md")
-has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U20")
+has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U21")
 for s_ in ("pf-build", "pf-deploy"): has(f"{C}/skills/{s_}/SKILL.md", r"authorized session \(`session-link\.md`\)")
 for f_ in (SL, BL):
     t_ = read(f_)
@@ -446,7 +446,7 @@ has(f"{C}/skills/pf-plan/SKILL.md", r"\*\*Write `BACKLOG\.json`\*\*"); has(f"{C}
 has(f"{B}/skills/pf-link/SKILL.md", r"6b\. \*\*Switch the activity log on\*\*"); has(f"{B}/skills/pf-link/SKILL.md", r"activity-log\.mjs. unlink"); has(f"{B}/skills/pf-next/SKILL.md", r"## 3a\. Mark the step"); has(f"{B}/skills/pf-next/SKILL.md", r"write `step not marked` in the result and carry on")
 for s_ in ("pf-deploy-from-spec", "pf-harden-from-spec", "pf-pentest-from-spec"):
     has(f"{B}/skills/{s_}/SKILL.md", r"## Step marks")
-has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U20"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
+has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U21"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
 
 # --- guided founder steps
 FS = read(f"{C}/references/founder-steps.md")
@@ -634,5 +634,21 @@ for n_ in ("B7", "B8", "B9", "B10", "C11"):
     check(len(row_) == 1 and row_[0].count('"') >= 2 and "opened 24 Nov 2026" in row_[0], f"attack rule {n_} carries a quoted source and the day it was opened")
 check("deleted content must stop being readable" in AC2_ and "a refund by itself" in AC2_, "the rules that could not be confirmed are named as left out, not added")
 has(f"{C}/references/growth.md", r"mainly to carry a link back")
+
+# --- sourced interaction rules, forum questions, content rules, the listing kit
+IR = read(f"{C}/references/interaction-rules.md")
+check(IR == read(f"{B}/references/interaction-rules.md"), "interaction-rules.md identical in both plugins")
+check(re.findall(r"^\| ([MX]\d+) \|", IR, re.M) == [f"M{i}" for i in range(1, 6)] + [f"X{i}" for i in range(1, 14)], "interaction-rules.md: exactly the eighteen sourced rules")
+for row_ in [l for l in IR.split("\n") if re.match(r"^\| [MX]\d+ \|", l)]:
+    check(row_.count('"') >= 2 and re.search(r"(Nielsen Norman Group|web\.dev|W3C)", row_), f"interaction rule {row_.split('|')[1].strip()} carries a quoted source line")
+for out_ in ("300 milliseconds", "Hick", "Doherty", "squash and stretch", "Zeigarnik"):
+    check(out_ in IR.split("## Left out on purpose")[1] and out_ not in IR.split("## Left out on purpose")[0], f"unverified item is named as left out, not used as a rule: {out_}")
+for f_ in (f"{C}/references/design-standard.md", f"{B}/references/design-standard.md"):
+    has(f_, r"rules M1-M5 in `interaction-rules\.md`"); has(f_, r"interaction rules \(`interaction-rules\.md`")
+for f_ in (f"{C}/references/seo-ai-visibility.md", f"{B}/references/seo-ai-visibility.md"):
+    has(f_, r"The answer is complete where it is given"); has(f_, r"Stay inside the site's own subject")
+has(f"{C}/references/growth.md", r"A second source of real questions"); has(f"{C}/references/growth.md", r"nothing is posted in a forum on the owner's behalf"); has(f"{C}/references/growth.md", r"never described to the owner as a penalty")
+has(f"{C}/references/launch.md", r"^## F\. Listing kit", re.M); has(f"{C}/references/launch.md", r"never runs a bulk submission"); has(f"{C}/references/launch.md", r"No promise is made about ranking")
+has(f"{C}/references/upgrade.md", r"^\| U21 \|", re.M)
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

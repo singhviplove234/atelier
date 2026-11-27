@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.15.0 - sourced interaction rules, real questions from forums, a launch listing kit
+- **Interaction rules.** Eighteen rules for how an interface moves and behaves - how long a movement lasts, leaving shorter than arriving, which properties may animate, feedback, undo, error messages, target size, defaults - each quoting the page it came from. The design table in a build result gains a column for them.
+- **Two more content rules**, from the search engine's own self-check: the answer is complete where it is given, and the site stays inside its own subject.
+- **Growth loop.** Public forums become a second source of real questions; a ranking move after a core update is never described as a penalty.
+- **Launch.** One listing kit reused everywhere and a short list of fitting places, as the owner's own action, with no promise about ranking.
+- `/pf-upgrade` gains U21 for existing projects.
+
 ## 2.14.0 - a measured design check and five more security rules
 - **Design-match checker.** A read-only script compares each built screen with the image of its approved design and reports how alike they are, where they differ most and whether the page length changed. The number goes beside each screen in the design table; it guides the reviewer and never replaces reading the screen.
 - **Five more security rules**, each quoting the page it came from: a password reset that answers the same way for any email, fields only the server may set, other sessions ended after a reset, picture metadata removed on upload, and paid access that follows the subscription's state.

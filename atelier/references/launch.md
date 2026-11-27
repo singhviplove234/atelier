@@ -38,3 +38,12 @@ For the places the owner names — a post, an email to the waitlist, a directory
 A one-page watch list: where errors and uptime show (`monitoring.md`), where sign-ups and the support inbox are, who is watching and when, and the one line that rolls back. After a week, `/pf-feedback` and `/pf-grow` take over.
 
 Record `launch: { checklist, date, waitlist }` — the checklist's location, the launch date the owner sets, and `none` / `on` for the sign-up.
+
+## F. Listing kit and where to list (the owner's own action)
+Prepare **one kit** and reuse it unchanged everywhere, so every place shows the same facts (the entity-consistency rule in `seo-ai-visibility.md` C): the product name, the website, a support address, a tagline, a short and a long description, the category, the price, three to five features, a square logo, a wide banner, three to five screenshots, who made it and when.
+
+Then list the places that fit **this** product - a launch site or two, the review sites its buyers really use, the communities the owner already belongs to - each with its address, whether it is free, and what it asks for. Rules:
+- Listing is the owner's action, one place at a time. Claude prepares the kit and the list; it does not sign up, submit or post for the owner, and it never runs a bulk submission (`growth.md`, off-site presence).
+- A paid boost or featured slot is named as paid and never chosen for the owner.
+- No promise is made about ranking or about appearing in an AI answer. Google's guidance on outbound links (read 24 Nov 2026) asks sites to mark the links their users add, and says links marked that way are generally not followed - so a listing is for being found and described correctly by people, not for its link.
+- Reviews are asked for only from real customers, never written, traded or paid for.
