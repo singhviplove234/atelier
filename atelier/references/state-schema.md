@@ -96,6 +96,7 @@ Flip a gate **only** on one of: `yes`, `approve`, `approved`, `go ahead`. A repl
 | `feedback.*` | Set by `/pf-feedback` (`references/feedback.md`): `last_run`, `report`. Recommend-only |
 | `experiments[]` | One entry per test (`references/experiments.md`): `id` (X1 …), `hypothesis`, `metric`, `start`, `end`, `sample`, `result` |
 | `upgraded.*` | Set by `/pf-upgrade`: `date`, `from` (the version it came from), `items` (the `upgrade.md` numbers done) |
+| `seats.*` | Set by `/pf-seat add` (`seats.md`): `lead` (the seat that holds this file) and `names`. Who owns what lives in `seats/SEATS.md`, not here; only the lead seat writes `factory.json` |
 | `gates.*` | `pending` / `approved` per "Approval words". `gates.build` is approved when **every declared lane** is `ok` and merged |
 | `code_path` | The PM lane's checkout, `<code root>/<slug>` |
 | `pm_lane` | Name of the lane whose seat owns `/pf-merge` and `/pf-deploy` (the first lane in the brief; `solo` on solo projects). A seat identifies itself by the `--lane` it runs with |

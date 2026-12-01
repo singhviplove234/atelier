@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.0 - partner seats
+- **`/pf-seat`: two Cowork conversations can look after one product together** - for example one for the website and one for the shop. Each seat owns named things; anything needed from the other seat is a written hand-off in the shared project folder plus one fixed line typed through the browser, in both directions.
+- **Nine rules** keep it safe: only the owner of a thing changes it, a hand-off is never an approval, the owner's yes is given in the conversation that acts, no secrets in the files, and every seat reads its inbox first so a missed nudge loses nothing.
+- **Atelier builds; it does not run the shop.** Listing and managing a store belong to the store seat, which may run on a different plugin and only has to follow the rules written into the project folder.
+- `/pf-upgrade` gains U22 so an existing project can add seats.
+
 ## 2.16.0 - online stores on Shopify
 - **A new product type, `store`.** Atelier can plan, design, build and ship the theme of a Shopify store: screens designed as sections the owner can reorder, a theme in the platform's own layout, the platform's theme checker as a build gate, and the usual design and web checks.
 - **Connector first, Chrome second.** Store work goes through the Shopify connector when the session has it; only what the connector has no tool for, or refuses, is done in the store's admin in Chrome, one approved step at a time. Money, plans, staff and bank details stay in the owner's own hands.

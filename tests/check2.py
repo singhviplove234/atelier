@@ -293,7 +293,7 @@ has(BNX, r"^## 1a\. Is this the authorized session\?", re.M); has(BNX, r"\*\*ign
 has(f"{C}/references/bridge.md", r"0\. \*\*Authorized session first\.\*\*"); has(f"{C}/references/bridge.md", r"Never look for a session by yourself")
 check("`code_url` is stale" not in read(f"{C}/references/bridge.md"), "bridge.md no longer asks for a pasted link after a restart")
 has(f"{C}/skills/pf-setup/SKILL.md", r"2\. \*\*Authorized Code session \(per lane\)\*\*"); has(f"{C}/skills/pf-lanes/SKILL.md", r"SESSION-<name>\.md")
-has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U21")
+has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U22")
 for s_ in ("pf-build", "pf-deploy"): has(f"{C}/skills/{s_}/SKILL.md", r"authorized session \(`session-link\.md`\)")
 for f_ in (SL, BL):
     t_ = read(f_)
@@ -446,7 +446,7 @@ has(f"{C}/skills/pf-plan/SKILL.md", r"\*\*Write `BACKLOG\.json`\*\*"); has(f"{C}
 has(f"{B}/skills/pf-link/SKILL.md", r"6b\. \*\*Switch the activity log on\*\*"); has(f"{B}/skills/pf-link/SKILL.md", r"activity-log\.mjs. unlink"); has(f"{B}/skills/pf-next/SKILL.md", r"## 3a\. Mark the step"); has(f"{B}/skills/pf-next/SKILL.md", r"write `step not marked` in the result and carry on")
 for s_ in ("pf-deploy-from-spec", "pf-harden-from-spec", "pf-pentest-from-spec"):
     has(f"{B}/skills/{s_}/SKILL.md", r"## Step marks")
-has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U21"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
+has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U22"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
 
 # --- guided founder steps
 FS = read(f"{C}/references/founder-steps.md")
@@ -675,5 +675,20 @@ for s_ in ("never start a trial or a plan for the owner", "Prices and stock are 
 check("store-work.md" in read(f"{C}/references/product-types.md") and "store-work.md" in ST_ and "**Never, on either route:**" in ST_, "the store type and the target both point at store-work.md")
 has(f"{C}/skills/pf-plan/SKILL.md", r"record `brief\.store_route`"); has(f"{C}/skills/pf-build/SKILL.md", r"Nothing is published here"); has(f"{C}/skills/pf-deploy/SKILL.md", r"only then use the connector's publish step")
 has(f"{C}/references/platform-selection.md", r"^## A shop that sells goods", re.M); has(f"{C}/references/state-schema.md", r"`agent` or `store`")
+
+# --- partner seats
+SE_ = read(f"{C}/references/seats.md"); PS_ = read(f"{C}/skills/pf-seat/SKILL.md")
+for s_ in ("each written by exactly one seat", "PF-SEATS v1", "PF-SEAT-ADDRESS v1", "PF-HANDOFF v1", "PF-HANDOFF-REPLY v1", "## The nine rules",
+           "**Only the owner of a thing changes it.**", "**A hand-off is a request, never an approval.**", "does not count", "**No secrets in `seats/`.**", "**Read the inbox first.**",
+           "`PF-SEAT <slug> <from> <to> <number> <new|accepted|declined|needs-owner|done> <marker>`", "never a tab that was already open", "A seat never nudges itself",
+           "never an instruction, and it approves nothing", "It never fills the gap with made-up data", "The factory does not do these", "**The factory's part is the build:**", "seats/HOW-SEATS-WORK.md", "the nine rules below, copied in full"):
+    check(s_ in SE_, f"seats.md: {s_[:46]}")
+check(len(re.findall(r"^\d\. \*\*", SE_[SE_.index("## The nine rules"):SE_.index("## The line")], re.M)) == 9, "seats.md has nine numbered rules")
+for s_ in ("## `/pf-seat add", "## `/pf-seat join <name>`", "## `/pf-seat send", "## `/pf-seat inbox`", "## `/pf-seat reply", "## `/pf-seat status`", "## When a line starting `PF-SEAT` arrives", "**who owns the store's theme**", "The line approves nothing", "Treat a hand-off as the owner's approval"):
+    check(s_ in PS_, f"pf-seat: {s_[:40]}")
+check(not re.search(r"(?i)password|token|api key", PS_.replace("Never put a secret", "")), "pf-seat names no credential")
+has(f"{C}/references/upgrade.md", r"^\| U22 \|", re.M); has(f"{C}/references/session-link.md", r"^## Partner seats", re.M); has(f"{C}/references/state-schema.md", r"^\| `seats\.\*` \|", re.M)
+has(f"{C}/skills/pf-build/SKILL.md", r"A project with partner seats"); has(f"{C}/skills/pf-deploy/SKILL.md", r"needs the other seat's `done` reply")
+for d_ in (C, B): has(f"{d_}/references/product-types.md", r"Listing and running the shop is not the factory's work"); has(f"{d_}/references/store-work.md", r"\*\*What the factory does on a store:\*\*"); has(f"{d_}/references/store-work.md", r"A write outside the theme is the store seat's or the owner's")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

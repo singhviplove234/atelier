@@ -1,5 +1,7 @@
 # Working in a store: the connector first, Chrome second
 
+**What the factory does on a store:** it designs, builds, publishes, maintains, changes and upgrades the storefront theme, and it reads the store to do that well. Everything else on the store - listing, prices, stock, discounts, orders, customers, apps, settings - is run by the store seat or by the owner (`seats.md`), not by the factory.
+
 A Shopify store is worked on in two ways from the Cowork session, always in this order.
 
 1. **The Shopify connector, when the session has it.** Everything it can do is done through it: it works on the store directly, and for a write through its GraphQL tool "The host app will prompt the user for confirmation before executing".
@@ -11,9 +13,9 @@ Facts about the connector below come from its own tool descriptions, read 1 Dec 
 
 ## What goes through the connector
 - **Reading the store** - its plan, currency, country, themes, products, collections, orders and reports. Answers about the store come from a tool call, never from memory.
-- **The catalogue** - products, collections, stock and discounts, once the owner has checked the prepared list (`product-types.md`, Catalogue). Pictures and files from the owner's computer go through the connector's upload step, where "the merchant chooses the file and their browser sends it directly to Shopify's storage".
+- **The catalogue** - products, collections, stock and discounts - belongs to the store seat when the project has one (`seats.md`); the factory then reads it and asks, and does not change it. Pictures and files from the owner's computer go through the connector's upload step, where "the merchant chooses the file and their browser sends it directly to Shopify's storage".
 - **The theme, on the connector route** (below).
-- **Anything else in the admin's data** through the connector's GraphQL tools, after looking the operation up in its schema tool - "Never guess fields".
+- **Anything else the theme work needs to read** in the admin's data, through the connector's GraphQL tools, after looking the operation up in its schema tool - "Never guess fields". A write outside the theme is the store seat's or the owner's.
 - **Before the first theme or GraphQL call, load the connector's own guides** (it lists them) and follow them. They are the connector's instructions for its tools; this file only adds the factory's gates on top.
 
 ## What the connector refuses, and what happens then

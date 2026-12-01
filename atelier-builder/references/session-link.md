@@ -139,5 +139,8 @@ It does so as the **last step** of that work, without being asked.
 - A nudge never merges, deploys or passes a gate by itself. What happens next follows the rules that already apply (the user's yes for a merge, or the project's own `merge_policy`).
 - With `PM-SEAT.md` in place the PM's timed checks on its lanes become a single long backstop.
 
+## Partner seats
+Two Cowork conversations that each own part of one product for its whole life (a website seat and a store seat) use the same idea - a file in the project folder and one fixed line, `PF-SEAT`, typed into a proved page - in both directions. It is between Cowork seats only; a Code session takes no part in it. The contract is `seats.md` in the Cowork plugin; the command is `/pf-seat`.
+
 ## What this does not do
 It is not a message channel: the only things ever typed are the fixed command lines above and the Cowork seat's answer to a question it was asked, into a page that was proved first. The PR event (`handoff.md`) stays as the second signal. It makes sure a line lands in the right place, or nowhere.
