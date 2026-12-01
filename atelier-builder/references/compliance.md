@@ -34,3 +34,10 @@ These points come from the Government of India's own explainer of the DPDP Rules
 - **Penalties are large.** The explainer lists up to ₹250 crore for failing to keep reasonable security safeguards, up to ₹200 crore for not notifying a breach or for breaking the rules on children's data, and up to ₹50 crore for other breaches.
 - **Consent managers** are separate registered companies based in India that let a person give, review and withdraw consent in one place. A product does not need to be one; it may need to work with one.
 Not in this checklist because it was not confirmed from the government source: any fixed number of hours for breach reporting, and the exact date each phase starts. Ask the lawyer for both.
+
+## Tools run through `npx` (added 1 Dec 2026)
+What `npx` does was read on docs.npmjs.com on 1 Dec 2026. When the tool is one of the project's own dependencies, "Package names provided without a specifier will be matched with whatever version exists in the local project." When it is not, the packages "are installed to a folder in the npm cache" - fetched from the registry at that moment, at whatever it serves that day.
+- **A tool the build or deploy runs more than once** (the host's command-line tool, the test runner, the audit and licence tools) is added to the project's dev dependencies at an exact version and committed with the lockfile. `npx <tool>` in a target file then means that locked copy, and every `npx` command in these references is read that way.
+- **A one-time command with nothing to lock yet** (creating the app) names its version, `npx <tool>@<version>`, and the build result records which version ran.
+- **Never pass `--yes` for a tool that is not in the lockfile.** "To prevent security and user-experience problems from mistyping package names, `npx` prompts before installing anything" - that prompt is the check, and a mistyped name is how a look-alike package gets in.
+- A newly added tool is a dependency like any other: the licence and supply-chain rules above apply to it.

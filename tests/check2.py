@@ -700,4 +700,12 @@ check(len(re.findall(r"^\d\. \*\*", SE2_[SE2_.index("## The nine rules"):SE2_.in
 has(f"{C}/references/brand.md", r"^## Borrowing a brand that is already locked", re.M); has(f"{C}/references/brand.md", r"no adjusted shade, no extra colour, no redrawn logo")
 has(f"{C}/skills/pf-design/SKILL.md", r"\*\*A borrowed brand:\*\*"); has(f"{C}/skills/pf-seat/SKILL.md", r"\*\*who designs and builds the store\*\*"); has(f"{C}/references/state-schema.md", r"^\| `brief\.brand_from` \|", re.M)
 
+# --- tools run through npx
+for d_ in (C, B):
+    s_ = read(f"{d_}/references/compliance.md")
+    for p_ in ("## Tools run through `npx` (added 1 Dec 2026)", "read on docs.npmjs.com on 1 Dec 2026", "at an exact version and committed with the lockfile", "`npx <tool>@<version>`", "**Never pass `--yes` for a tool that is not in the lockfile.**"):
+        check(p_ in s_, f"{d_} compliance.md: {p_[:40]}")
+import glob as _g
+check(not any(re.search(r"curl[^\n`]*\|\s*(sh|bash)\b", read(f_)) for f_ in _g.glob(f"{C}/skills/design-md/references/*.md")) if os.path.isdir(f"{C}/skills/design-md") else True, "no design reference quotes a download-and-run command")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

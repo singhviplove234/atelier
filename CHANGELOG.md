@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.18.1 - tools at a locked version
+- **A rule for tools run through `npx`:** a tool the build or deploy uses is added to the project at an exact version first, a one-time command names its version, and the install prompt is never skipped for a tool that is not locked.
+- Two design references no longer quote a download-and-run install command; they describe the element in words.
+- Found by scanning both plugins with a skill security scanner; nothing malicious was reported.
+
 ## 2.18.0 - seats that each build, one brand
 - **Two seats can each lead their own build** - for example an existing website and a store built from scratch beside it - each with its own project, design and gates, neither touching the other's.
 - **One brand, one owner.** A second build borrows the locked brand and uses its colours, type and logo exactly as they are; anything missing is asked for, never invented.
