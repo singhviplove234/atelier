@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.0 - online stores on Shopify
+- **A new product type, `store`.** Atelier can plan, design, build and ship the theme of a Shopify store: screens designed as sections the owner can reorder, a theme in the platform's own layout, the platform's theme checker as a build gate, and the usual design and web checks.
+- **Connector first, Chrome second.** Store work goes through the Shopify connector when the session has it; only what the connector has no tool for, or refuses, is done in the store's admin in Chrome, one approved step at a time. Money, plans, staff and bank details stay in the owner's own hands.
+- **Two theme routes.** By default the theme is edited through the connector with no password needed; a theme that must live in a repository ships through the new `shopify-theme` target. Either way publishing waits for the deploy approval and the theme that was live stays as the way back.
+- The store's plan, payments, taxes, shipping, domain and catalogue stay with the owner; nothing paid is started and no order, price or customer message is touched without a yes for that one action.
+
 ## 2.15.0 - sourced interaction rules, real questions from forums, a launch listing kit
 - **Interaction rules.** Eighteen rules for how an interface moves and behaves - how long a movement lasts, leaving shorter than arriving, which properties may animate, feedback, undo, error messages, target size, defaults - each quoting the page it came from. The design table in a build result gains a column for them.
 - **Two more content rules**, from the search engine's own self-check: the answer is complete where it is given, and the site stays inside its own subject.

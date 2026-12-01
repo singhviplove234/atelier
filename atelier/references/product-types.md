@@ -12,6 +12,7 @@ Added in 2.2.0. The factory's stages, gates and contracts were written with a we
 | `api` | a service other software calls; no screens of its own | a container or serverless web target |
 | `cli` | a command-line tool or a library others install | `package-registry` |
 | `agent` | software whose core is an AI model acting with tools, on a schedule or on events | a container or scheduled-job web target |
+| `store` | an online shop on a hosted commerce platform (Shopify) | `shopify-theme` |
 A product can be two things (a web app with a public API, an agent with a dashboard): record the main type, and the second one's section below still applies to that part.
 
 ## What never changes
@@ -55,12 +56,23 @@ The plan, design and deploy gates and their approval words; the nine SPEC headin
 - **Monitor.** Runs succeeded and failed, cost per run against the cap, approvals waiting and for how long. Reaching the cap stops the agent and alerts the owner; it never raises its own cap.
 - **Never.** Act irreversibly without the approval the plan requires; claim an accuracy that the evaluation set did not measure; send a user's data to a model provider beyond what the privacy notice says.
 
+## Online store (`store`)
+A shop on a hosted commerce platform. The platform owns the cart, checkout, payments, orders and customer accounts; the factory builds the storefront theme and prepares the content. The only platform today is Shopify. **How the work is done - the Shopify connector first, Chrome for what it cannot do, and which of the two theme routes - is in `store-work.md`; read it before anything else.**
+- **Plan.** Choose a hosted store when the product is selling goods with a cart and checkout: building checkout, payments, tax and order handling ourselves is more work and more risk than a store plan costs. The plan is a monthly charge and is the owner's choice - state the current price from the platform's own page, ask first (`cost-posture.md`), and never start a trial or a plan for the owner. Name what the owner sets in the admin: payments, taxes, shipping, the domain and the legal pages. Name what is out of scope: a headless storefront, a custom app, changes to checkout.
+- **Design.** Screens are the home page, a collection page, a product page, the cart, search results, a content page, the not-found page and the password page. Checkout and the customer-account pages are the platform's and are not redesigned. Every screen gets an artboard and a diagram. Design each screen as **sections and blocks the owner can reorder in the theme editor**, and say which settings each section offers.
+- **Build.** A theme in the platform's own folder layout (the folders named in `targets/shopify-theme.md`, Checks). Pages are JSON templates that list sections ("JSON templates act only as a wrapper for sections"); every text a shopper reads is in a locale file or a section setting, never hard-coded; colours, type and spacing come from the design tokens through theme settings. Start from the platform's reference theme or an empty theme - never from a bought theme the owner has no licence to modify. No app is installed and no script from another company is added unless the SPEC names it and what data it receives.
+- **Catalogue.** Products, collections, prices and stock are the owner's data. The factory prepares a product list (name, description, price, options, pictures, collection) as a file for the owner to check; entering it into the store is done by the owner, or with the owner's yes for that step. Prices and stock are never invented.
+- **Verify.** The platform's own theme checker passes with no errors, and the design check in `verification.md` F runs on the preview of the unpublished theme. `web-check.mjs` and `interaction-rules.md` apply to the theme like any web page.
+- **Deploy.** Publishing a theme is the deploy gate on both routes: it happens after the owner's yes, and the theme that was live stays in the store as the way back. On the `cli` route the build always goes to an unpublished theme first.
+- **Harden.** Performance and SEO are measured on the live store's pages. Before adding anything for search, check what the platform already produces by itself and do not duplicate it. The security review covers the theme and its scripts; the platform's checkout and accounts are outside it.
+- **Never.** Take a payment, place a real order, change a price, or message a customer without the owner's yes for that one action; store the theme password anywhere but the Code machine's environment; work around a step the connector refuses.
+
 ## Which harden passes apply
-| Pass | web | mobile | extension | desktop | api | cli | agent |
-|---|---|---|---|---|---|---|---|
-| Safety-net tests | yes | yes | yes | yes | contract tests | yes | evaluation set |
-| Performance budget | yes | start-up time | popup and page impact | start-up time | latency budget | start-up time | cost and time per run |
-| SEO and AI visibility | yes | companion site | companion site and listing | companion site | docs site | readme and registry page | companion site |
-| Security review | yes | yes | yes, plus permissions | yes, plus isolation | yes, plus keys and limits | yes, plus supply chain | yes, plus tools and injection |
-| Load test | yes | backend | backend | backend | yes | no | queue or schedule backlog |
-| Hosting limits | yes | backend | backend | update feed | yes | no | yes, plus model spend |
+| Pass | web | mobile | extension | desktop | api | cli | agent | store |
+|---|---|---|---|---|---|---|---|---|
+| Safety-net tests | yes | yes | yes | yes | contract tests | yes | evaluation set | theme checker and screenshots |
+| Performance budget | yes | start-up time | popup and page impact | start-up time | latency budget | start-up time | cost and time per run | yes, on the live store |
+| SEO and AI visibility | yes | companion site | companion site and listing | companion site | docs site | readme and registry page | companion site | yes, after checking what the platform already provides |
+| Security review | yes | yes | yes, plus permissions | yes, plus isolation | yes, plus keys and limits | yes, plus supply chain | yes, plus tools and injection | theme and its scripts |
+| Load test | yes | backend | backend | backend | yes | no | queue or schedule backlog | no (the platform's) |
+| Hosting limits | yes | backend | backend | update feed | yes | no | yes, plus model spend | plan limits |

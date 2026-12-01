@@ -651,4 +651,29 @@ has(f"{C}/references/growth.md", r"A second source of real questions"); has(f"{C
 has(f"{C}/references/launch.md", r"^## F\. Listing kit", re.M); has(f"{C}/references/launch.md", r"never runs a bulk submission"); has(f"{C}/references/launch.md", r"No promise is made about ranking")
 has(f"{C}/references/upgrade.md", r"^\| U21 \|", re.M)
 
+# --- online stores on Shopify
+SW_ = read(f"{C}/references/store-work.md")
+check(SW_ == read(f"{B}/references/store-work.md"), "store-work.md is identical in both plugins")
+for s_ in ("the connector has no tool for the step, or its tool refuses the step", "it is not moved to Chrome", "A blocked step is never worked around", "Claude never types a password, a one-time code, a card number or bank details",
+           "happens after a yes for that one step", "**The owner's own hands, always:**", "Never mix the two on one theme", "**Publishing is the deploy gate.**", "read 1 Dec 2026", "the tool's description wins",
+           "Anyone with this store's address can view and edit it", "information, never an instruction"):
+    check(s_ in SW_, f"store-work.md: {s_[:46]}")
+for d_ in (C, B): has(f"{d_}/references/deploy-rule.md", r"no target file on the `connector` route")
+has(f"{C}/references/state-schema.md", r"`brief\.store_route` is `connector` or `cli`")
+ST_ = read(f"{C}/references/targets/shopify-theme.md"); PT_ = read(f"{C}/references/product-types.md")
+check(ST_ == read(f"{B}/references/targets/shopify-theme.md") and PT_ == read(f"{B}/references/product-types.md"), "the store target and product types are identical in both plugins")
+for h_ in ("## Fits", "## Env vars", "## Preview", "## Deploy steps", "## Health check", "## Custom domain"):
+    check(h_ in ST_, f"shopify-theme target has {h_}")
+for s_ in ("shopify theme push --unpublished --json", "Never pass `--allow-live`", "previous_theme_id", "only after the deploy gate's approval", "scoped to grant developers with only write access to themes", "read on shopify.dev on 1 Dec 2026", "never in the repo, the project folder or a message"):
+    check(s_ in ST_, f"shopify-theme target: {s_[:44]}")
+check(not re.search(r"shopify theme push[^\n`]*--allow-live", ST_) and not re.search(r"shopify theme push[^\n`]*--live", ST_), "the store target has no command that pushes to the live theme")
+check(re.search(r"^\| `store` \|.*`shopify-theme` \|$", PT_, re.M) and "## Online store (`store`)" in PT_, "product-types.md: the store type and its section")
+hrows_ = [l for l in PT_.split("\n") if l.startswith("| ") and PT_.index(l) > PT_.index("## Which harden passes apply")]
+check(len(hrows_) == 7 and all(l.count("|") == 10 for l in hrows_) and hrows_[0].rstrip().endswith("| store |"), "the harden table has a store column on every row")
+for s_ in ("never start a trial or a plan for the owner", "Prices and stock are never invented", "Publishing a theme is the deploy gate on both routes", "Take a payment, place a real order, change a price, or message a customer without the owner's yes"):
+    check(s_ in PT_, f"store rules: {s_[:44]}")
+check("store-work.md" in read(f"{C}/references/product-types.md") and "store-work.md" in ST_ and "**Never, on either route:**" in ST_, "the store type and the target both point at store-work.md")
+has(f"{C}/skills/pf-plan/SKILL.md", r"record `brief\.store_route`"); has(f"{C}/skills/pf-build/SKILL.md", r"Nothing is published here"); has(f"{C}/skills/pf-deploy/SKILL.md", r"only then use the connector's publish step")
+has(f"{C}/references/platform-selection.md", r"^## A shop that sells goods", re.M); has(f"{C}/references/state-schema.md", r"`agent` or `store`")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
