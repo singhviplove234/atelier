@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.18.0 - seats that each build, one brand
+- **Two seats can each lead their own build** - for example an existing website and a store built from scratch beside it - each with its own project, design and gates, neither touching the other's.
+- **One brand, one owner.** A second build borrows the locked brand and uses its colours, type and logo exactly as they are; anything missing is asked for, never invented.
+- **Any seat can reach any other seat** listed for the product, not only two.
+
 ## 2.17.0 - partner seats
 - **`/pf-seat`: two Cowork conversations can look after one product together** - for example one for the website and one for the shop. Each seat owns named things; anything needed from the other seat is a written hand-off in the shared project folder plus one fixed line typed through the browser, in both directions.
 - **Nine rules** keep it safe: only the owner of a thing changes it, a hand-off is never an approval, the owner's yes is given in the conversation that acts, no secrets in the files, and every seat reads its inbox first so a missed nudge loses nothing.

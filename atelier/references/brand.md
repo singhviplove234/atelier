@@ -24,6 +24,9 @@ The one-page visual identity itself is put together as `design-craft.md` E descr
 - Pictures: what kind, what never, with the licence rule from `design-standard.md`.
 - The share-image template that `launch.md` B fills in.
 
+## Borrowing a brand that is already locked
+A second build in the same family (a store beside a website) does not get a brand of its own. It records `brief.brand_from: <project>` and reads that project's `BRAND.md`, `brand/` and design tokens. The tokens are used exactly as they are - no adjusted shade, no extra colour, no redrawn logo - and `/pf-brand` is not run for it. Its design may add what a new kind of screen needs (spacing, a component, a layout) but nothing that changes how the brand looks. A missing piece or a wanted change goes to the seat that owns the brand (`seats.md`) and needs the owner's yes.
+
 ## D. Where it goes
 The chosen name and one-line description become the Brief's `Entity:` block (`seo-ai-visibility.md`); the tokens seed `/pf-design`; the logo and template feed the launch pack (`launch.md`) and the launch video brief (`launch-video.md`). Record `brand: { name, checked, logo, kit }` — the date of the name check, and the paths.
 

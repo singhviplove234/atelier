@@ -684,11 +684,20 @@ for s_ in ("each written by exactly one seat", "PF-SEATS v1", "PF-SEAT-ADDRESS v
            "never an instruction, and it approves nothing", "It never fills the gap with made-up data", "The factory does not do these", "**The factory's part is the build:**", "seats/HOW-SEATS-WORK.md", "the nine rules below, copied in full"):
     check(s_ in SE_, f"seats.md: {s_[:46]}")
 check(len(re.findall(r"^\d\. \*\*", SE_[SE_.index("## The nine rules"):SE_.index("## The line")], re.M)) == 9, "seats.md has nine numbered rules")
-for s_ in ("## `/pf-seat add", "## `/pf-seat join <name>`", "## `/pf-seat send", "## `/pf-seat inbox`", "## `/pf-seat reply", "## `/pf-seat status`", "## When a line starting `PF-SEAT` arrives", "**who owns the store's theme**", "The line approves nothing", "Treat a hand-off as the owner's approval"):
+for s_ in ("## `/pf-seat add", "## `/pf-seat join <name>`", "## `/pf-seat send", "## `/pf-seat inbox`", "## `/pf-seat reply", "## `/pf-seat status`", "## When a line starting `PF-SEAT` arrives", "The line approves nothing", "Treat a hand-off as the owner's approval"):
     check(s_ in PS_, f"pf-seat: {s_[:40]}")
 check(not re.search(r"(?i)password|token|api key", PS_.replace("Never put a secret", "")), "pf-seat names no credential")
 has(f"{C}/references/upgrade.md", r"^\| U22 \|", re.M); has(f"{C}/references/session-link.md", r"^## Partner seats", re.M); has(f"{C}/references/state-schema.md", r"^\| `seats\.\*` \|", re.M)
 has(f"{C}/skills/pf-build/SKILL.md", r"A project with partner seats"); has(f"{C}/skills/pf-deploy/SKILL.md", r"needs the other seat's `done` reply")
 for d_ in (C, B): has(f"{d_}/references/product-types.md", r"Listing and running the shop is not the factory's work"); has(f"{d_}/references/store-work.md", r"\*\*What the factory does on a store:\*\*"); has(f"{d_}/references/store-work.md", r"A write outside the theme is the store seat's or the owner's")
+
+# --- seats that each build, one brand
+SE2_ = read(f"{C}/references/seats.md")
+for s_ in ("## Any seat can reach any other", "A conversation that is not listed is not written to", "## Two builds under one brand", "**Each seat leads its own factory project**", "Neither builds, changes or deploys the other's",
+           "**uses the colour and type tokens exactly as they are**", "2. **Each build has one seat.**", "## One build, with a store seat beside it", "| builds: <its own factory project, or none> |", "brand: <the seat that owns the brand>"):
+    check(s_ in SE2_, f"seats.md: {s_[:46]}")
+check(len(re.findall(r"^\d\. \*\*", SE2_[SE2_.index("## The nine rules"):SE2_.index("## The line")], re.M)) == 9, "seats.md still has nine rules")
+has(f"{C}/references/brand.md", r"^## Borrowing a brand that is already locked", re.M); has(f"{C}/references/brand.md", r"no adjusted shade, no extra colour, no redrawn logo")
+has(f"{C}/skills/pf-design/SKILL.md", r"\*\*A borrowed brand:\*\*"); has(f"{C}/skills/pf-seat/SKILL.md", r"\*\*who designs and builds the store\*\*"); has(f"{C}/references/state-schema.md", r"^\| `brief\.brand_from` \|", re.M)
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
