@@ -1,0 +1,511 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.13.7
+rules: []
+fingerprints:
+- hash: sha256:b58e76b0773cf8ef3be7e3a5c0dd08caffd1cd328762b0c4c254bd8f828ec150
+  rule_id: RP1
+  file: references/compliance.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:574b51915cc49c91b46c08a72a8d280c7acbc3bf89d8ab04e89bad270b12255b
+  rule_id: RP1
+  file: references/compliance.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e83956b8b1c02a4277776473452416b4682698fc6cf1ef4669c0b9ec1cd038b9
+  rule_id: RP1
+  file: references/compliance.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:bc2359e999292b35005a576618b05bda795a63cd556a12fc204528932d8c3747
+  rule_id: RP1
+  file: references/diagram-render.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:8954a43819495649ddeceb37bf4c55de03c00d5306ff2624b795f568068b483b
+  rule_id: RP1
+  file: references/diagram-render.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:0b330ed8aeaa4943fcbb8918c8143830232355138438adad3dde350d8ea23fe5
+  rule_id: RP1
+  file: references/diagram-render.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:67a1155e092a4e3a2bf79903d088d580f51a25b378b04b0963072a74e9648e79
+  rule_id: RP1
+  file: references/performance-budget.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:cd5de7efa8aa38485ef635790dc95ccc9a2a78d4cf7aa6c82b8d4950bcb4ce72
+  rule_id: RP1
+  file: references/performance-budget.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:0737812f0816d2812c3d3702a84e639fa9baa70df0acad05f145f37ea8c03bc4
+  rule_id: RP1
+  file: references/targets/azure-static-web-apps.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:937fb806a3778abff39db653bd10604fd905ab7e913efb3ce6397f59c5be076f
+  rule_id: RP1
+  file: references/targets/azure-static-web-apps.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:6ebe200c2ff6146f608fb00a17fce1460f068e194b317b89ef556934258a0746
+  rule_id: RP1
+  file: references/targets/cloudflare-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:567b29e010af4a30839a560d300f18b3f0e7d24e931c14231a5e3ac1a2df34d0
+  rule_id: RP1
+  file: references/targets/cloudflare-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:9f6936157e7a380d94df9e32175919b986635ee9ff201a362b341036cacd5fa3
+  rule_id: RP1
+  file: references/targets/cloudflare-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:a20842e5cb23f26f15eb8d5fac857559bd338a2eff350a7a92f9c6da992b2ba2
+  rule_id: RP1
+  file: references/targets/cloudflare-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:a5ea7048676fa215783284934ad2b1033a2f08a9fbacb3e538617c40668b54ef
+  rule_id: RP1
+  file: references/targets/cloudflare-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:24849ea31027777e0581833d08b0ffb46c7bfacfa8ff3d8efbf7a7811e2be01d
+  rule_id: RP1
+  file: references/targets/desktop-release.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:08654416835298de6162a3276c0e020636af27fbc5517c68b6b9ec60340fc3ae
+  rule_id: RP1
+  file: references/targets/desktop-release.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:659b929768e92e1eef91672537182adab5031fdd0940936924bdd11d8c0dec2d
+  rule_id: RP1
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:68cbd85e80a2b69b24df8bdbd49a1696ba9fe67dd2a21745cf67cb0ed8001934
+  rule_id: RP1
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:a7013093078b9f591f5d5f4b6f99778ee43d491be15b14acac5347c59a434b4e
+  rule_id: RP1
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:122d2de51ac67cc785e0d9390324db23e7278cd34b1539fefea5a465fa0c7da5
+  rule_id: RP1
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:98444090df26d040c5c62a0adff51731b6adce2e253fb309777ca35f8a9ee67f
+  rule_id: RP1
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:34e6c6ad214f44c6b4b968d47757207153eb88f4f6eaadb99fc2050e8e6d7410
+  rule_id: RP1
+  file: references/targets/github-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:2f5b729ec74f39aecacf906435b4236830a31fec556d15b514e6f53644a9d76a
+  rule_id: RP1
+  file: references/targets/github-pages.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:dbad8038b659257e9796fb7cccc293084453d817a0bf4e60ad4a1388dbd7f66c
+  rule_id: RP1
+  file: references/targets/netlify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:78d3e80c01ed8f607f64501d8a17f5c380f044be04d1707794298aa515a19706
+  rule_id: RP1
+  file: references/targets/netlify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:5ac768514ce3ff0ed479be665be824070d75bd0c52c3f55a7606252916fb454d
+  rule_id: RP1
+  file: references/targets/netlify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:4895ab12c30efc6e8f7398c48586f04da7feeead5fb3992dd31c2b43aed56e93
+  rule_id: RP1
+  file: references/targets/netlify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:8483e769e99f53248ea0d50c5b1c47425007951595f8ce4b8dc94a28b1571270
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:bf70028ae1572b82db3ed24f42edfe052387135e3d66ab4cf4d93e1e84700d1f
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:60829dd0627f784e735eec5f47db457fc8963b2330d91eb9e3a4b98840b593d8
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:2f9e89b21444bcf28d3a01669cbdd12dfeaf9651c52c7f0f9f3e1a9d6bf1185a
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:80ce6e1d5f6038c1c9e8065f5581225e0aaee0c9b684a1adf7290478c7b27afb
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e566c0515762ebcbde002b41e7032826886906fc2f046c4c7fc91dbc7d37f1fe
+  rule_id: RP1
+  file: references/targets/vercel.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ac463588e94a6239b43499e577c096155b518f2ba83166e351c8e3a9543d8d4c
+  rule_id: RP1
+  file: skills/design-md/references/airtable.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:254b7fdc7f68ecdf97191e50bdd28654ad4f34ed8484d89504e1de505c0ca86b
+  rule_id: RP1
+  file: skills/design-md/references/figma.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:5b93ccc5e23bb4531420acd4d4dcd28f5b02851cb82517aac6c2b26e2577b4db
+  rule_id: RP1
+  file: skills/design-md/references/framer.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:3f4ec8898d321137e7717a4e6ab37d6f4538c1cc0e471ef874d13d7c25cf6fc8
+  rule_id: RP1
+  file: skills/design-md/references/hashicorp.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:c25c7ab69cd20d277dfa23149a9438c1f6ee2dfc07f22f34b5ee341f83c4c6b1
+  rule_id: RP1
+  file: skills/design-md/references/hp.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e3c5c929c0b437cfb08acabf7529a0271246b760754e150690bf24911521c71e
+  rule_id: RP1
+  file: skills/design-md/references/ibm.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ef14fb2a3e610ea5f01f18d849991e4c99417ebf23e51a53f427d14736231a1d
+  rule_id: RP1
+  file: skills/design-md/references/intercom.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:bb25b1c690ebbfd3b234cb18958bfde8a34069da49506955d2d597fa21a0f65d
+  rule_id: RP1
+  file: skills/design-md/references/linear.app.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:1fb3fefb2d74314a5c04c741095440fecbf09e75e41da4169f3c280ac28a2fda
+  rule_id: RP1
+  file: skills/design-md/references/meta.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:552a5c383bfefd9343d69309d5a06ecf302bbbb47e1a8d38e52aa6568af4aec5
+  rule_id: RP1
+  file: skills/design-md/references/minimax.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:eebbca216a80a5ef7a8eb742d62cba043b252df6f7e2bc54b9aaefa728300c02
+  rule_id: RP1
+  file: skills/design-md/references/mintlify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:6e44a91710f5f6015cc88deeddc8e23270adfa527d0e56ed685fe959ab86476c
+  rule_id: RP1
+  file: skills/design-md/references/miro.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:596410e4b354dbe9f46734567042f8ccb3be0363903e9c10050a4eba3de507f3
+  rule_id: RP1
+  file: skills/design-md/references/mistral.ai.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:307304b11daf516db396e86681705981778946646a91258472b10c74a4a9fb8e
+  rule_id: RP1
+  file: skills/design-md/references/mongodb.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:365b93bef1641467c64f632765706aaa675cd5f333b8dc51b04acccabe742e3f
+  rule_id: RP1
+  file: skills/design-md/references/nike.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:f92461f9ff99e9f9a9d04bb4f1bb6238e6478c4bb3fb6850603a5aadf3e5dc99
+  rule_id: RP1
+  file: skills/design-md/references/notion.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:0d662e00116093e2f988d1a2beb73945bfa1c82f6a209a1348a494c1de3073b0
+  rule_id: RP1
+  file: skills/design-md/references/nvidia.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:55afec6b60a5652e8a50f89d6ebe0e53c9686ad9013ebf1a3efa87f99beaf7aa
+  rule_id: RP1
+  file: skills/design-md/references/ollama.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ba263195d8d79959338cf36893cccd6aeabdb52f29709bb181ce536012dc9d78
+  rule_id: RP1
+  file: skills/design-md/references/opencode.ai.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:7bad4f6e90547a4f545610f5595cb925b199ab2db73255d683dd5a4a2b959a56
+  rule_id: RP1
+  file: skills/design-md/references/pinterest.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:285796fd62836277c2a7fd26872a0be77bf035de54414a8af678e27b67a458b3
+  rule_id: RP1
+  file: skills/design-md/references/playstation.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:a49c962da5b82ab242615318fa3241f3c9cf3159b47b3bf811d847a25b8f0b20
+  rule_id: RP1
+  file: skills/design-md/references/posthog.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:4c92204504f2fe980a0a5027bddc1e1c29617fa829b9cbfaf4111afbb1f4bd76
+  rule_id: RP1
+  file: skills/design-md/references/raycast.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e249a6750adc4a30ee414fd6b81a73800bc4aa01773a5b39e246c9946d8247ed
+  rule_id: RP1
+  file: skills/design-md/references/renault.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:a08a132fd81d16993bf53ddd980a110747870601bec46aced776e8f0c792cb70
+  rule_id: RP1
+  file: skills/design-md/references/replicate.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e631b6a438195f083f0a5b25a86afde261d7583dd29de6190448f91fa4353817
+  rule_id: RP1
+  file: skills/design-md/references/resend.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:074bfac6fa0f4184b4da4cf5c67f94ef206718e3954550b77ba5fae49defca43
+  rule_id: RP1
+  file: skills/design-md/references/revolut.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:f25acfd4deb18bb16f54ee1a78ab3484108f3d2b410e2d9845259bf0eac2d3c3
+  rule_id: RP1
+  file: skills/design-md/references/sentry.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ebf71c0f06543a666099b4dc32f9c75290022d2265db2b9c75c7bbb94a424014
+  rule_id: RP1
+  file: skills/design-md/references/shopify.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:4d11ee35838b51db7c04b8df585db032d6639224bb78163ec56480ad6cdf8bff
+  rule_id: RP1
+  file: skills/design-md/references/slack.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e1c9f0d746704970e698b720e8de4f14df891a81462e628c7b2d17b84ac333c7
+  rule_id: RP1
+  file: skills/design-md/references/spacex.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:7efd1a55f534bac5a6b066a2fb90d2fc01a3e4d75189f9dded38c740f296bafc
+  rule_id: RP1
+  file: skills/design-md/references/stripe.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:0561aa35ba050508ef9b18afca3a2a9646387f4be08d9186b584e5cee329b9c7
+  rule_id: RP1
+  file: skills/design-md/references/supabase.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ed0fa372509d982b639e03848f4aa1dbcf8fecf0f429b9cb909be7eee7994068
+  rule_id: RP1
+  file: skills/design-md/references/superhuman.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:1bbbcb2c40f802467d69821ae0af7f69d17c21b64e8214f4e4918727a19e962c
+  rule_id: RP1
+  file: skills/design-md/references/voltagent.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:58c82b0067fc59482dd458bdb6a0343c9e8244a20799ed4c8e288e4e9751cfd2
+  rule_id: RP1
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:454a54cbcf28a99fe924a734de86cb34961a6a707ee07ba65d035a6080079bd4
+  rule_id: RP1
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:e12526c4d89d8fe091ea33db04a8f9003dd1abea79ae60d57123a71f0979e148
+  rule_id: RP1
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:70012629eaf6b45f642621796aaa26cf9add52dbb0fc83929516209d834e19f5
+  rule_id: AS1
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:62c02076903a63bf4ca51db9712f42b0fdc66749057ec1d8468088a0e132eadf
+  rule_id: AR2
+  file: skills/humanizer/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:1977be13e91087cd86309878bbfe87d379eb5f8f86e95357aa511974c21575f4
+  rule_id: AR2
+  file: skills/humanizer/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:8b2451c3a9eb8c3de4da7f5da60655031b11384aa0bcaa753fc483df0f97aa48
+  rule_id: E1
+  file: references/targets/render.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:18fbf1f4319637e2ca2be35407dded978fcb56ba13ee8bbfd0f914f9f44e1547
+  rule_id: EA2
+  file: references/auto-mode.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:1d3100ad5c4f9b4ad3427dde82305d40594368b230cf78484b471bfbedcf4380
+  rule_id: EA2
+  file: references/deploy-rule.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:22b5b1466d1666cb5d2bc3ea81f3bfc6c5e657ddbe19c161d66e69f2512cc1e1
+  rule_id: EA2
+  file: references/feedback.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:b3ef3ab187af6c1174f639eb4afad174b1eae43244cd20f12bd8b5958f13ffc2
+  rule_id: EA2
+  file: references/founder-steps.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:cda4226a6631739ecc6ee53ad06f15d860c1bcc829eb2171b9a44420482c0391
+  rule_id: EA2
+  file: references/saas-blueprint.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:ee87102d34dfaa9a3518edbb4d59656eaccb16eaf876658c1f29ceb05540f444
+  rule_id: EA2
+  file: references/session-link.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:b8bdd6a5c9c951b7a632372b3c844dd1527295b1e056a7e623a7d83d04baefe3
+  rule_id: EA2
+  file: references/session-link.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:3f27906dcb534d518074161f67d3fdbbfb759507aa3cef948304554e94d76783
+  rule_id: EA2
+  file: references/session-link.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:fe07ed2090723f3d77733113c1969618639f2cad59ae45020a5a948628c1d73b
+  rule_id: EA3
+  file: references/session-link.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:8bc055d2c948b4b9bc7658c8b58e9758b547e5341e18b4a257f0279b93a49a9b
+  rule_id: EA3
+  file: skills/design-md/references/airtable.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:2398af761a8c2120bfc710eaefeaed9c2245cfd8e6d337a91b9f8a69cb7b4cc0
+  rule_id: EA2
+  file: skills/design-md/references/sanity.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:36b51b72e43900dc1187a8e4f984d9ad64c081515c39995aa64a5fe67517e901
+  rule_id: EA2
+  file: skills/pf-auto/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:84be204a37c6e8418662bbac2e9151fd247625c281ba1ab4bdce6f301182d82c
+  rule_id: EA2
+  file: skills/pf-deploy/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:5198124cc7558d99e9f481efcd1b634ab46d0d778e847b14316ceb70a329ecdc
+  rule_id: EA2
+  file: skills/pf-deploy/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:544e2f845f66a97a911f602f3bfe262a46062725b85e03705d09164e8985dd83
+  rule_id: EA2
+  file: skills/pf-maintain/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:26f1d5fe110061474751d210ae568d46907ef4b31f82d273970470b5c8f4a09f
+  rule_id: EA2
+  file: skills/pf-maintain/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:60c255d9abdd98f7bd18995d5b0c1a551871ee873835ffb9f2736d4a404b3559
+  rule_id: EA2
+  file: skills/pf-maintain/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:41b00955109b9a82c9ba1d1ed9810e270d13a21e37dd5700fe85524ec9a1aa50
+  rule_id: EA2
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:8f7b48d094c2717639ba808ecb44ee1b83437b2cc9d607ac7fd8e300a880632f
+  rule_id: EA2
+  file: skills/pf-ship/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:571510d978eb90670eb7f48a340e289e6dae51b1d621f36e38ef4e3183da6e87
+  rule_id: EA2
+  file: skills/pf-ship/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:21f8818762d91c5b8996529cfd32a0d707562d64be8200179323885656993387
+  rule_id: MP3
+  file: skills/design-md/references/theverge.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:53e6c96ad3514527456245c38bd7fe9d1ba1c650e60756c0602afeffe985dc57
+  rule_id: PE3
+  file: references/founder-steps.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:2f51ffc6b72b27d0b134b0db38f3826999cdd2a310635266f1209b422287dacf
+  rule_id: PE3
+  file: references/targets/expo-eas.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:5d6aff59f38a54af352d26d0b1231f5a6199eddd7c41e337a91d2f4798205eb1
+  rule_id: PE3
+  file: skills/pf-setup/SKILL.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
+- hash: sha256:bf9644b577eae83ae6549930e7a806828e962e85472eb996c30d326c27633fcf
+  rule_id: YR4
+  file: skills/design-md/references/ibm.md
+  reason: 'Reviewed 1 Dec 2026, by category: keyword matches in documentation and
+    expected tool calls; no malicious behaviour found'
