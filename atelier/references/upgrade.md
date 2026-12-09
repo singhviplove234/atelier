@@ -30,10 +30,11 @@ Added in 2.2.0. A project built with an earlier version of the factory keeps wor
 | U20 | The design check carries a measured number, and the newer attack rules were reviewed | the last build result's design table has an `alike %` column or `design-check: not run` with a reason; the last build or harden result lists B7-B10 (and C11 when Stripe subscriptions are used) | at the next build run `scripts/design-check.py` (`verification.md` F); at the next build or harden review the new rules in `attack-checks.md` | code |
 | U21 | The interface was reviewed against the interaction rules | the last build result's design table has an `interaction rules` column (`interaction-rules.md`) | at the next build review each screen against M1-M5 and X1-X13 and fix what it breaks through the normal build path | design |
 | U22 | Every conversation that works on the product is a named seat | more than one Cowork conversation works on the product and `seats/SEATS.md` lists each of them with what it owns; not applicable when one conversation does everything | the lead runs `/pf-seat add <name>`, the other conversation runs `/pf-seat join <name>` (`seats.md`) | state |
+| U23 | The live site's certificate chain has no P-256 authority key | the last deploy or monitor result has `cert-check: pass` for the live host (`monitoring.md` A4); not applicable with no custom domain | run `scripts/cert-check.mjs` read-only and report a `FAIL` to the owner with the authority's name | account |
 A capability that an option controls (a status page, infrastructure as code, a canary) is not "missing" on a project that never chose it (`options.md`).
 
 ## The order — safety nets first
-1. **Assess, read-only.** Report U1–U22 with evidence, effort (small / medium / large) and risk. Nothing is changed.
+1. **Assess, read-only.** Report U1–U23 with evidence, effort (small / medium / large) and risk. Nothing is changed.
 2. **The owner picks** by number.
 3. **State and docs** items first (U1–U3, U7, U9, U18): no code risk.
 4. **Then the nets** (U4, U5, U6): so that every later change is checked by them. If e2e written for the current product fails, that is a real bug found — it is reported and fixed as its own build, not hidden inside the upgrade.

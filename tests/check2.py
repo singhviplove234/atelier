@@ -293,7 +293,7 @@ has(BNX, r"^## 1a\. Is this the authorized session\?", re.M); has(BNX, r"\*\*ign
 has(f"{C}/references/bridge.md", r"0\. \*\*Authorized session first\.\*\*"); has(f"{C}/references/bridge.md", r"Never look for a session by yourself")
 check("`code_url` is stale" not in read(f"{C}/references/bridge.md"), "bridge.md no longer asks for a pasted link after a restart")
 has(f"{C}/skills/pf-setup/SKILL.md", r"2\. \*\*Authorized Code session \(per lane\)\*\*"); has(f"{C}/skills/pf-lanes/SKILL.md", r"SESSION-<name>\.md")
-has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U22")
+has(f"{C}/references/state-schema.md", r"`lanes\.<name>\.session_key`"); has(f"{C}/references/upgrade.md", r"^\| U17 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U23")
 for s_ in ("pf-build", "pf-deploy"): has(f"{C}/skills/{s_}/SKILL.md", r"authorized session \(`session-link\.md`\)")
 for f_ in (SL, BL):
     t_ = read(f_)
@@ -446,7 +446,7 @@ has(f"{C}/skills/pf-plan/SKILL.md", r"\*\*Write `BACKLOG\.json`\*\*"); has(f"{C}
 has(f"{B}/skills/pf-link/SKILL.md", r"6b\. \*\*Switch the activity log on\*\*"); has(f"{B}/skills/pf-link/SKILL.md", r"activity-log\.mjs. unlink"); has(f"{B}/skills/pf-next/SKILL.md", r"## 3a\. Mark the step"); has(f"{B}/skills/pf-next/SKILL.md", r"write `step not marked` in the result and carry on")
 for s_ in ("pf-deploy-from-spec", "pf-harden-from-spec", "pf-pentest-from-spec"):
     has(f"{B}/skills/{s_}/SKILL.md", r"## Step marks")
-has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U22"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
+has(f"{C}/references/upgrade.md", r"^\| U18 \|", re.M); has(f"{C}/skills/pf-upgrade/SKILL.md", r"U1–U23"); has(f"{B}/README.md", r"its one hook is a read-only activity logger that starts nothing"); hasnt(f"{B}/README.md", r"ships no hooks module")
 
 # --- guided founder steps
 FS = read(f"{C}/references/founder-steps.md")
@@ -707,5 +707,17 @@ for d_ in (C, B):
         check(p_ in s_, f"{d_} compliance.md: {p_[:40]}")
 import glob as _g
 check(not any(re.search(r"curl[^\n`]*\|\s*(sh|bash)\b", read(f_)) for f_ in _g.glob(f"{C}/skills/design-md/references/*.md")) if os.path.isdir(f"{C}/skills/design-md") else True, "no design reference quotes a download-and-run command")
+
+# --- certificate chain check
+CCS_ = read(f"{B}/scripts/cert-check.mjs")
+check(CCS_ == read(f"{C}/scripts/cert-check.mjs"), "cert-check.mjs is identical in both plugins")
+for p_ in ("Chrome intends to stop", "read 9 Dec 2026", "getPeerCertificate(true)", "process.exit(bad ? 1 : unread ? 2 : 0)", "Read-only"):
+    check(p_ in CCS_, f"cert-check.mjs: {p_[:36]}")
+check("rejectUnauthorized: false" not in CCS_ and "writeFile" not in CCS_ and "fetch(" not in CCS_, "cert-check.mjs never turns certificate checking off, writes a file or calls a web address")
+for d_ in (C, B):
+    m_ = read(f"{d_}/references/monitoring.md")
+    for p_ in ("4. **Certificate chain (added 9 Dec 2026).**", "node scripts/cert-check.mjs <host>", "it never changes DNS or certificates by itself", "is not a failure"):
+        check(p_ in m_, f"{d_} monitoring.md: {p_[:40]}")
+has(f"{C}/references/advisor.md", r"`claude --advisor opus` sets the advisor for that session alone"); has(f"{C}/references/upgrade.md", r"^\| U23 \|", re.M)
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

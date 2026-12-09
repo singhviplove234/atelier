@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.19.0 - certificate chain check
+- **`scripts/cert-check.mjs`:** reads a live site's certificate chain and fails when an authority in it uses an ECDSA P-256 key, ahead of Chrome's announced change on 15 March 2027. Read-only; run after a deploy to a custom domain, at monitoring and in maintenance.
+- The advisor page now names the session-only flag, so one project's choice does not change every session on the machine.
+- `/pf-upgrade` gains U23.
+
 ## 2.18.1 - tools at a locked version
 - **A rule for tools run through `npx`:** a tool the build or deploy uses is added to the project at an exact version first, a one-time command names its version, and the install prompt is never skipped for a tool that is not locked.
 - Two design references no longer quote a download-and-run install command; they describe the element in words.

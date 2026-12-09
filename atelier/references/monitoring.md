@@ -12,6 +12,10 @@ Pick the cheapest option that meets the project's real need; recommend the **Azu
    - **Default (Azure-native):** Application Insights captures server exceptions and failed requests automatically.
    - **Better error insight (free):** **Sentry** Developer plan (free — ~5k errors/month) for client + server, with releases and stack traces. Offer it; don't require it.
 3. **Performance / regressions.** p95 latency and error rate over time (App Insights metrics or Sentry performance), so a slow regression is visible, not just a hard outage.
+4. **Certificate chain (added 9 Dec 2026).** A site can be healthy and still be blocked by the browser. Chrome's security team wrote on 3 Dec 2026 (blog.google, read 9 Dec 2026): "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)", and that afterwards Chrome "will display a full-page interstitial" on sites whose certificates chain to such an authority.
+   - **The check:** `node scripts/cert-check.mjs <host>` after every deploy to a custom domain, at `/pf-monitor`, and in each maintenance run. It makes one read-only connection and lists every certificate in the chain with its key type. `FAIL` means an authority in the chain uses a P-256 key.
+   - **On a `FAIL`:** the fix is a new certificate from an authority without a P-256 key, and it belongs to whoever issues the certificate - the host or the domain's certificate provider. Google's wording: operators "should work with their CA or hosting provider to acquire and install a replacement certificate". The factory reports it to the owner with the host's name and the authority's name; it never changes DNS or certificates by itself.
+   - The site's **own** key being P-256 is not a failure; the rule is about the authorities above it. The checker says so in its note.
 
 A `/api/health` route (returns 200 + a tiny JSON of app + DB reachability) is added at build if absent — the checks and the rollback bake window both use it.
 
