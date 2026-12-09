@@ -129,7 +129,7 @@ It does so as the **last step** of that work, without being asked.
 1. Read `PM-SEAT.md`: first line `PF-PM-SEAT v1`, `project` is this project, the link starts with `https://claude.ai/` and holds only letters, digits, `/`, `-`, `_`. This seat is not the PM lane's seat (a seat never nudges itself).
 2. Open `seat_url` in a **new** tab; it must be a Claude conversation with a message box, not a sign-in or error page. Otherwise close the tab and skip.
 3. Type exactly one line, press Enter, close the tab - one attempt, nothing else typed, never a tab that was already open:
-   `PF-LANE <slug> <lane> <done|failed|ready-to-merge|needs-input> <marker>`
+   `PF-LANE <slug> <lane> <done|failed|ready-to-merge|needs-input|moved> <marker>`
 4. Record it in `lanes/<lane>.json` as `pm_notice: "sent <timestamp>"`. If it could not be sent, record `pm_notice: "not sent: <why>"` and say that in one plain line to the user - `The PM seat was not told: <why>. In the PM conversation run /pf-lanes seat.` - so a missing address is seen at once and fixed once.
 
 **The PM seat - when a line starting `PF-LANE` arrives**
@@ -137,6 +137,7 @@ It does so as the **last step** of that work, without being asked.
 - From a reviewing seat the nudge means "read that seat's log or hand-off note": do that, and tell the user what it says. Nothing else changes.
 - Then run `/pf-lanes status`: the lane files and result files decide what happened, not the line. Show the user what changed and what is now ready.
 - A nudge never merges, deploys or passes a gate by itself. What happens next follows the rules that already apply (the user's yes for a merge, or the project's own `merge_policy`).
+- `moved` means the lane's Cowork seat is now a fresh conversation (`handover.md`): read `HANDOVER-<lane>.md` for the new link and say so to the owner. Nothing else changes.
 - With `PM-SEAT.md` in place the PM's timed checks on its lanes become a single long backstop.
 
 ## Partner seats

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.21.0 - retire a long conversation, carry on in a fresh one
+- **`/pf-retire`** works out which seat a conversation is, moves anything that lives only in the chat into the project's files, and writes a hand-over note. It works in a Cowork conversation and in a Claude Code session.
+- **`/pf-new`** in a fresh Cowork conversation finds the note, takes the seat over and reports what is waiting. A fresh Code session still uses `/pf-link`, which now reads the note.
+- **A guard on `/pf-lanes seat`:** it no longer moves the PM's address from another conversation without the owner saying so.
+
 ## 2.20.0 - token budget, and projects with threads
 - **`token-budget.md`:** eight rules that keep sessions short, because most tokens go to a session re-reading its own history. Each new request now starts the Code session with a fresh context; state lives in files, so nothing is lost.
 - **`threads.md`:** what Claude's new projects with threads change for lanes and what they do not. Nothing breaks; a thread hand-off is not offered until it has been tested end to end.

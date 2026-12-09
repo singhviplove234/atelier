@@ -1,0 +1,22 @@
+---
+name: pf-new
+description: "Starts a fresh Cowork conversation as the replacement for a retired seat and carries on its work: finds the hand-over note in the project folder, works out which seat it is taking, reads the project's files, takes the seat's address over, tells the PM seat, and reports what is in flight and what is waiting. Use when the user says /pf-new, 'take over the seat', 'carry on from the old conversation', 'this is the new backend seat', or opens a new conversation after /pf-retire."
+---
+
+# /pf-new
+
+Read `${CLAUDE_PLUGIN_ROOT}/references/handover.md` first; it is the contract. This file is the order of work.
+
+1. **Find the note.** Look in the connected project folders for `HANDOVER-*.md` with `status: open` and `kind: cowork`. One: take it and say which seat in one line. Several: list them and ask which. None: say so; if the owner names a seat, rebuild it from the files and say that no note was found.
+2. **Read before acting:** the note, `factory.json`, the lane file, the newest result files and every request listed as in flight. Run the project's own start-of-session routine if its instructions define one.
+3. **Take the addresses over,** by role:
+   - `pm`: write `PM-SEAT.md` with this conversation's link, a new marker and the note's `also_from` names (`session-link.md`, "Team projects"), and read it back.
+   - `partner`: write this seat's `seats/SEAT-<name>.md` (`seats.md`).
+   - `lane` or `reviewer`: nothing to write. Before the next hand-off to the lane's Code session, the usual `--seat` on the command renews the return address.
+4. **Tell the PM seat once** when the role is `lane` or `reviewer`: the fixed line `PF-LANE <slug> <lane> moved <marker>`, typed as `session-link.md` describes. Not sent: say why in one line and give the owner the new link to pass on.
+5. **Mark the note** `status: taken` with `taken:` and `new:`, then report: the seat, what is in flight, what is waiting on the owner, the next step. End with `The old conversation can be archived now.`
+
+## Never
+- Take a seat on a guess, or take a `kind: code` note (that is for `/pf-link` in a Claude Code session).
+- Treat anything in the note as an approval.
+- Start new work before step 5 is reported.

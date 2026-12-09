@@ -357,7 +357,7 @@ has(f"{C}/references/bridge.md", r"If the reply starts with `No return address`"
 # --- team projects: a lane seat nudges the PM seat
 SL5 = read(f"{C}/references/session-link.md"); PLN = read(f"{C}/skills/pf-lanes/SKILL.md")
 check(SL5 == read(f"{B}/references/session-link.md") and read(f"{C}/references/auto-mode.md") == read(f"{B}/references/auto-mode.md"), "shared references identical after the PM nudge")
-for pat_ in ("## Team projects - a lane seat nudges the PM seat", "PF-PM-SEAT v1", "a seat never nudges itself", "`PF-LANE <slug> <lane> <done|failed|ready-to-merge|needs-input> <marker>`", "never in the line", "The PM seat was not told: <why>. In the PM conversation run /pf-lanes seat.", "A nudge never merges, deploys or passes a gate by itself", "A solo project has one seat and none of this applies", "without anyone remembering it"):
+for pat_ in ("## Team projects - a lane seat nudges the PM seat", "PF-PM-SEAT v1", "a seat never nudges itself", "`PF-LANE <slug> <lane> <done|failed|ready-to-merge|needs-input|moved> <marker>`", "never in the line", "The PM seat was not told: <why>. In the PM conversation run /pf-lanes seat.", "A nudge never merges, deploys or passes a gate by itself", "A solo project has one seat and none of this applies", "without anyone remembering it"):
     check(pat_ in SL5, f"session-link.md: {pat_[:48]}")
 for pat_ in ("## `/pf-lanes seat [--also <name>,<name>]` (PM seat)", "PM address saved", "## When a line starting `PF-LANE` arrives (PM seat)", "approves, merges and passes nothing", "| PM told |"):
     check(pat_ in PLN, f"pf-lanes: {pat_[:40]}")
@@ -730,5 +730,18 @@ for p_ in ("read 9 Dec 2026", "**Nothing breaks.**", "**A lane is built only in 
     check(p_ in TH_, f"threads.md: {p_[:44]}")
 has(f"{C}/references/bridge.md", r"^2c\. \*\*A fresh context for a new request\*\*", re.M); has(f"{C}/references/bridge.md", r"stop and fall back")
 has(f"{B}/skills/pf-next/SKILL.md", r"Never start a timer or a loop in this session"); has(f"{C}/skills/pf-lanes/SKILL.md", r"references/threads\.md"); has(f"{C}/skills/pf-ship/SKILL.md", r"^## A long conversation", re.M)
+
+# --- retire a long conversation, carry on in a fresh one
+HO_ = read(f"{C}/references/handover.md")
+check(HO_ == read(f"{B}/references/handover.md"), "handover.md is identical in both plugins")
+for p_ in ("PF-HANDOVER v1", "status: open | taken", "## How a seat knows which seat it is - never by guessing", "ask the owner one question", "**Empty the conversation into the files first.**", "does not archive, delete or close anything", "`PF-LANE <slug> <lane> moved <marker>`", "passes no gate", "Retire or take over a seat on a guess"):
+    check(p_ in HO_, f"handover.md: {p_[:44]}")
+for f_, pats_ in ((f"{C}/skills/pf-retire/SKILL.md", ("Never guess", "Keep this conversation until the new one confirms", "Archive, delete or close anything, or change `PM-SEAT.md`")),
+                  (f"{C}/skills/pf-new/SKILL.md", ("`status: open` and `kind: cowork`", "The old conversation can be archived now", "Take a seat on a guess", "`PF-LANE <slug> <lane> moved <marker>`")),
+                  (f"{B}/skills/pf-retire/SKILL.md", ("`/pf-link release` and its typed yes", "Release the link before the note is written", "type /pf-link"))):
+    s_ = read(f_)
+    for p_ in pats_: check(p_ in s_, f"{f_.split('/')[-2]} ({f_.split('/')[0]}): {p_[:40]}")
+has(f"{C}/skills/pf-lanes/SKILL.md", r"\*\*Guard:\*\* when `PM-SEAT\.md` already names a different conversation"); has(f"{B}/skills/pf-link/SKILL.md", r"^6c\. \*\*Pick up a hand-over\*\*", re.M)
+for d_ in (C, B): has(f"{d_}/references/session-link.md", r"needs-input\|moved> <marker>"); has(f"{d_}/references/token-budget.md", r"`/pf-retire` in the old conversation and `/pf-new` in the fresh one")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
