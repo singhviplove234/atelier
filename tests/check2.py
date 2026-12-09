@@ -744,4 +744,12 @@ for f_, pats_ in ((f"{C}/skills/pf-retire/SKILL.md", ("Never guess", "Keep this 
 has(f"{C}/skills/pf-lanes/SKILL.md", r"\*\*Guard:\*\* when `PM-SEAT\.md` already names a different conversation"); has(f"{B}/skills/pf-link/SKILL.md", r"^6c\. \*\*Pick up a hand-over\*\*", re.M)
 for d_ in (C, B): has(f"{d_}/references/session-link.md", r"needs-input\|moved> <marker>"); has(f"{d_}/references/token-budget.md", r"`/pf-retire` in the old conversation and `/pf-new` in the fresh one")
 
+# --- the PM seat hands over in full; the project's own list of seat links
+HO2_ = read(f"{C}/references/handover.md")
+check(HO2_ == read(f"{B}/references/handover.md"), "handover.md still identical in both plugins")
+for p_ in ("## Retiring the PM seat", "it goes **last**", "1. **The PM's address.**", "2. **The wake-up.**", "3. **Return addresses of work in flight.**", "never taken as given", "## The project's own list of seat links", "the PM seat only", "A lane seat never edits it", "copied from the note exactly"):
+    check(p_ in HO2_, f"handover.md: {p_[:44]}")
+has(f"{C}/skills/pf-new/SKILL.md", r"subscribe to the pull-request events again"); has(f"{C}/skills/pf-new/SKILL.md", r"type `/pf-link seat <this link> <ref>`")
+has(f"{C}/skills/pf-retire/SKILL.md", r"^4b\. \*\*The PM seat\*\*", re.M); has(f"{C}/skills/pf-lanes/SKILL.md", r"^## Seats that moved", re.M); has(f"{C}/references/state-schema.md", r"^\| `address_list` \|", re.M)
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

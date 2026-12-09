@@ -97,6 +97,7 @@ Flip a gate **only** on one of: `yes`, `approve`, `approved`, `go ahead`. A repl
 | `experiments[]` | One entry per test (`references/experiments.md`): `id` (X1 …), `hypothesis`, `metric`, `start`, `end`, `sample`, `result` |
 | `upgraded.*` | Set by `/pf-upgrade`: `date`, `from` (the version it came from), `items` (the `upgrade.md` numbers done) |
 | `seats.*` | Set by `/pf-seat` (`seats.md`): `lead` and `names` in the project whose folder holds `seats/`; `home` (that project's name) in any other project built by a seat. Who owns what lives in `seats/SEATS.md`, not here; a `factory.json` is written only by the seat that leads that build |
+| `address_list` | Where the project keeps its own list of seat conversation links (`"<file> - <section heading>"`), or `"none"`; set once by the PM seat (`handover.md`) |
 | `brief.brand_from` | The project whose locked brand this build uses unchanged (`brand.md`); empty when the build has its own |
 | `gates.*` | `pending` / `approved` per "Approval words". `gates.build` is approved when **every declared lane** is `ok` and merged |
 | `code_path` | The PM lane's checkout, `<code root>/<slug>` |

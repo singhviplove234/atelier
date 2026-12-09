@@ -45,8 +45,23 @@ In this order, using the conversation's own link (from its session details, or p
 1. **Find the note.** One open note in the connected project folders: take it. Several: list them and ask which one. None: say so, and offer to rebuild the seat from the files if the owner names it.
 2. **Read before acting:** the note, `factory.json`, the lane file, the newest results, and anything listed as in flight. If the project's own instructions define a start-of-session routine, run it.
 3. **Take the addresses over.** The PM seat writes `PM-SEAT.md` afresh with the `also_from` names from the note. A partner seat writes its own `seats/SEAT-<name>.md`. A lane's Cowork seat needs no file of its own: its return address is rewritten by the Code session at the next hand-off.
-4. **Tell the PM seat once** when a lane seat moved, with the fixed line `PF-LANE <slug> <lane> moved <marker>` (`session-link.md`). The PM reads the new link from the note. If the project keeps its own list of conversation links, say so to the owner in one line with the new link.
+4. **Tell the PM seat once** when a lane seat moved, with the fixed line `PF-LANE <slug> <lane> moved <marker>` (`session-link.md`). The PM reads the new link from the note. The PM then updates the project's own list of seat links, when there is one (below).
 5. **Mark the note taken, then report:** which seat this is, what is in flight, what is waiting on the owner, and the next step. End with: the old conversation can be archived now.
+
+## Retiring the PM seat
+The PM seat is retired and replaced the same way, with `/pf-retire` and `/pf-new`, and it goes **last**: lane seats first, so that each of them reports its move to a PM that is still there. Four things belong to the PM's conversation and move with it. `/pf-new` does each one and says so:
+1. **The PM's address.** `PM-SEAT.md` is written afresh with the reviewer names from the note. Lane and reviewing seats read that file each time they nudge, so they find the new PM by themselves.
+2. **The wake-up.** Pull-request events are delivered to the conversation that subscribed, so the fresh PM subscribes again (`/pf-setup handoff`). Until it has, it checks the result files itself.
+3. **Return addresses of work in flight.** A Code session reports to the conversation that started its request. For every lane whose `SEAT-<lane>.md` still names the retired conversation and has a request with no result, the fresh PM types `/pf-link seat <its own link> <ref>` into that lane's authorized Code session (`bridge.md` steps 0 to 2 first). A lane with nothing in flight needs nothing: the next hand-off renews it.
+4. **Its line in the project's own list of seat links** (below), and the lead's `seats/SEAT-<name>.md` when the project has partner seats.
+The approvals the old PM was waiting for are listed in the note under `waiting on the owner`; they are asked again in the fresh conversation, never taken as given.
+
+## The project's own list of seat links
+Some team projects keep their own list of every seat's conversation link - a section of the runbook, a roster file - because their seats also write to each other directly. The factory keeps that list true when a seat moves, without owning it:
+- **Where it is** is recorded once in `factory.json` as `address_list` (`"<file> - <section heading>"`). The PM seat finds it by looking in the project's runbook and team files for a section that lists seats or sessions with their links, shows it to the owner, and records it on a yes. No such list: record `address_list: "none"` and skip the rest.
+- **Who changes it:** the PM seat only, in the way that file is normally changed in this project (its version line, its change note). A lane seat never edits it.
+- **When:** on a `PF-LANE ... moved` line, and at every `/pf-lanes status`, the PM seat compares the list with the hand-over notes that are `taken` and replaces the old link with the note's `new:` link for each seat that moved. On its own hand-over the fresh PM replaces its own line.
+- A link is copied from the note exactly. If a note has no `new:` link, the list is left alone and the owner is told which seat is missing.
 
 ## Never
 - Retire or take over a seat on a guess.

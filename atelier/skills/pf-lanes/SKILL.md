@@ -18,7 +18,7 @@ Lanes are the unit of parallel work. A solo project has one lane, `solo`, create
 Per `${CLAUDE_PLUGIN_ROOT}/references/session-link.md`, "Team projects": write `PM-SEAT.md` in the project folder with this conversation's own link and a new 8-character marker, read it back, and say `PM address saved - lane seats will tell this conversation when they are done`. Only the PM lane's seat runs this. **Guard:** when `PM-SEAT.md` already names a different conversation, do not overwrite it on this command alone - say `This would move the PM seat from another conversation to this one` and go on only if the owner answers that this is the new PM seat. A lane's seat that is being replaced uses `/pf-new`, never this command. Also do it quietly, without being asked, at the start of `add` and `status` when the file is missing or names another conversation.
 
 ## When a line starting `PF-LANE` arrives (PM seat)
-A lane seat is saying "go and look". (`moved`: the lane's seat is a fresh conversation - read `HANDOVER-<lane>.md` and tell the owner the new link; nothing else changes.) Check the project, the lane and the marker against `PM-SEAT.md`; no match: say it was ignored. Match: run `status` below and tell the user what changed. The line itself approves, merges and passes nothing.
+A lane seat is saying "go and look". (`moved`: the lane's seat is a fresh conversation - read `HANDOVER-<lane>.md`, update the project's own list of seat links when it keeps one (`handover.md`), and tell the owner the new link; nothing else changes.) Check the project, the lane and the marker against `PM-SEAT.md`; no match: say it was ignored. Match: run `status` below and tell the user what changed. The line itself approves, merges and passes nothing.
 
 ## `/pf-lanes list`
 Table: lane · branch · session linked? (from `SESSION-<lane>.md`) · code_url set? · status.
@@ -40,3 +40,6 @@ Only when its status is `idle` or `merged`; otherwise refuse with the reason.
 
 ## Projects with threads
 Claude's new version of projects starts a thread for each piece of work. What that changes for lanes, what it does not, and why a factory project is not upgraded yet: `${CLAUDE_PLUGIN_ROOT}/references/threads.md`.
+
+## Seats that moved
+At every `status`, look for hand-over notes that are `taken` and make sure the project's own list of seat links carries each note's `new:` link (`${CLAUDE_PLUGIN_ROOT}/references/handover.md`, "The project's own list of seat links"). The first time, find that list and record where it is as `address_list`.

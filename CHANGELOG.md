@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.21.1 - the PM seat hands over in full
+- Retiring and replacing the PM seat now moves everything that belonged to its conversation: its address, the pull-request wake-up, the return addresses of work in flight, and its line in the project's own list of seat links.
+- When any seat moves, the PM keeps the project's own list of seat links true, in the way that file is normally changed.
+
 ## 2.21.0 - retire a long conversation, carry on in a fresh one
 - **`/pf-retire`** works out which seat a conversation is, moves anything that lives only in the chat into the project's files, and writes a hand-over note. It works in a Cowork conversation and in a Claude Code session.
 - **`/pf-new`** in a fresh Cowork conversation finds the note, takes the seat over and reports what is waiting. A fresh Code session still uses `/pf-link`, which now reads the note.
