@@ -78,3 +78,6 @@ Finish within the spec whenever you can — don't stop for a choice the SPEC/RUN
 **Tell the Cowork seat.** Run `/pf-link notify <done|failed|needs-input>` as the last step - it follows "The notice" in `${CLAUDE_PLUGIN_ROOT}/references/session-link.md` (a new tab on the seat file's link, the page check, the one `PF-NOTICE` line ending in the seat file's `marker`, close the tab; one attempt, nothing else typed). Do the same when you stop for a question, after `NEEDS-INPUT-<lane>.md` is written. If it cannot be sent, say `notice not sent: <why>` as the first line of your reply - never skip it silently.
 
 "Result written — Cowork has been told (or will be woken by the PR event)."
+
+## Keeping the session small (`references/token-budget.md`)
+Each request stands alone: read the request, the spec and the last result from their files, never from what an earlier request left in this conversation. Run test and build commands with their quiet options and show only the part that failed; a long report goes to a file. Never start a timer or a loop in this session. Do not change the model or the effort level part-way through a request.

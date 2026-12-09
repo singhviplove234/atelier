@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.0 - token budget, and projects with threads
+- **`token-budget.md`:** eight rules that keep sessions short, because most tokens go to a session re-reading its own history. Each new request now starts the Code session with a fresh context; state lives in files, so nothing is lost.
+- **`threads.md`:** what Claude's new projects with threads change for lanes and what they do not. Nothing breaks; a thread hand-off is not offered until it has been tested end to end.
+
 ## 2.19.0 - certificate chain check
 - **`scripts/cert-check.mjs`:** reads a live site's certificate chain and fails when an authority in it uses an ECDSA P-256 key, ahead of Chrome's announced change on 15 March 2027. Read-only; run after a deploy to a custom domain, at monitoring and in maintenance.
 - The advisor page now names the session-only flag, so one project's choice does not change every session on the machine.

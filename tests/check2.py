@@ -720,4 +720,15 @@ for d_ in (C, B):
         check(p_ in m_, f"{d_} monitoring.md: {p_[:40]}")
 has(f"{C}/references/advisor.md", r"`claude --advisor opus` sets the advisor for that session alone"); has(f"{C}/references/upgrade.md", r"^\| U23 \|", re.M)
 
+# --- token budget, and projects with threads
+TB_ = read(f"{C}/references/token-budget.md"); TH_ = read(f"{C}/references/threads.md")
+check(TB_ == read(f"{B}/references/token-budget.md"), "token-budget.md is identical in both plugins")
+for p_ in ("read 9 Dec 2026", "sends your full conversation with every request", "1. **One request, one fresh context.**", "3. **No timers in a working session.**", "6. **A conversation is replaceable; the files are not.**", "8. **Measure, do not guess.**", "A gate is never traded for a saving"):
+    check(p_ in TB_, f"token-budget.md: {p_[:44]}")
+check(len(re.findall(r"^\d\. \*\*", TB_, re.M)) == 8, "token-budget.md has eight rules")
+for p_ in ("read 9 Dec 2026", "**Nothing breaks.**", "**A lane is built only in a local thread.**", "**A thread's report is a notice, never a result.**", "## Not yet supported", "Do not upgrade a factory project"):
+    check(p_ in TH_, f"threads.md: {p_[:44]}")
+has(f"{C}/references/bridge.md", r"^2c\. \*\*A fresh context for a new request\*\*", re.M); has(f"{C}/references/bridge.md", r"stop and fall back")
+has(f"{B}/skills/pf-next/SKILL.md", r"Never start a timer or a loop in this session"); has(f"{C}/skills/pf-lanes/SKILL.md", r"references/threads\.md"); has(f"{C}/skills/pf-ship/SKILL.md", r"^## A long conversation", re.M)
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

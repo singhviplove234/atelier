@@ -37,3 +37,6 @@ Only when its status is `idle` or `merged`; otherwise refuse with the reason.
 
 ## Backlog (`backlog.md`)
 `/pf-lanes status` folds each lane's `tasks:` (from `lanes/<lane>.json`) into `BACKLOG.json` before it reports, and `/pf-lanes add` gives a new lane's first piece of work a task. Only the PM seat writes `BACKLOG.json`; a lane seat writes its changes under `tasks:` in its own `lanes/<lane>.json`. Run the check before every save (`backlog.md`, "The check").
+
+## Projects with threads
+Claude's new version of projects starts a thread for each piece of work. What that changes for lanes, what it does not, and why a factory project is not upgraded yet: `${CLAUDE_PLUGIN_ROOT}/references/threads.md`.

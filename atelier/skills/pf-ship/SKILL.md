@@ -53,3 +53,6 @@ pf-ship advances on its own **only** past a stage that passed its gate; it never
 
 ## Founder-only steps
 Any step here that only the owner can do is guided page by page, with the non-secret values filled in and each step watched (`founder-steps.md`).
+
+## A long conversation
+The project's state is in its files, not in this conversation (`${CLAUDE_PLUGIN_ROOT}/references/token-budget.md` rule 6). When this conversation has grown long, say so once and offer the owner a new one in the same project: `/pf-ship <slug>` there picks up at the same stage.
