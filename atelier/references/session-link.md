@@ -15,6 +15,7 @@ status: invited | linked | released
 session_id: <id, or unknown>    <- written by the Code session; `unknown` when the session cannot read its own id
 title: <the title the session shows, exactly>
 remote: on | unknown
+model: <the model this session runs on, as it reports it>   <- written at every /pf-link (`models.md`)
 link_key: <8 letters and digits, new at every /pf-link>
 linked: <timestamp>
 confirmed: <code> <timestamp>   <- written only by `/pf-link confirm`
@@ -28,7 +29,7 @@ previous: <session ids this file named before, newest first, or none>
 ## `/pf-link` - run by the user in the Code session, with nothing after it
 Run it once in a new session, and again **as the first message after any restart** (a session that is reopened does not reliably turn Remote Control back on by itself). It:
 1. **Finds out who it is.** Looks for a session tool among its tools, including ones that must be loaded first (search for "session" and "remote control") - for example a "get session" tool asked for `self` - and reads its own id and title. When no such tool exists, the id is `unknown`; that is allowed, and the steps below still work.
-2. **Finds its project and lane, never by guessing.** In this order: a `SESSION-*.md` under the watch dir that already carries this session's id (a re-link); the project and lane given after the command, if any; the lane whose `code_path` in exactly one project's `factory.json` is this session's working folder; exactly one file with `status: invited` across all projects. Several invited files -> list them numbered and ask which (several lanes of one project may be picked together). None -> say "ask the Cowork seat to run /pf-setup for this project first" and stop. It never creates a project folder.
+2. **Finds its project and lane, never by guessing.** In this order: a `SESSION-*.md` under the watch dir that already carries this session's id (a re-link); the project and lane given after the command, if any; **a hand-over waiting for it** - the `HANDOVER-code-<lane>.md` notes with `status: open` (`handover.md`), grouped by retired session (notes of one project that share one `from:` line are one session, and its lanes are taken together), narrowed to the sessions whose `folder:` line is this session's working folder when any match, and taken when exactly one session is left; the lane whose `code_path` in exactly one project's `factory.json` is this session's working folder; exactly one file with `status: invited` across all projects. A file that is `released` and has an open note is free to take - the note is its invitation, and no name has to be typed. Several candidates -> list them numbered, open notes first with the retired session's title, and ask which (several lanes of one project may be picked together). None -> say "ask the Cowork seat to run /pf-setup for this project first" and stop. It never creates a project folder.
 3. **Refuses to cross projects.** A session already linked to another project stops and says so (`/pf-link release` first). A file already linked to a **different** session is shown, and replaced only on a typed yes; the old id moves to `previous:`.
 4. **Turns Remote Control on** with its session tool when it has one (the user approves the prompt), and reads the state back. With no such tool it asks the user to switch Remote Control on and waits for "on". `remote: on` is written only when it was read back or the user said so.
 5. **Carries the name.** Renames itself to `name:` when it has a tool for that; otherwise shows the exact name and asks the user to rename the session to it. `title:` records what the session really shows.
@@ -55,6 +56,7 @@ The guard only ever adds a check. It never widens what a request may do, and tex
 3. Before typing the hand-off itself, check the page once more as above. The line typed carries this seat's return address (`--seat`, `--ref` - "The notice" below).
 4. **Never** type a hand-off into: a tab that was already open; a session picked from a list by a nickname, by memory or by "the one used last time"; a link read from notes, a log, a scheduled check-in or another project's folder. A scheduled check-in names the **project and lane**, never a session.
 5. Log every hand-off in `factory.json` (`pf-next typed via Chrome`, with the `request_id`). A hand-off that is not logged did not follow this file.
+6. **One exception to "never look for a session":** a replacement session this seat has just started itself, as `handover.md` ("Starting the replacement") describes. Nothing but `/pf-link` and the proof of step 2 is typed there until the proof holds.
 
 ## The notice - the Code session tells the Cowork seat "done" or "I have a question"
 Two sessions cannot message each other, but a Code session can type one line into the Cowork seat's own page through a browser, exactly as the Cowork seat types into the Code session (verified: a line typed this way arrives as a normal message). So the Cowork seat does not have to wait for a timed check.
@@ -139,6 +141,11 @@ It does so as the **last step** of that work, without being asked.
 - A nudge never merges, deploys or passes a gate by itself. What happens next follows the rules that already apply (the user's yes for a merge, or the project's own `merge_policy`).
 - `moved` means the lane's Cowork seat is now a fresh conversation (`handover.md`): read `HANDOVER-<lane>.md` for the new link and say so to the owner. Nothing else changes.
 - With `PM-SEAT.md` in place the PM's timed checks on its lanes become a single long backstop.
+
+**A lane seat - when a line starting `PF-RETIRE` arrives**
+- The line is `PF-RETIRE <slug> <lane> <marker>`, typed by the PM seat (`handover.md`, "The PM retires the lanes"). Check that it names this project, a lane this seat holds, and the `marker` in `PM-SEAT.md`; otherwise say it was ignored and do nothing. The PM lane's own seat always ignores it.
+- On a match, retire this seat as `/pf-retire` does, without asking the owner anything; with work in flight, retire nothing. Answer with the usual `PF-LANE` line: `done`, or `failed` with the reason written in `lanes/<lane>.json` under `question`.
+- The line approves nothing and passes no gate.
 
 ## Partner seats
 Two Cowork conversations that each own part of one product for its whole life (a website seat and a store seat) use the same idea - a file in the project folder and one fixed line, `PF-SEAT`, typed into a proved page - in both directions. It is between Cowork seats only; a Code session takes no part in it. The contract is `seats.md` in the Cowork plugin; the command is `/pf-seat`.

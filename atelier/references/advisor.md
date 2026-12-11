@@ -26,6 +26,6 @@ The factory explains the table, says plainly that the setting is machine-wide an
 Every build result carries a `model:` line (`model: <main> · advisor: <name, none or unknown>`, `bridge.md`), and `/pf-build` logs it with the fix round (0 for a first attempt, +1 for each re-run after a failed or sent-back build) and the request and result times. `/pf-setup advisor` and `/pf-board` can therefore compare like with like across builds: acceptance pass rate on the first attempt, fix rounds needed, and how long the build took. After two builds on a new set-up the factory reports that comparison in three lines and asks whether to keep it. No claim of saving is made before then.
 
 ## Never
-- Change the main model or the advisor without the user's yes in that conversation.
+- Change the main model or the advisor without the user's yes in that conversation. In a team project the owner's approval of `MODELS.md` is that yes for the lane sessions it lists (`models.md`).
 - Present an unmeasured saving as a fact, or quote a percentage Anthropic has not published.
 - Treat a build as better or worse because of the model that made it — the gates decide.

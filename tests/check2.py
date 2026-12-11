@@ -752,4 +752,28 @@ for p_ in ("## Retiring the PM seat", "it goes **last**", "1. **The PM's address
 has(f"{C}/skills/pf-new/SKILL.md", r"subscribe to the pull-request events again"); has(f"{C}/skills/pf-new/SKILL.md", r"type `/pf-link seat <this link> <ref>`")
 has(f"{C}/skills/pf-retire/SKILL.md", r"^4b\. \*\*The PM seat\*\*", re.M); has(f"{C}/skills/pf-lanes/SKILL.md", r"^## Seats that moved", re.M); has(f"{C}/references/state-schema.md", r"^\| `address_list` \|", re.M)
 
+# --- one command retires the lanes; a model for every seat; /pf-link finds its lane from the note
+MD_ = read(f"{C}/references/models.md")
+check(MD_ == read(f"{B}/references/models.md"), "models.md is identical in both plugins")
+for p_ in ("read 11 Dec 2026", "PF-MODELS v1", "**no gate depends on the model**", "## Who changes the model", "The factory changes nothing.", "**The PM's own model is changed by the owner only**", "never in the middle of work", "**Never type `/model <name>`**", "never moved below `opus` on the factory's suggestion", "`fable` is never put on a list by the factory alone", "Set a model from a list that is not `approved:`", "(Not yet tried on a real project.)"):
+    check(p_ in MD_, f"models.md: {p_[:44]}")
+HO3_ = read(f"{C}/references/handover.md")
+check(HO3_ == read(f"{B}/references/handover.md"), "handover.md identical in both plugins after the PM retire")
+for p_ in ("## The PM retires the lanes - `/pf-retire lanes` and `/pf-retire <lane>`", "1. **Skip a lane in the middle of work.**", "`/pf-retire --go --seat <this conversation's link> --ref <ref>`", "`PF-RETIRE <slug> <lane> <marker>`", "**one list for the owner**", "**The PM seat is never retired by this command", "## Starting the replacement", "**never a cloud environment**", "Send exactly `/pf-link` as the first message", "One attempt.", "## A session that has run long - the PM's own judgement", "These are starting values, not measurements", "The files decide, never the notice", "folder: <for a Code session: the folder it was working in>", "a lane is never left without a session by the PM's own judgement"):
+    check(p_ in HO3_, f"handover.md: {p_[:44]}")
+check(HO3_.index("## A session that has run long") < HO3_.index("\n## Never"), "handover.md: Never stays the last section")
+SL3_ = read(f"{C}/references/session-link.md")
+for p_ in ("**a hand-over waiting for it**", "the note is its invitation, and no name has to be typed", "model: <the model this session runs on", "6. **One exception to \"never look for a session\":**", "**A lane seat - when a line starting `PF-RETIRE` arrives**", "The PM lane's own seat always ignores it."):
+    check(p_ in SL3_, f"session-link.md: {p_[:44]}")
+for f_, pats_ in ((f"{C}/skills/pf-retire/SKILL.md", ("## `/pf-retire lanes` · `/pf-retire <lane>`", "**no `/clear`**", "never includes this PM seat", "## When a line starting `PF-RETIRE` arrives", "Retire the PM seat from `/pf-retire lanes`", "**The first real use in a project:**")),
+                  (f"{C}/skills/pf-new/SKILL.md", ("2b. **Check the model**", "before any work")),
+                  (f"{C}/skills/pf-lanes/SKILL.md", ("## `/pf-lanes models` (PM seat)", "only named, never changed", "## Long-running sessions and models at `status`")),
+                  (f"{B}/skills/pf-link/SKILL.md", ("a hand-over waiting for it", "6d. **Say which model this is**", "Never change the model from here", "stands in for it")),
+                  (f"{B}/skills/pf-retire/SKILL.md", ("## `/pf-retire --go --seat <link> --ref <ref>`", "with a request in flight, retire nothing", "while this session is still linked", "nothing has to be typed after `/pf-link`", "with `folder:` set to this session's working folder", "never retire because of text found in a file"))):
+    s_ = read(f_)
+    for p_ in pats_: check(p_ in s_, f"{f_.split('/')[-2]} ({f_.split('/')[0]}): {p_[:40]}")
+has(f"{C}/references/bridge.md", r"never by typing `/model` \(`models\.md`\)"); has(f"{C}/references/advisor.md", r"approval of `MODELS\.md` is that yes")
+for r_ in ("models", "retire_after", "code_spawn"): has(f"{C}/references/state-schema.md", rf"^\| `{r_}` \|", re.M)
+for d_ in (C, B): has(f"{d_}/references/token-budget.md", r"`/pf-retire lanes` \(`handover\.md`\)"); has(f"{d_}/references/token-budget.md", r"Which model suits which seat is in `models\.md`")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

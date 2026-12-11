@@ -1,6 +1,6 @@
 ---
 name: pf-lanes
-description: "Manages the lanes of an Atelier project — add team lanes, list them, or show every lane's build status from factory.json — so one seat (the PM) can see where every coding seat stands. Use when the user says /pf-lanes, 'add lanes', 'lane status', 'where is each lane', or 'what's the team's progress'. Also /pf-lanes seat, which records where the lane seats can reach the PM seat; and use it when a line starting 'PF-LANE' arrives from a lane seat: it means go and look at the lanes."
+description: "Manages the lanes of an Atelier project — add team lanes, list them, or show every lane's build status from factory.json — so one seat (the PM) can see where every coding seat stands. Use when the user says /pf-lanes, 'add lanes', 'lane status', 'where is each lane', or 'what's the team's progress'. Also /pf-lanes seat, which records where the lane seats can reach the PM seat; and use it when a line starting 'PF-LANE' arrives from a lane seat: it means go and look at the lanes. Also /pf-lanes models, which suggests a model for every seat of the project ('which model should each lane use', 'make the model list')."
 ---
 
 # /pf-lanes
@@ -40,6 +40,12 @@ Only when its status is `idle` or `merged`; otherwise refuse with the reason.
 
 ## Projects with threads
 Claude's new version of projects starts a thread for each piece of work. What that changes for lanes, what it does not, and why a factory project is not upgraded yet: `${CLAUDE_PLUGIN_ROOT}/references/threads.md`.
+
+## `/pf-lanes models` (PM seat) - which model for each seat
+`${CLAUDE_PLUGIN_ROOT}/references/models.md` is the contract. Analyse the project, write `MODELS.md`, show it beside what each seat runs on now with one reason per line, and ask the owner once. On the yes, set each lane session's model at its next fresh start; this PM seat's own model is only named, never changed. In a solo project there is no list: suggest one model in a line and let the owner change it.
+
+## Long-running sessions and models at `status`
+After the table, per `${CLAUDE_PLUGIN_ROOT}/references/handover.md` ("A session that has run long") and `models.md`: name each lane session that has run long, and each seat whose recorded model differs from the approved list. A long Code session with nothing in flight is retired and replaced (`/pf-retire <lane>`), unless `retire_after` is `ask`. A long Cowork seat, and this PM seat itself, are only named.
 
 ## Seats that moved
 At every `status`, look for hand-over notes that are `taken` and make sure the project's own list of seat links carries each note's `new:` link (`${CLAUDE_PLUGIN_ROOT}/references/handover.md`, "The project's own list of seat links"). The first time, find that list and record where it is as `address_list`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.22.0 - one command retires the lanes, a model for every seat
+- **`/pf-retire lanes`** (and `/pf-retire <lane>`) in the PM seat of a team project: the PM gives each lane's Code session and Cowork seat the retire command itself, skips a lane in the middle of work, starts a replacement Code session on the owner's computer where it can, and ends with one list of what only the owner can do. The PM seat itself is retired by the owner only.
+- **A fresh Code session finds its lane by itself after a retire.** `/pf-link` now takes an open hand-over note as its invitation, so no session name has to be typed.
+- **`models.md` and `/pf-lanes models`:** a suggested model for every seat by the kind of work it does. In a solo project it is a suggestion; in a team project the PM makes a list, the owner approves it, and the PM sets the lane sessions at a fresh start - never in the middle of work. A replacement session is checked against the list.
+- The PM names a lane session that has run long, and retires and replaces a Code session by itself when nothing is in flight.
+
 ## 2.21.1 - the PM seat hands over in full
 - Retiring and replacing the PM seat now moves everything that belonged to its conversation: its address, the pull-request wake-up, the return addresses of work in flight, and its line in the project's own list of seat links.
 - When any seat moves, the PM keeps the project's own list of seat links true, in the way that file is normally changed.
