@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.22.2 - a replacement session is checked before it gets work
+- When the PM starts a replacement Claude Code session it sets the model and then the permission mode Auto before the first message, and afterwards checks three things on the session's page: it runs on the owner's computer and not in the cloud, the model is the right one, and the mode is Auto. A session that fails the check gets no work and goes on the owner's list.
+- `spawn_mode` in `factory.json` names another permission mode when Auto is not wanted.
+
 ## 2.22.1 - the PM retires every Cowork seat too
 - `/pf-retire lanes` now retires every Cowork seat of the project - each lane's conversation and each reviewing seat - as a pass of its own, whether or not the lane has a Code session. Before, a project whose PM does the hand-offs for its lanes had only its Code sessions retired.
 - When a seat's address is not in the project's files, the PM opens the project's page in the browser and gives every conversation listed there the retire line; a conversation that is no seat of the project ignores it.

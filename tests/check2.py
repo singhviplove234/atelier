@@ -784,4 +784,10 @@ for d_ in (C, B): has(f"{d_}/references/session-link.md", r"or the word `all`: w
 for p_ in ("c. **Every Cowork seat, as a pass of its own after the Code sessions**", "f. **Count before finishing:**", "go back to c", "`all` in place of the lane"):
     check(p_ in read(f"{C}/skills/pf-retire/SKILL.md"), f"pf-retire: {p_[:40]}")
 
+# --- a replacement Code session is checked: on the owner's computer, mode Auto, the right model
+HO5_ = read(f"{C}/references/handover.md"); check(HO5_ == read(f"{B}/references/handover.md"), "handover.md identical in both plugins after the start check")
+for p_ in ("**The model:**", "**The permission mode: Auto**", "not the factory's `/pf-auto` hours", "the mode dropdown under the prompt box", "5. **Check three things on the session's page before any work is handed to it,**", "**it runs on the owner's computer**", "never by typing a command", "hand it no work, type nothing more"):
+    check(p_ in HO5_, f"handover.md: {p_[:44]}")
+check("then the permission mode Auto" in read(f"{C}/skills/pf-retire/SKILL.md"), "pf-retire: replacement set to the model and then Auto"); has(f"{C}/references/state-schema.md", r"^\| `spawn_mode` \|", re.M)
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

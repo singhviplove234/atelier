@@ -101,6 +101,7 @@ Flip a gate **only** on one of: `yes`, `approve`, `approved`, `go ahead`. A repl
 | `models` | `"MODELS.md"` once the owner approved a per-seat model list (team projects; `models.md`). `lanes.<name>.model_set` records the model the PM seat last set for that lane's session, and when |
 | `retire_after` | `{ "days": 7, "requests": 20 }` when absent, or `"ask"`: when the PM seat treats a lane's Code session as long-running and retires and replaces it by itself (`handover.md`, "A session that has run long") |
 | `code_spawn` | `"yes"` once the owner agreed that the PM seat may start a replacement Code session on the owner's computer from the browser (`handover.md`, "Starting the replacement") |
+| `spawn_mode` | The permission mode a replacement Code session is started in: `auto` when absent (Claude Code's own auto mode), or another mode's name. `lanes.<name>.started` records what the PM seat read back on the new session's page: `{ "local": true, "model": "<model>", "mode": "<mode>", "at": "<timestamp>" }` (`handover.md`, "Starting the replacement") |
 | `brief.brand_from` | The project whose locked brand this build uses unchanged (`brand.md`); empty when the build has its own |
 | `gates.*` | `pending` / `approved` per "Approval words". `gates.build` is approved when **every declared lane** is `ok` and merged |
 | `code_path` | The PM lane's checkout, `<code root>/<slug>` |
