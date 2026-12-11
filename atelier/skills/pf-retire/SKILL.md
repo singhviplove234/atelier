@@ -18,14 +18,15 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/handover.md` first; it is the contract. T
 Only in the PM seat (step 1 tells which seat this is), on the owner's words here. Follow `handover.md`, "The PM retires the lanes", one lane fully done before the next:
 a. **Skip** a lane with a request in flight or an open question, and name it.
 b. **Its Code session:** `bridge.md` steps 0 to 2, **no `/clear`**, then type `/pf-retire --go --seat <this conversation's link> --ref <ref>`. Wait for the notice, or check once after 3 minutes. Retired means: the session file reads `released` and `HANDOVER-code-<lane>.md` is `open`.
-c. **Its Cowork seat,** when the lane has one of its own: type `PF-RETIRE <slug> <lane> <marker>` into its conversation (address from `SEAT-<lane>.md` or the project's own list of seat links). Wait for its `PF-LANE` line. Retired means: `HANDOVER-<lane>.md` is `open`.
+c. **Every Cowork seat, as a pass of its own after the Code sessions** - each lane's Cowork conversation and each reviewing seat on `also_from`, whether or not it has a Code session. Address: the project's own list of seat links, then the last hand-over note's `new:` line, then `SEAT-<lane>.md`. Type `PF-RETIRE <slug> <lane> <marker>` into its conversation and wait for its `PF-LANE` line. No address for a seat, or no list at all: open this project's page in the browser and type `PF-RETIRE <slug> all <marker>` into every conversation listed there except this one and those already done. Retired means: its `HANDOVER-<seat>.md` is `open`.
 d. **The replacement:** start the Code session yourself when `code_spawn` is `yes` (`handover.md`, "Starting the replacement"), on the model the approved `MODELS.md` names (`models.md`). A Cowork seat goes on the owner's list with its model.
-e. **The first real use in a project:** do one lane, show the result, and go on only when the owner says so.
+e. **The first real use in a project:** do one lane - its Code session and its Cowork seat - show the result, and go on only when the owner says so.
+f. **Count before finishing:** every lane and every name on `also_from` is retired or on the owner's list with the reason. A run that retired only the Code sessions is not finished - go back to c.
 Finish with the one list for the owner, and log each retire in `factory.json` (`{stage: "retire", lane, event}`).
 `/pf-retire lanes` never includes this PM seat. Plain `/pf-retire` here still means this conversation, and only the owner says it.
 
 ## When a line starting `PF-RETIRE` arrives (a lane's seat)
-`session-link.md`, "A lane seat - when a line starting `PF-RETIRE` arrives": check the project, the lane and the marker against `PM-SEAT.md`. No match, or this is the PM seat: say it was ignored. Match: do steps 1 to 4 above without asking the owner; with anything in flight write no note and answer `failed`, with the reason in `lanes/<lane>.json` under `question`. Then nudge the PM seat (`PF-LANE <slug> <lane> done <marker>`) and stop.
+`session-link.md`, "A lane seat - when a line starting `PF-RETIRE` arrives": check the project, the lane and the marker against `PM-SEAT.md` (`all` in place of the lane means whichever seat this conversation holds). No match, or this is the PM seat: say it was ignored. Match: do steps 1 to 4 above without asking the owner; with anything in flight write no note and answer `failed`, with the reason in `lanes/<lane>.json` under `question`. Then nudge the PM seat (`PF-LANE <slug> <lane> done <marker>`) and stop.
 
 ## Never
 - Archive, delete or close anything, or change `PM-SEAT.md`.

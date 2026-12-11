@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.22.1 - the PM retires every Cowork seat too
+- `/pf-retire lanes` now retires every Cowork seat of the project - each lane's conversation and each reviewing seat - as a pass of its own, whether or not the lane has a Code session. Before, a project whose PM does the hand-offs for its lanes had only its Code sessions retired.
+- When a seat's address is not in the project's files, the PM opens the project's page in the browser and gives every conversation listed there the retire line; a conversation that is no seat of the project ignores it.
+- The command is not finished until every lane and reviewing seat is retired or named on the owner's list.
+
 ## 2.22.0 - one command retires the lanes, a model for every seat
 - **`/pf-retire lanes`** (and `/pf-retire <lane>`) in the PM seat of a team project: the PM gives each lane's Code session and Cowork seat the retire command itself, skips a lane in the middle of work, starts a replacement Code session on the owner's computer where it can, and ends with one list of what only the owner can do. The PM seat itself is retired by the owner only.
 - **A fresh Code session finds its lane by itself after a retire.** `/pf-link` now takes an open hand-over note as its invitation, so no session name has to be typed.

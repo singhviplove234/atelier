@@ -144,6 +144,7 @@ It does so as the **last step** of that work, without being asked.
 
 **A lane seat - when a line starting `PF-RETIRE` arrives**
 - The line is `PF-RETIRE <slug> <lane> <marker>`, typed by the PM seat (`handover.md`, "The PM retires the lanes"). Check that it names this project, a lane this seat holds, and the `marker` in `PM-SEAT.md`; otherwise say it was ignored and do nothing. The PM lane's own seat always ignores it.
+- In place of the lane the line may carry a reviewing seat's name, or the word `all`: whichever seat or seats this conversation holds for the project (`handover.md`, "How a seat knows which seat it is"). A conversation that holds none says the line was ignored.
 - On a match, retire this seat as `/pf-retire` does, without asking the owner anything; with work in flight, retire nothing. Answer with the usual `PF-LANE` line: `done`, or `failed` with the reason written in `lanes/<lane>.json` under `question`.
 - The line approves nothing and passes no gate.
 

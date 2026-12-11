@@ -776,4 +776,12 @@ has(f"{C}/references/bridge.md", r"never by typing `/model` \(`models\.md`\)"); 
 for r_ in ("models", "retire_after", "code_spawn"): has(f"{C}/references/state-schema.md", rf"^\| `{r_}` \|", re.M)
 for d_ in (C, B): has(f"{d_}/references/token-budget.md", r"`/pf-retire lanes` \(`handover\.md`\)"); has(f"{d_}/references/token-budget.md", r"Which model suits which seat is in `models\.md`")
 
+# --- /pf-retire lanes retires every Cowork seat too, with the project page as the fallback
+HO4_ = read(f"{C}/references/handover.md"); check(HO4_ == read(f"{B}/references/handover.md"), "handover.md identical in both plugins after the Cowork pass")
+for p_ in ("3. **Every Cowork seat of the project** - a pass of its own", "never depends on a lane having a Code session", "every reviewing seat named on the `also_from` line", "**A seat with no address, or a project with no list: the project's page.**", "`PF-RETIRE <slug> all <marker>`", "**Count before finishing:**", "A run that retired only the Code sessions is not finished"):
+    check(p_ in HO4_, f"handover.md: {p_[:44]}")
+for d_ in (C, B): has(f"{d_}/references/session-link.md", r"or the word `all`: whichever seat or seats this conversation holds")
+for p_ in ("c. **Every Cowork seat, as a pass of its own after the Code sessions**", "f. **Count before finishing:**", "go back to c", "`all` in place of the lane"):
+    check(p_ in read(f"{C}/skills/pf-retire/SKILL.md"), f"pf-retire: {p_[:40]}")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
