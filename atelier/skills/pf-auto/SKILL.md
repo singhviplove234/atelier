@@ -23,11 +23,13 @@ Then fit the hours honestly: if the main work does not fit, say how many hours w
 Write `factory.json.auto` and `AUTO.md` in each project folder. **Give every Code session in the plan the return address** - type `/pf-link seat <this conversation's link> <ref>` into each and read back `return address saved`; `SEAT-<lane>.md` for every lane in the plan must then be in the folder. Do this in the ready check already, so a session that cannot take it is found before the yes. Schedule one wake-up for the end time. Then work through the plan with the normal stage commands - each stage still owns its own checks and its own result file. Hand-offs go only to the authorized session and write the seat file, so the Code session's notice wakes this seat.
 
 ## 5. While it runs
+- **Keep the backlog true while it runs** (`backlog.md`, "Keeping it true"): reconcile `BACKLOG.json` before the first hand-off, after every result that is picked up, and at least once an hour. The tracker shows only what the backlog says, so work that is not written there looks as if nothing is happening.
 - A gate inside section C: record `approved (auto, <grant>)` and go on. A gate or step in section D, or anything not in the plan: park it (`auto.parked[]`) and take the next item.
 - A `PF-NOTICE ... needs-input`: read the question; answer it by typing into the authorized Code session when the spec, RUNBOOK or plan settles it; otherwise park that item and tell the Code session to leave it and stop that request.
 - Before each new item check the clock: past the end time, start nothing.
 
 ## 6. End, status, stop
+- **The backlog is reconciled before the report is written** (`backlog.md`, "Keeping it true"), and the report carries its line `backlog: <n> added, <m> updated`.
 Per `auto-mode.md` F. The report is the deliverable: done · parked with each question · gates approved in auto, for review · what did not fit · next.
 
 ## Never

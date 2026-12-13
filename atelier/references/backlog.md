@@ -30,6 +30,14 @@ Every project has one `BACKLOG.json` in its folder. It is the single list of spr
 - A founder-only job (`founder-steps.md`) is a task of kind `other` with `owner: you`: `waiting` while it is the owner's move, `done` when its check passes.
 - A request file names its task on a `task:` line, so the Code session can put the id on its step marks (`activity.md`).
 
+## Keeping it true - reconcile with the files before every report
+The tracker and every status report show what `BACKLOG.json` says. Work that was handed over in plain words, in a fix round or during auto hours can move without its task being written, and then finished and running work is invisible. So the PM seat **reconciles** - at the start of `/pf-lanes status`, before `/pf-auto` starts, after every result during auto hours and at least once an hour while they run, before the auto report, and at `/pf-merge`:
+1. **Collect the task ids the files prove.** Every `PROGRESS-<lane>.json` (its `task`, `kind`, `step`, `state`, `updated`); every lane in `factory.json` (`request_id`, `status`, `approved`); and every request and result file changed after the backlog's `updated` time (a request's `task:` line; a result's `status` and `request_id`).
+2. **Add what is missing.** A task id that is not in `BACKLOG.json` gets a task: the id as written, the lane, the kind, a title taken from the request's own first line or notes, and `request:` the file's name. A request with no `task:` line gets the next free id.
+3. **Set each status from its proof, never from memory:** a request with no result -> `doing`; a result `ok` waiting for approval -> `waiting`, `owner: you`; a result `failed`, or an open question -> `blocked` with `blocked_by:`; merged or deployed with its result -> `done`. A task marked `doing` whose request has a newer `ok` result and whose lane is `merged` is `done`.
+4. **Write `updated:`, run the check below, save,** and say in one line what changed: `backlog: <n> added, <m> updated`. Nothing changed: say `backlog: up to date`.
+A backlog whose `updated` time is more than a day older than the newest request, result or progress file is **behind**: reconcile first, and say so, before reporting anything else. The reconcile only records what the files prove; it approves nothing, starts nothing and passes no gate.
+
 ## The check
 The script lives with the plugin and the project folder lives on the computer, so check **before saving**: build the new `BACKLOG.json` in a scratch folder named `<slug>`, next to a copy of the project's `factory.json`, run
 `python "${CLAUDE_PLUGIN_ROOT}/scripts/backlog-check.py" "<that scratch folder>"`

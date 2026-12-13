@@ -790,4 +790,13 @@ for p_ in ("**The model:**", "**The permission mode: Auto**", "not the factory's
     check(p_ in HO5_, f"handover.md: {p_[:44]}")
 check("then the permission mode Auto" in read(f"{C}/skills/pf-retire/SKILL.md"), "pf-retire: replacement set to the model and then Auto"); has(f"{C}/references/state-schema.md", r"^\| `spawn_mode` \|", re.M)
 
+# --- the backlog is reconciled with the files before every report and through auto hours
+BK_ = read(f"{C}/references/backlog.md")
+for p_ in ("## Keeping it true - reconcile with the files before every report", "1. **Collect the task ids the files prove.**", "2. **Add what is missing.**", "3. **Set each status from its proof, never from memory:**", "`backlog: <n> added, <m> updated`", "is **behind**: reconcile first", "it approves nothing, starts nothing and passes no gate"):
+    check(p_ in BK_, f"backlog.md: {p_[:44]}")
+check(BK_.index("## Keeping it true") < BK_.index("## The check"), "backlog.md: reconcile comes before the check")
+check("starts by reconciling `BACKLOG.json` with the files" in read(f"{C}/skills/pf-lanes/SKILL.md"), "pf-lanes: status reconciles first")
+AU_ = read(f"{C}/skills/pf-auto/SKILL.md")
+for p_ in ("**Keep the backlog true while it runs**", "at least once an hour", "**The backlog is reconciled before the report is written**"): check(p_ in AU_, f"pf-auto: {p_[:40]}")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

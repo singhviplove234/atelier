@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.22.3 - the backlog keeps up with the work
+- The PM seat now reconciles `BACKLOG.json` with what the project's files prove - progress files, each lane's request, newer results - at the start of `/pf-lanes status`, before and all through auto hours, and before the auto report. Tasks that were never written are added; each status is set from its proof.
+- Before, work handed over in plain words or during auto hours could finish without its task being written, and the tracker showed nothing moving.
+
 ## 2.22.2 - a replacement session is checked before it gets work
 - When the PM starts a replacement Claude Code session it sets the model and then the permission mode Auto before the first message, and afterwards checks three things on the session's page: it runs on the owner's computer and not in the cloud, the model is the right one, and the mode is Auto. A session that fails the check gets no work and goes on the owner's list.
 - `spawn_mode` in `factory.json` names another permission mode when Auto is not wanted.
