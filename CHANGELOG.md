@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.23.0 - checked findings from outside sources
+- Security: a spending limit (or a billing alert) at every paid provider, and one-time codes and resets limited per phone number or address as well as per client (OWASP API Security Top 10, API4).
+- Maintenance: the runtime's own security notices are read as well as the packages'; a critical notice for the line in use means a maintenance run now.
+- Mobile: the App Store review points a build has to meet, with their guideline numbers.
+- Compliance: three rules that depend on the region or the trade - EU price reductions, property advertising in India and in Dubai - each a point for a lawyer.
+- Token use: what Anthropic measured about re-checks, per-step reviewers, forced delegation, emphasis words and shown budgets, and how the plugins write their own rules because of it.
+- Records: everything about a project stays in its folder; the control panel, which is hosted outside it, asks before it is first published.
+
 ## 2.22.3 - the backlog keeps up with the work
 - The PM seat now reconciles `BACKLOG.json` with what the project's files prove - progress files, each lane's request, newer results - at the start of `/pf-lanes status`, before and all through auto hours, and before the auto report. Tasks that were never written are added; each status is set from its proof.
 - Before, work handed over in plain words or during auto hours could finish without its task being written, and the tracker showed nothing moving.

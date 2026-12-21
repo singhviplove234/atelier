@@ -23,3 +23,14 @@ What is true about it (Claude Code's cost page and Anthropic's "Maximizing the v
 ## What this does not ask for
 - Deleting the factory's rules. Their text is read once per request and is a small part of the total; the gates do not depend on the model's judgement.
 - Shorter answers, or skipping verification to save tokens. A gate is never traded for a saving.
+
+## What Anthropic measured about rules like these (added 21 Dec 2026)
+Source: "Unhobbling agent harnesses", Lance Martin, Anthropic, 8 Dec 2026 (claude.dev/blog, opened 21 Dec 2026). On its own test set, per ticket: a line telling the agent to check finished work again, cost up 23% with no gain; a reviewer on every tool call, cost up about 89% with no gain in accuracy; delegation made mandatory, up 55%; emphasis words and "be extra careful", up 11%. A shown token budget too small for the job (6,000 for a twelve-ticket shift, with nothing enforcing it) left 41% of the late tickets resolved, against 100% with 40,000. The post calls its numbers illustrative.
+What the factory does with it, in everything it writes for a session to read (requests, specs, `AUTO.md`, a project's `CLAUDE.md`, its own rules):
+- **Checks sit at the gates, on finished work.** `verify`, the contracts and the security pass run once a piece is done. No line tells a session to check again what a gate already checks, and no seat reviews another seat's every step.
+- **A limit that is shown is a real one.** Auto mode shows the hours it truly has (`auto-mode.md`). The factory never shows a session a token count to work down to.
+- **Say the goal, the reason and what done looks like.** Steps are written out only where order or completeness matters: hand-offs, gates, anything that cannot be undone, anything that spends money. Those stay as hard stops; the same post says to keep required approvals and to keep hard limits as backstops.
+- **No emphasis words.** A rule says when it applies and why.
+- **Delegation is offered, not ordered.** A request may say when a helper is worth it; it does not require one.
+- **A project's own instructions can have the same audit.** In the project's Code session the owner can run Claude Code's own audit, `/doctor prompt-audit`, after `claude update`. It proposes changes and the owner decides. The factory suggests it and never runs it unasked.
+None of this removes a gate (see "What this does not ask for").

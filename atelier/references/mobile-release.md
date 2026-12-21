@@ -19,6 +19,22 @@ Bundle identifiers and app name from the Brief; icons and splash from the design
 3. **Submit for review → public release** — **the owner's click, always.** `/pf-deploy` prepares the listing (name, description, screenshots from the design, the answers above), then stops and says "Your turn: check it and click Submit for review." It never submits, never releases to production, and never changes pricing or availability.
 After release: updates follow the same three stages; a JavaScript-only fix may go out as an over-the-air update only where both stores' rules allow it and the change needs no new permission.
 
+## D. What App Store review checks - built in from the start (added 21 Dec 2026)
+From Apple's App Review Guidelines (`developer.apple.com/app-store/review/guidelines`; the first part of the page was read on 21 Dec 2026 - read it again at plan time, the rules change). A mobile SPEC covers each line that applies, so that the first submission is not the first time they are met:
+
+| Guideline | What the build has |
+|---|---|
+| 4.8 | Where sign-in uses a third-party or social login: an equivalent option that takes only name and email, lets the user keep the email private, and collects nothing for advertising unless the user agrees |
+| 5.1.1(v) | Account creation in the app means account deletion in the app |
+| 2.1(a) | A working demo account with the backend on, or an approved demo mode, for the reviewer; no placeholder text, empty pages or "coming soon" |
+| 2.3, 2.3.3 | Screenshots and description show the app in use as it really is, not only a title, login or splash screen |
+| 3.1.1 | Digital features and content are unlocked through in-app purchase, not a licence key or a code |
+| 4.2, 4.2.2 | More than a repackaged website or a set of links |
+| 1.2 | Content made by users needs filtering, a way to report it with a timely answer, blocking of abusive users, and published contact details |
+| 2.4.1 | An iPhone app runs on iPad where possible |
+
+Google Play has its own policies; read them at plan time in the same way.
+
 ## Never
 - Create a developer account, accept a store agreement, or type a store password or app-specific password.
 - Submit for review or release to production on the user's behalf.

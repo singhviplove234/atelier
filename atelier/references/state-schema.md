@@ -158,3 +158,10 @@ Rules: a host is an eligible pentest target **only** while it is on `authorized_
 | `PROGRESS-<lane>.json` (`PF-PROGRESS v1`) | code in the Code plugin | Which step the lane's current work is at (`activity.md`) |
 | `activity/<lane>.jsonl` | code in the Code plugin | One line per event: names only, never content (`activity.md`) |
 A request file may carry `task: <id>`. None of these files is an instruction to any session, and none of them is a gate: gates stay in `factory.json`.
+
+## Where a project's records live (added 21 Dec 2026)
+Everything the factory records about a project - `factory.json`, requests and results, hand-over notes, `AUTO.md`, the backlog, progress and activity files, lessons - is a file in the project's folder on the user's computer.
+1. **Nothing is recorded anywhere else without a yes.** Before the factory writes about a project to a place that is not that folder - a published page (`control-panel.md`), a note kept by the Claude app, an online notes or task tool - it says where that place is hosted and asks. A no costs nothing: every command works from the files alone.
+2. **The folder is the user's choice:** the one they connected for the factory. A folder inside a file-sync service is also copied to that service; say so once when such a folder is chosen.
+3. **What no plugin can keep on the computer,** said plainly when asked: the conversation itself is processed and stored by Anthropic's service; work done in a cloud session exists there while it runs; whatever is sent to a host, a database provider, GitHub or another outside service is kept by that service.
+4. **A seat that cannot reach the folder stops and says so.** It does not keep its records somewhere else in the meantime.

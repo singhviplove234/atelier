@@ -51,3 +51,8 @@ A security review done by an AI reviewer is not repeatable: each pass explores t
 
 ## Attack checks (added 23 Nov 2026)
 Every build is also checked against `attack-checks.md`: four rules decided by code (`scripts/sec-check.mjs` in the Code plugin), six reviewed on every web build, and ten reviewed only when the product uses the feature they concern. Each rule there names the primary source it was written from. Those rules add to this file and loosen nothing in it.
+
+## Paid services and one-time codes (added 21 Dec 2026)
+Source: OWASP API Security Top 10 (2023), API4 "Unrestricted Resource Consumption", opened 21 Dec 2026. It says to "Configure spending limits for all service providers/API integrations", with billing alerts where a limit cannot be set, and it names one-time-code validation and password recovery among the operations to limit.
+16. **A spending limit at every paid provider.** Each service that bills by use (AI model APIs, SMS and email senders, maps, storage, the host) has a hard limit set in its own console, or a billing alert where it offers no limit. The owner sets it in their own account (`founder-steps.md`); the builder lists each such provider in the build result, and the `/pf-harden` security pass reports any provider that has neither. A rate limit slows one client; a spending limit caps the bill on the day the rate limit turns out to be wrong.
+17. **One-time codes and resets are limited per target as well as per client.** Sending a code or a reset link is limited per phone number or email address, in addition to the per-IP and per-account limits above. Checking a code is limited per code: after a few wrong tries the code is dead and a new one has to be requested.

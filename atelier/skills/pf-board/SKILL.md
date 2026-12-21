@@ -35,3 +35,6 @@ On `--schedule`, create a recurring task to run `/pf-board` refresh; it only rea
 - Put a secret, token or personal record on the panel — statuses, URLs and counts only.
 - Change any project from the panel — it mirrors; acting on a project goes through that project's skill and its gates.
 - Republish the page to update data — always write the **db** instead.
+
+## Ask before the first publish
+The panel is hosted by Anthropic, outside the project folder (`control-panel.md`, "Before the panel is published"). Say so in one line and ask before publishing it the first time. Without a yes, print the summary in the conversation and publish nothing.

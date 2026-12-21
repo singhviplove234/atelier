@@ -799,4 +799,39 @@ check("starts by reconciling `BACKLOG.json` with the files" in read(f"{C}/skills
 AU_ = read(f"{C}/skills/pf-auto/SKILL.md")
 for p_ in ("**Keep the backlog true while it runs**", "at least once an hour", "**The backlog is reconciled before the report is written**"): check(p_ in AU_, f"pf-auto: {p_[:40]}")
 
+# --- 21 Dec 2026: checked findings from outside sources, each with its source and the day it was opened
+for f_ in ("security.md", "compliance.md", "token-budget.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins after the 21 Dec additions")
+S_ = read(f"{C}/references/security.md")
+for p_ in ("## Paid services and one-time codes (added 21 Dec 2026)", "API4 \"Unrestricted Resource Consumption\", opened 21 Dec 2026", "16. **A spending limit at every paid provider.**", "billing alert where it offers no limit", "17. **One-time codes and resets are limited per target as well as per client.**", "after a few wrong tries the code is dead"):
+    check(p_ in S_, f"security.md: {p_[:46]}")
+K_ = read(f"{C}/references/compliance.md")
+for p_ in ("## Rules that depend on the region or the trade (added 21 Dec 2026)", "Directive 98/6/EC, Article 6a", "at least the 30 days before the reduction", "never invents a \"was\" price", "section 11(2)", "the project's registration number", "Trakheesi", "the permit number and the QR code", "A build never states that a page meets one of these", "not legal advice"):
+    check(p_ in K_, f"compliance.md: {p_[:46]}")
+check(K_.count("opened 21 Dec 2026") >= 3, "compliance.md: each region rule names the day its source was opened")
+TB_ = read(f"{C}/references/token-budget.md")
+for p_ in ("## What Anthropic measured about rules like these (added 21 Dec 2026)", "\"Unhobbling agent harnesses\", Lance Martin, Anthropic, 8 Dec 2026", "cost up 23%", "about 89%", "up 55%", "up 11%", "41% of the late tickets", "- **Checks sit at the gates, on finished work.**", "- **A limit that is shown is a real one.**", "never shows a session a token count to work down to", "Those stay as hard stops", "- **No emphasis words.**", "- **Delegation is offered, not ordered.**", "`/doctor prompt-audit`", "never runs it unasked", "None of this removes a gate"):
+    check(p_ in TB_, f"token-budget.md: {p_[:46]}")
+check(TB_.index("## What this does not ask for") < TB_.index("## What Anthropic measured"), "token-budget.md: the measured section comes after the limits on it")
+M_ = read(f"{C}/references/maintenance.md")
+for p_ in ("## The runtime itself (added 21 Dec 2026)", "Neither reports a flaw in the runtime that runs them", "nodejs.org/en/blog/vulnerability", "a maintenance run now, not at the next scheduled one", "restart every process", "CVE-2026-143945", "24.x and 22.x are not", "There is no workaround"):
+    check(p_ in M_, f"maintenance.md: {p_[:46]}")
+MR_ = read(f"{C}/references/mobile-release.md")
+for p_ in ("## D. What App Store review checks - built in from the start (added 21 Dec 2026)", "read it again at plan time", "| 4.8 |", "| 5.1.1(v) | Account creation in the app means account deletion in the app |", "| 2.1(a) |", "| 2.3, 2.3.3 |", "| 3.1.1 |", "| 4.2, 4.2.2 |", "| 1.2 |", "| 2.4.1 |", "Google Play has its own policies"):
+    check(p_ in MR_, f"mobile-release.md: {p_[:46]}")
+check(MR_.index("## D. What App Store review checks") < MR_.index("## Never"), "mobile-release.md: the review points come before Never")
+check(MR_.count("## Never") == 1, "mobile-release.md: one Never section")
+SS_ = read(f"{C}/references/state-schema.md")
+for p_ in ("## Where a project's records live (added 21 Dec 2026)", "1. **Nothing is recorded anywhere else without a yes.**", "every command works from the files alone", "2. **The folder is the user's choice:**", "is also copied to that service", "3. **What no plugin can keep on the computer,**", "4. **A seat that cannot reach the folder stops and says so.**"):
+    check(p_ in SS_, f"state-schema.md: {p_[:46]}")
+CP_ = read(f"{C}/references/control-panel.md")
+for p_ in ("## Before the panel is published (added 21 Dec 2026)", "hosted by Anthropic, outside the project folder", "asks before the first publish", "no client data, no secrets, no file contents", "publishes nothing"):
+    check(p_ in CP_, f"control-panel.md: {p_[:46]}")
+BD_ = read(f"{C}/skills/pf-board/SKILL.md")
+for p_ in ("## Ask before the first publish", "ask before publishing it the first time", "publish nothing"): check(p_ in BD_, f"pf-board: {p_[:40]}")
+import re as _re21
+for f_, t_ in (("security.md", S_), ("compliance.md", K_), ("token-budget.md", TB_), ("maintenance.md", M_), ("mobile-release.md", MR_), ("state-schema.md", SS_), ("control-panel.md", CP_)):
+    new_ = t_[t_.index("(added 21 Dec 2026)"):]
+    check(not _re21.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", new_), f"{f_}: the 21 Dec text uses no emphasis words")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

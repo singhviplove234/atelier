@@ -41,3 +41,10 @@ The forecast (`/pf-plan`) says what a project *should* cost; maintenance checks 
 
 ## D. How it is invoked
 `/pf-maintain <slug>` runs one pass now; `/pf-maintain <slug> --schedule weekly` sets the recurring schedule; `--check` reports when it last ran, what is pending, the backup/restore status, **which secrets are due for rotation, and the latest spend-vs-forecast reading**. It writes `factory.json.maintenance` and logs each run. The growth side is `/pf-grow` (`references/growth.md`). A product in this phase runs the **kanban** methodology (`planning.md`).
+
+## The runtime itself (added 21 Dec 2026)
+`npm audit` and `osv-scanner` read the project's packages. Neither reports a flaw in the runtime that runs them. So step 1 of the loop also:
+- reads the runtime's version on the live host and in the repo (`.nvmrc`, `engines`, the host's setting, the container image) and compares it with the runtime's own security notices (for Node.js: `nodejs.org/en/blog/vulnerability`);
+- treats a critical notice for the line in use as a reason for a maintenance run now, not at the next scheduled one: move to the fixed release, run `verify`, redeploy by the project's usual rule, and restart every process;
+- holds a move to a new major line for the human note, as with any major update.
+The case that prompted this: Node.js 26.15.1 fixes CVE-2026-143945, a critical memory-corruption flaw in `JSON.parse()`. Every 26.x release before it is affected; 24.x and 22.x are not. There is no workaround, and every Node.js process has to be restarted after the update (nodejs.org notice, last updated 17 Dec 2026, opened 21 Dec 2026).

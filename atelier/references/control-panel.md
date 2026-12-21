@@ -31,3 +31,6 @@ The panel is a **published Artifact with a shared database** (the `db` capabilit
 
 ## How it is invoked
 `/pf-board` — create the panel if it does not exist (publish once), then refresh every project's row from disk and open it. `/pf-board --schedule daily` sets a refresh cadence. `--check` prints the summary in chat without opening the panel.
+
+## Before the panel is published (added 21 Dec 2026)
+The panel is a page and a small database hosted by Anthropic, outside the project folder. So `/pf-board` says that in one line and asks before the first publish (`state-schema.md`, "Where a project's records live"). The panel carries names, stages and health only: no client data, no secrets, no file contents. Without a yes, `/pf-board` prints the same summary in the conversation and publishes nothing.
