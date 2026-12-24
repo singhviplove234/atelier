@@ -38,3 +38,6 @@ On `--schedule`, create a recurring task to run `/pf-board` refresh; it only rea
 
 ## Ask before the first publish
 The panel is hosted by Anthropic, outside the project folder (`control-panel.md`, "Before the panel is published"). Say so in one line and ask before publishing it the first time. Without a yes, print the summary in the conversation and publish nothing.
+
+## Security bulletins
+For each project, count the bulletins not yet decided and list the open numbers (`bulletins.md`), and mark a live project that has no maintenance schedule. Show both in the summary and write them to the project's row (`control-panel.md`, "Bulletins on the panel").

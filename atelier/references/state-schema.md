@@ -165,3 +165,9 @@ Everything the factory records about a project - `factory.json`, requests and re
 2. **The folder is the user's choice:** the one they connected for the factory. A folder inside a file-sync service is also copied to that service; say so once when such a folder is chosen.
 3. **What no plugin can keep on the computer,** said plainly when asked: the conversation itself is processed and stored by Anthropic's service; work done in a cloud session exists there while it runs; whatever is sent to a host, a database provider, GitHub or another outside service is kept by that service.
 4. **A seat that cannot reach the folder stops and says so.** It does not keep its records somewhere else in the meantime.
+
+## Bulletins and alerts in `maintenance` (added 24 Dec 2026)
+Two fields, added to `maintenance` by `/pf-maintain` the first time it needs them. A project without them is read as "no bulletin decided yet, alerts unknown".
+- `maintenance.bulletins`: `{ "checked_through": "SB-004", "results": [ { "id": "SB-003", "result": "clear", "evidence": ".nvmrc says 22", "date": "2026-12-24" } ] }`. `result` is `clear`, `open`, `not applicable` or `accepted`; `accepted` also carries `reason` and `look_again`. A result is written only with its evidence (`bulletins.md`).
+- `maintenance.alerts`: `{ "repository": "on", "since": "2026-12-24", "seen_on": "the repository's Security tab" }`. `repository` is `on`, `off` or `none` (the code host has no such feature).
+- `maintenance.schedule` may be a line of text or an object with the task's `cadence`, `task` and `id`. Either is read as "a schedule exists"; an empty value is read as none.

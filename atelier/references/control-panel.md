@@ -34,3 +34,6 @@ The panel is a **published Artifact with a shared database** (the `db` capabilit
 
 ## Before the panel is published (added 21 Dec 2026)
 The panel is a page and a small database hosted by Anthropic, outside the project folder. So `/pf-board` says that in one line and asks before the first publish (`state-schema.md`, "Where a project's records live"). The panel carries names, stages and health only: no client data, no secrets, no file contents. Without a yes, `/pf-board` prints the same summary in the conversation and publishes nothing.
+
+## Bulletins on the panel (added 24 Dec 2026)
+Each project's row also carries `bulletins`: how many security bulletins are not yet decided for it and the numbers of the open ones (`bulletins.md`), and `watched`: `yes` when a live project has a maintenance schedule, `no` when it has none. The summary printed in the conversation carries the same two things. Counts and numbers only: the panel does not carry a bulletin's evidence.

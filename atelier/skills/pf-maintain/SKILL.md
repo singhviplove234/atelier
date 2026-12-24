@@ -44,3 +44,9 @@ Write `factory.json.maintenance` (`schedule`, `last_run`, `backups`, `restore_te
 - Type, paste, read or store a secret value during rotation — the env-var **name** only; never revoke the old key before the new one is verified live.
 - Downgrade the product or create/change anything billable to act on a spend alert — spend findings are recommend-only (price + yes).
 - Recommend a paid tier unless the project's real recovery/scale needs force it (price + yes).
+
+## 1b. Bulletins first (`bulletins.md`)
+Before the pass, read `${CLAUDE_PLUGIN_ROOT}/references/bulletins.md`: decide every security bulletin above `maintenance.bulletins.checked_through` for this project and look again at each `open` one. Report each open one in plain words. An open `critical` one makes this run the fix run. On `--check`, read only the "Newest bulletin" line and the project's field, and print the count.
+
+## 5b. A live project is watched (`maintenance.md`)
+On every run of a live project: see that the schedule exists and that its task can read the project folder; see that the repository's alerts are on, or guide the owner through switching them on (the owner's click, `founder-steps.md`); read the alerts open on the repository's Security tab and treat each as a finding. Record `maintenance.alerts`. A live project with no schedule is reported as a finding, with the one command that sets it.

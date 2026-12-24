@@ -47,3 +47,6 @@ A capability that an option controls (a status page, infrastructure as code, a c
 
 ## Never
 Change behaviour inside an upgrade. Touch production data. Overwrite a value in `factory.json`. Re-baseline screenshots to make a difference disappear. Skip the preview. Mark a capability present without the evidence.
+
+## Security bulletins (added 24 Dec 2026)
+U1-U23 bring a project up to the factory's way of working. A security bulletin is different: a rule or a flaw found after the project was built, decided for each project by `/pf-maintain` (`bulletins.md`). The assessment lists the ones still `open` or not yet decided, so the owner sees both lists together. Deciding and fixing them is not part of the upgrade lane.

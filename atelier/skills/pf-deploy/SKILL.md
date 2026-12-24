@@ -78,3 +78,7 @@ The deploy has its own task in `BACKLOG.json` (kind `deploy`): `doing` when the 
 
 ## Founder-only steps
 Any step here that only the owner can do is guided page by page, with the non-secret values filled in and each step watched (`founder-steps.md`).
+
+## Bulletins and the watch at go-live (`bulletins.md`, `maintenance.md`)
+- Before the "Deploy now?" question, name every security bulletin that is `open` or not yet decided for this project, one line each, an open `critical` one first. The owner answers with that in view.
+- After the first successful deploy, the reply that offers monitoring also says that nothing checks a live project between visits until two things are set, and asks for a yes to each: weekly maintenance (`/pf-maintain <slug> --schedule weekly`) and the repository's alerts (`maintenance.md`, "A live project is watched").

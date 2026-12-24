@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.24.0 - security bulletins, and a live project is watched
+- **Security bulletins (`bulletins.md`):** when a version adds a security rule, or a flaw is announced in something projects use, it gets a numbered bulletin with its source. Each project is decided against every bulletin it has not seen, with evidence, and the result is kept in its `factory.json`. Four to start: the certificate chain, spending limits and one-time codes, the Node.js 26 flaw, and a live project nobody watches.
+- **Where it shows:** `/pf-maintain` decides and fixes; `/pf-lanes status`, `/pf-board`, `/pf-deploy` and `/pf-upgrade` name what is open or not yet checked.
+- **A live project is watched:** go-live asks for weekly maintenance and for the repository's own vulnerability alerts (GitHub's Dependabot alerts), each with the owner's yes; a scheduled task is checked to be one that can read the project folder.
+- What it cannot do is written down: a project that no command visits and that has no schedule is watched by nothing.
+
 ## 2.23.0 - checked findings from outside sources
 - Security: a spending limit (or a billing alert) at every paid provider, and one-time codes and resets limited per phone number or address as well as per client (OWASP API Security Top 10, API4).
 - Maintenance: the runtime's own security notices are read as well as the packages'; a critical notice for the line in use means a maintenance run now.

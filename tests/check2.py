@@ -834,4 +834,47 @@ for f_, t_ in (("security.md", S_), ("compliance.md", K_), ("token-budget.md", T
     new_ = t_[t_.index("(added 21 Dec 2026)"):]
     check(not _re21.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", new_), f"{f_}: the 21 Dec text uses no emphasis words")
 
+# --- 24 Dec 2026: security bulletins, and a live project is watched
+import re as _re24
+BU_ = read(f"{C}/references/bulletins.md")
+check(not os.path.exists(f"{B}/references/bulletins.md"), "bulletins.md: kept once, in the Cowork plugin")
+for p_ in ("# Security bulletins - how a running project hears about a rule or a flaw found after it was built", "Added in 2.24.0 (24 Dec 2026)", "## What a bulletin is", "A release that adds such a rule and no bulletin is incomplete", "only after the primary source was opened", "Numbers only go up", "## Deciding a bulletin for one project", "It reads; it changes nothing", "A result with no evidence is not recorded", "every bulletin is decided for it once", "## Where the check runs", "| `/pf-maintain` |", "| `/pf-lanes status` |", "| `/pf-board` |", "| `/pf-deploy` |", "| `/pf-upgrade` |", "`Security: <n> bulletin(s) not yet checked for this project, <m> open (<numbers>). /pf-maintain <slug> checks and fixes them.`", "no line is printed", "## An open bulletin", "A bulletin does not let a change skip a gate", "recorded as `accepted` with the owner's reason and a date to look again", "## What this cannot do", "is watched by nothing in this plugin", "only after that version is installed", "## The bulletins"):
+    check(p_ in BU_, f"bulletins.md: {p_[:46]}")
+rows_ = [l_ for l_ in BU_.split("\n") if l_.startswith("| SB-")]
+check(len(rows_) == 4, "bulletins.md: four bulletins")
+nums_ = [int(l_[5:8]) for l_ in rows_]
+check(nums_ == sorted(set(nums_)) and nums_[0] == 1 and nums_[-1] == len(nums_), "bulletins.md: numbers go up by one, none missing or repeated")
+check(f"Newest bulletin: SB-{nums_[-1]:03d}" in BU_ and BU_.count("Newest bulletin: SB-") == 1, "bulletins.md: the newest-bulletin line names the last row")
+for l_ in rows_:
+    cells_ = [c_.strip() for c_ in l_.strip().strip("|").split("|")]
+    check(len(cells_) == 9 and all(cells_), f"{cells_[0]}: nine filled cells")
+    check(cells_[3] in ("critical", "high"), f"{cells_[0]}: level is critical or high")
+    check(bool(_re24.search(r"(opened|read) \d{1,2} Dec 2026", cells_[8])), f"{cells_[0]}: the source names the day it was opened")
+    check(bool(_re24.fullmatch(r"\d+\.\d+\.\d+", cells_[2])), f"{cells_[0]}: names the version that carries the rule")
+check("| SB-001 | 9 Dec 2026 | 2.19.0 |" in BU_ and "| SB-002 | 21 Dec 2026 | 2.23.0 |" in BU_ and "| SB-003 | 21 Dec 2026 | 2.23.0 | critical |" in BU_ and "| SB-004 | 24 Dec 2026 | 2.24.0 |" in BU_, "bulletins.md: each bulletin carries its own version")
+for id_, p_ in (("SB-001", "monitoring.md` A4"), ("SB-002", "`security.md` rules 16 and 17"), ("SB-003", "CVE-2026-143945"), ("SB-003", "24.x and 22.x are not affected"), ("SB-004", "`maintenance.alerts.repository` is `on`")):
+    check(any(l_.startswith(f"| {id_} ") and p_ in l_ for l_ in rows_), f"{id_}: {p_[:40]}")
+check("16. **A spending limit at every paid provider.**" in read(f"{C}/references/security.md") and "CVE-2026-143945" in read(f"{C}/references/maintenance.md") and "4. **Certificate chain" in read(f"{C}/references/monitoring.md"), "bulletins.md: every rule a bulletin points to exists")
+M24_ = read(f"{C}/references/maintenance.md")
+for p_ in ("## A live project is watched (added 24 Dec 2026)", "**1. A schedule that really runs.**", "read it back and record its name and id", "runs in the cloud with no access to the computer", "\"Require this computer\"", "says so as its whole report", "more than twice its interval old", "**2. The repository's own alerts.**", "\"About Dependabot alerts\" and \"Configuring Dependabot alerts\", opened 24 Dec 2026", "user-owned and organization-owned repositories", "a new vulnerability is added to the GitHub Advisory Database or when the repository's dependencies change", "who watch the repository with security alerts on", "- **Switching it on is the owner's click:**", "Those pages name no price", "only advisories GitHub has reviewed raise an alert", "an archived repository is not scanned", "are listed but send no email", "- **What it cannot see:**", "- **An alert is a reason for a maintenance run now.**", "`maintenance.alerts.repository: none`", "**3. Bulletins.**", "Neither changes a live product"):
+    check(p_ in M24_, f"maintenance.md: {p_[:46]}")
+check(M24_.index("## The runtime itself (added 21 Dec 2026)") < M24_.index("## A live project is watched (added 24 Dec 2026)"), "maintenance.md: the watch section follows the runtime section")
+SS24_ = read(f"{C}/references/state-schema.md")
+for p_ in ("## Bulletins and alerts in `maintenance` (added 24 Dec 2026)", "`maintenance.bulletins`", "\"checked_through\": \"SB-004\"", "`clear`, `open`, `not applicable` or `accepted`", "`reason` and `look_again`", "`maintenance.alerts`", "`on`, `off` or `none`", "an empty value is read as none"):
+    check(p_ in SS24_, f"state-schema.md: {p_[:46]}")
+CP24_ = read(f"{C}/references/control-panel.md")
+for p_ in ("## Bulletins on the panel (added 24 Dec 2026)", "`bulletins`", "`watched`", "does not carry a bulletin's evidence"): check(p_ in CP24_, f"control-panel.md: {p_[:40]}")
+UP24_ = read(f"{C}/references/upgrade.md")
+for p_ in ("## Security bulletins (added 24 Dec 2026)", "decided for each project by `/pf-maintain` (`bulletins.md`)", "not part of the upgrade lane"): check(p_ in UP24_, f"upgrade.md: {p_[:40]}")
+for s_, ps_ in (("pf-maintain", ("## 1b. Bulletins first (`bulletins.md`)", "${CLAUDE_PLUGIN_ROOT}/references/bulletins.md", "An open `critical` one makes this run the fix run", "## 5b. A live project is watched (`maintenance.md`)", "the owner's click", "Record `maintenance.alerts`")),
+                ("pf-lanes", ("## Security bulletins at `status`", "${CLAUDE_PLUGIN_ROOT}/references/bulletins.md", "Nothing checks this live project between visits.", "Decide no bulletin here, and write nothing to `maintenance`")),
+                ("pf-board", ("## Security bulletins", "(`bulletins.md`)", "\"Bulletins on the panel\"")),
+                ("pf-deploy", ("## Bulletins and the watch at go-live (`bulletins.md`, `maintenance.md`)", "Before the \"Deploy now?\" question", "asks for a yes to each")),
+                ("pf-ship", ("## The watch after go-live", "Each needs its own yes")),
+                ("pf-upgrade", ("## Security bulletins in the assessment", "belongs to `/pf-maintain`"))):
+    t_ = read(f"{C}/skills/{s_}/SKILL.md")
+    for p_ in ps_: check(p_ in t_, f"{s_}: {p_[:44]}")
+for f_, t_, a_ in (("bulletins.md", BU_, "# Security bulletins"), ("maintenance.md", M24_, "## A live project is watched"), ("state-schema.md", SS24_, "## Bulletins and alerts in"), ("control-panel.md", CP24_, "## Bulletins on the panel"), ("upgrade.md", UP24_, "## Security bulletins (added 24 Dec 2026)")):
+    check(not _re24.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the 24 Dec text uses no emphasis words")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

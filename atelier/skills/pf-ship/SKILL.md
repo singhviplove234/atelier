@@ -56,3 +56,6 @@ Any step here that only the owner can do is guided page by page, with the non-se
 
 ## A long conversation
 The project's state is in its files, not in this conversation (`${CLAUDE_PLUGIN_ROOT}/references/token-budget.md` rule 6). When this conversation has grown long, say so once and offer the owner a new one in the same project: `/pf-ship <slug>` there picks up at the same stage.
+
+## The watch after go-live
+At the monitor stage, ask the two questions of `/pf-deploy`, "Bulletins and the watch at go-live": weekly maintenance and the repository's alerts. Each needs its own yes.
