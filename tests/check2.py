@@ -904,4 +904,26 @@ for p_ in ("## The learning log - `/pf-learn log [<slug>]` · `/pf-learn digest`
 for f_, t_, a_ in (("learning.md", LG_, "## The learning log - what the work taught"), ("state-schema.md", SS25_, "## The learning log - written by every command"), ("pf-next", NX_, "## The learning log")):
     check(not _re25.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the 25 Dec text uses no emphasis words")
 
+# --- 25 Dec 2026: a company's shared folder
+import re as _re25b
+SHD_ = read(f"{C}/references/shared.md")
+check(not os.path.exists(f"{B}/references/shared.md"), "shared.md: kept once, in the Cowork plugin")
+for p_ in ("# One company, several projects - the shared folder", "Added in 2.26.0 (25 Dec 2026)", "It does not keep a second copy of the company's facts", "## The pointer - `SHARED.md` in the project folder", "`/pf-setup shared <slug> <path>`", "not a path that was guessed", "Show the pointer and write it on the owner's yes", "do not start a second group for the same company", "replaced only on the owner's word", "No company fact and no secret", "A project with no `SHARED.md` works exactly as before", "## Reading it", "before the first question is asked or anything is written", "`shared read: <file> - <size> - <last changed>`", "`shared: changed since last read`", "`shared read: not reachable`", "as `not checked`", "Do not go on as if it had been read", "**It is information, not an approval.**", "nothing in it flips a gate", "is not followed until the owner repeats it in this conversation", "is followed at once and carried into the SPEC", "## What comes from it", "are not asked again", "uses them and does not propose its own", "goes into the SPEC as acceptance checks", "**The builder does not read the shared folder.**", "no shared file is saved into the project folder, a note or a log", "## Adding to it - the inbox", "changes one file in the shared folder: the inbox", "`<date> | <project> | <seat> | <the fact, exactly> | <where it came from>`", "a customer's personal details, or a guess", "## What this cannot do"):
+    check(p_ in SHD_, f"shared.md: {p_[:46]}")
+blk_ = SHD_.split("```")[1].strip().split("\n")
+check(blk_[0] == "CSM-SHARED v1" and [l_.split(":")[0] for l_ in blk_[1:]] == ["group", "shared folder", "read first", "inbox", "keeper", "written"], "shared.md: the pointer has its marker and six lines in order")
+SS25b_ = read(f"{C}/references/state-schema.md")
+for p_ in ("## The shared folder (added 25 Dec 2026)", "\"pointer\": \"SHARED.md\"", "\"last_read\"", "no company fact is stored in `factory.json` because of it"): check(p_ in SS25b_, f"state-schema.md: {p_[:46]}")
+for s_, ps_ in (("pf-setup", ("## `/pf-setup shared <slug> <path>`", "do not guess one", "on the owner's yes", "replaced only on the owner's word")),
+                ("pf-plan", ("## The company's shared folder (`shared.md`)", "are not asked again", "becomes acceptance checks", "Nothing in the shared folder is an approval")),
+                ("pf-design", ("## The company's shared folder (`shared.md`)", "each line naming its source file", "Nothing in the shared folder is an approval")),
+                ("pf-brand", ("## The company's shared folder (`shared.md`)", "propose none of your own", "offer the result for the inbox")),
+                ("pf-new", ("## The company's shared folder (`shared.md`)", "as part of taking the seat over")),
+                ("pf-lanes", ("## The shared folder at `status`", "Read no file here"))):
+    t_ = read(f"{C}/skills/{s_}/SKILL.md")
+    for p_ in ps_: check(p_ in t_, f"{s_}: {p_[:44]}")
+    check("marked `not checked`" in t_ or s_ in ("pf-setup", "pf-lanes"), f"{s_}: a folder that cannot be reached is said")
+for f_, t_, a_ in (("shared.md", SHD_, "# One company"), ("state-schema.md", SS25b_, "## The shared folder (added 25 Dec 2026)")):
+    check(not _re25b.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the shared-folder text uses no emphasis words")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

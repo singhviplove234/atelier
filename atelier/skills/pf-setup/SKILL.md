@@ -92,3 +92,6 @@ Log every completed item as `{stage: "setup", event: "<item> done"}`.
 
 ## Founder-only steps
 Any step here that only the owner can do is guided page by page, with the non-secret values filled in and each step watched (`founder-steps.md`).
+
+## `/pf-setup shared <slug> <path>` — a company's shared folder (`references/shared.md`)
+The owner gives the folder; do not guess one. Per `shared.md`: write `SHARED.md` on the owner's yes; replaced only on the owner's word.

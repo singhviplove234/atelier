@@ -63,3 +63,6 @@ Per `planning.md` §6: build it as a **published Artifact with the `db` capabili
 - Over-split a solo-sized project into lanes.
 - Build the living dashboard by republishing the page on each update — always update its **database** instead.
 - Proceed to design before plan sign-off.
+
+## The company's shared folder (`shared.md`)
+When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. The company's name, what it does, who it serves, its markets, languages and legal details come from those files and are not asked again; the interview asks only what they do not answer, and each such line in the brief names its source file. A list of what is not to be published becomes acceptance checks. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.

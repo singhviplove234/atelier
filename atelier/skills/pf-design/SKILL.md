@@ -59,3 +59,6 @@ Before the artifact is shown for approval, run **the AI-look check** in `${CLAUD
 - Build, scaffold or write code here.
 - Store any secret in `factory.json` or the brief.
 - Create a second Design System unless asked.
+
+## The company's shared folder (`shared.md`)
+When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. Take the company facts for the brief from those files, each line naming its source file, and ask only what they do not answer. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.

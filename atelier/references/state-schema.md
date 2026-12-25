@@ -174,3 +174,6 @@ Two fields, added to `maintenance` by `/pf-maintain` the first time it needs the
 
 ## The learning log - written by every command (added 25 Dec 2026)
 Before a reply ends: when the turn brought a fault in this plugin, a workaround, a correction from the user, a wish, a finding or a result, add one line to `<project folder>/learning/LOG-<seat>.jsonl` (`learning.md`, "The learning log"). The line is a record on the user's computer and changes no behaviour. A seat that cannot reach the folder says so and logs nowhere else.
+
+## The shared folder (added 25 Dec 2026)
+`shared`: `{ "pointer": "SHARED.md", "group": "", "last_read": [ { "file": "", "size": 0, "changed": "", "at": "" } ] }`, written by the commands that read a company's shared folder (`shared.md`). Absent on a project with no pointer. It holds file names, sizes and dates: no company fact is stored in `factory.json` because of it.

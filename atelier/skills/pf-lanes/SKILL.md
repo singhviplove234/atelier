@@ -52,3 +52,6 @@ At every `status`, look for hand-over notes that are `taken` and make sure the p
 
 ## Security bulletins at `status`
 After the table, read the "Newest bulletin" line of `${CLAUDE_PLUGIN_ROOT}/references/bulletins.md` and this project's `maintenance.bulletins`. When the project is behind or has an open one, print the one line that file gives. A live project with an empty `maintenance.schedule` gets one more line: `Nothing checks this live project between visits. /pf-maintain <slug> --schedule weekly sets that up.` Decide no bulletin here, and write nothing to `maintenance`.
+
+## The shared folder at `status`
+When the project folder holds `SHARED.md` (`shared.md`): compare each file in `shared.last_read` with its size and date now, and print `shared: current`, `shared: changed since last read (<file>)` or `shared: not reachable`. Read no file here.

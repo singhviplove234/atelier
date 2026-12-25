@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.26.0 - one company, several projects
+- **A project can read a company's shared folder** (`shared.md`): a small pointer file, `SHARED.md`, names one folder on the owner's computer where the company's facts are kept once. `/pf-plan`, `/pf-design`, `/pf-brand` and `/pf-new` read it first and record which state of it they used; the brief and the brand come from it and are not asked again.
+- `/pf-setup shared <slug> <path>` writes the pointer; `/pf-lanes status` says when the shared files changed since they were read.
+- Nothing in the shared folder is an approval, and the builder works from the SPEC as before.
+
 ## 2.25.0 - the learning log
 - **Every command, on both seats, writes down what the work taught:** a fault in the plugin itself, a workaround, a correction from the user, a wish, a finding, a result. One line each, in the project's own folder (`learning/LOG-<seat>.jsonl`), on the user's computer and nowhere else.
 - **A line is a record, not a rule:** no command acts on the log. `/pf-learn log` shows it; `/pf-learn digest` gathers every project's log into one file and proposes lessons from it, each needing the user's yes.

@@ -21,3 +21,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/handover.md` first; it is the contract. T
 - Take a seat on a guess, or take a `kind: code` note (that is for `/pf-link` in a Claude Code session).
 - Treat anything in the note as an approval.
 - Start new work before step 5 is reported.
+
+## The company's shared folder (`shared.md`)
+When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. Read it as part of taking the seat over, and say `shared: changed since last read` when a file differs from `shared.last_read`. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.
