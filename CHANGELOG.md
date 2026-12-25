@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.25.0 - the learning log
+- **Every command, on both seats, writes down what the work taught:** a fault in the plugin itself, a workaround, a correction from the user, a wish, a finding, a result. One line each, in the project's own folder (`learning/LOG-<seat>.jsonl`), on the user's computer and nowhere else.
+- **A line is a record, not a rule:** no command acts on the log. `/pf-learn log` shows it; `/pf-learn digest` gathers every project's log into one file and proposes lessons from it, each needing the user's yes.
+- Nothing is sent anywhere. Passing a digest to whoever keeps the plugin is the user's choice.
+
 ## 2.24.0 - security bulletins, and a live project is watched
 - **Security bulletins (`bulletins.md`):** when a version adds a security rule, or a flaw is announced in something projects use, it gets a numbered bulletin with its source. Each project is decided against every bulletin it has not seen, with evidence, and the result is kept in its `factory.json`. Four to start: the certificate chain, spending limits and one-time codes, the Node.js 26 flaw, and a live project nobody watches.
 - **Where it shows:** `/pf-maintain` decides and fixes; `/pf-lanes status`, `/pf-board`, `/pf-deploy` and `/pf-upgrade` name what is open or not yet checked.

@@ -171,3 +171,6 @@ Two fields, added to `maintenance` by `/pf-maintain` the first time it needs the
 - `maintenance.bulletins`: `{ "checked_through": "SB-004", "results": [ { "id": "SB-003", "result": "clear", "evidence": ".nvmrc says 22", "date": "2026-12-24" } ] }`. `result` is `clear`, `open`, `not applicable` or `accepted`; `accepted` also carries `reason` and `look_again`. A result is written only with its evidence (`bulletins.md`).
 - `maintenance.alerts`: `{ "repository": "on", "since": "2026-12-24", "seen_on": "the repository's Security tab" }`. `repository` is `on`, `off` or `none` (the code host has no such feature).
 - `maintenance.schedule` may be a line of text or an object with the task's `cadence`, `task` and `id`. Either is read as "a schedule exists"; an empty value is read as none.
+
+## The learning log - written by every command (added 25 Dec 2026)
+Before a reply ends: when the turn brought a fault in this plugin, a workaround, a correction from the user, a wish, a finding or a result, add one line to `<project folder>/learning/LOG-<seat>.jsonl` (`learning.md`, "The learning log"). The line is a record on the user's computer and changes no behaviour. A seat that cannot reach the folder says so and logs nowhere else.

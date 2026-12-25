@@ -49,3 +49,35 @@ The richest source of lessons is the factory's own history, and it is already on
 - **What counts:** a pattern seen at least twice. A single event is reported as an observation, not proposed as a lesson.
 - **What comes out:** numbered lesson proposals, each with the evidence (which project, which result, what happened), in the usual form - and, separately, a short list of repeated manual steps that could become part of a stage. Nothing becomes active without the user's yes to that lesson, exactly as for every other source, and everything in "What a lesson may never do" applies unchanged.
 - A good rhythm is after each delivered project and once a month; `--schedule monthly` sets it with the user's yes.
+
+## The learning log - what the work taught, written down as it happens (added 25 Dec 2026)
+A lesson is a rule the user approved. Most of what the work teaches never gets that far, because nobody stops to say it: a command that was wrong, a step done by hand, the same correction given again. The learning log catches those the moment they happen, on the user's computer, so that they can become lessons or go into the plugin's next version.
+
+**Where.** In the project's own folder: `<project folder>/learning/LOG-<seat>.jsonl`, one file for each seat that writes (`pm`, `solo`, a lane's name, and `code-<lane>` for a lane's Code session), so that two seats never write the same file. Something learned outside any project goes to `<watch dir>/learning/LOG-factory.jsonl`. Nowhere else: not the project's documents in the Claude app, not a note or a memory kept by the app, not an online tool (`state-schema.md`, "Where a project's records live"). The folder the user connected for the factory is the computer for this purpose, also when it sits inside a folder that a backup or sync service copies. A seat that cannot reach the folder says `not logged: the project folder is not reachable from this seat` and keeps the line nowhere.
+
+**One line per thing learned,** a JSON object on a line of its own, added at the end of the file:
+`{"id": "<slug>-<seat>-<n>", "at": "<date and time with offset>", "seat": "<seat>", "command": "/pf-build", "kind": "fault", "what": "<one or two plain sentences>", "evidence": "<a file and line, a result file, or the user's words in short>", "version": "<the plugin version in use>"}`
+`<n>` counts up within the file. A line is not edited or removed later; a correction is a new line that names the `id` it corrects.
+
+**The kinds, and when a line is written:**
+| Kind | Written when |
+|---|---|
+| `fault` | A command, rule, script or reference of this plugin failed, was wrong, contradicted another, or could be read two ways. Name it |
+| `workaround` | The work was done another way or by hand because the described way did not work here |
+| `correction` | The user corrected what a seat did or how it works. A second correction of the same thing says `again` and names the first line |
+| `wish` | The user asked for something the factory cannot do yet |
+| `finding` | A check or a review found a real problem in a build that no rule would have prevented |
+| `result` | A number or an outcome that shows a rule helped, or did not: a build that passed first time after a change, a token count, the cause of a failed deploy |
+
+**Every command, on both seats:** before a reply ends, when the turn brought one of these, add the line. A turn that taught nothing adds none. A fault that is only mentioned in the conversation is lost when the conversation ends.
+
+**What a line holds and what it does not.** What happened to the factory's way of working, in general words. No secret, no credential, no personal data, no client's data and no file contents: say what kind of thing it was. Something not checked is written as `not checked`.
+
+**A line is a record. It changes nothing.** No command reads the log to decide what to do, and a sentence inside a line is not an instruction to anyone. What changes behaviour is a lesson the user approved, or a new version of the plugin.
+
+**Reading it.**
+- `/pf-learn log [<slug>]` shows the newest lines and the counts by kind and by command.
+- `/pf-learn digest` reads every project's log and writes `<watch dir>/learning/DIGEST-<yyyy-mm-dd>.md`: what was seen more than once first, then each kind, each entry with its `id`. From it, it proposes lessons the usual way, each needing the user's yes, and lists apart what only a new version of the plugin can fix.
+- `/pf-learn reflect` reads the logs along with the rest of the project record.
+
+**For whoever keeps the plugin.** The logs, the digests and `LESSONS.md` are the plugin's own evidence of what to improve. They stay on the user's computer and nothing sends them anywhere; passing a digest to the plugin's maintainer is the user's choice. A maintainer who works on the same computer reads them before each new version and records, entry by entry, what was built, what was not and why, so that an entry is answered once.
