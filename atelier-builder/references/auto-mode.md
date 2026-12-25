@@ -72,3 +72,6 @@ Parked with its question, never done - unless it is one of the things the user p
 
 ## Founder-only jobs found while clearing the path
 Each one is guided there and then, page by page, as `founder-steps.md` says - before the one yes that starts auto mode, never during auto hours.
+
+## A seat that loses the computer during the hours (added 25 Dec 2026)
+When a lane's or the PM's folder tools disappear, or its link to the computer is gone, in the middle of the hours: that seat stops new work and holds its finished records in its own conversation under the fixed line `PF-HELD <slug> <seat> <file name>`. Nothing is written to the Claude app's project documents or anywhere online in the meantime. The item is parked with the note `seat lost the computer: <seat>`, the run goes on with the items that do not need that seat, and the report lists every held record so that none stays only in a conversation.

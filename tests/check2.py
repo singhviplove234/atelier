@@ -841,7 +841,7 @@ check(not os.path.exists(f"{B}/references/bulletins.md"), "bulletins.md: kept on
 for p_ in ("# Security bulletins - how a running project hears about a rule or a flaw found after it was built", "Added in 2.24.0 (24 Dec 2026)", "## What a bulletin is", "A release that adds such a rule and no bulletin is incomplete", "only after the primary source was opened", "Numbers only go up", "## Deciding a bulletin for one project", "It reads; it changes nothing", "A result with no evidence is not recorded", "every bulletin is decided for it once", "## Where the check runs", "| `/pf-maintain` |", "| `/pf-lanes status` |", "| `/pf-board` |", "| `/pf-deploy` |", "| `/pf-upgrade` |", "`Security: <n> bulletin(s) not yet checked for this project, <m> open (<numbers>). /pf-maintain <slug> checks and fixes them.`", "no line is printed", "## An open bulletin", "A bulletin does not let a change skip a gate", "recorded as `accepted` with the owner's reason and a date to look again", "## What this cannot do", "is watched by nothing in this plugin", "only after that version is installed", "## The bulletins"):
     check(p_ in BU_, f"bulletins.md: {p_[:46]}")
 rows_ = [l_ for l_ in BU_.split("\n") if l_.startswith("| SB-")]
-check(len(rows_) == 4, "bulletins.md: four bulletins")
+check(len(rows_) >= 4, "bulletins.md: at least the first four bulletins")
 nums_ = [int(l_[5:8]) for l_ in rows_]
 check(nums_ == sorted(set(nums_)) and nums_[0] == 1 and nums_[-1] == len(nums_), "bulletins.md: numbers go up by one, none missing or repeated")
 check(f"Newest bulletin: SB-{nums_[-1]:03d}" in BU_ and BU_.count("Newest bulletin: SB-") == 1, "bulletins.md: the newest-bulletin line names the last row")
@@ -925,5 +925,24 @@ for s_, ps_ in (("pf-setup", ("## `/pf-setup shared <slug> <path>`", "do not gue
     check("marked `not checked`" in t_ or s_ in ("pf-setup", "pf-lanes"), f"{s_}: a folder that cannot be reached is said")
 for f_, t_, a_ in (("shared.md", SHD_, "# One company"), ("state-schema.md", SS25b_, "## The shared folder (added 25 Dec 2026)")):
     check(not _re25b.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the shared-folder text uses no emphasis words")
+
+# --- 25 Dec 2026: one home, nothing removed, a seat that has lost the computer
+import re as _re25c
+SSc_ = read(f"{C}/references/state-schema.md")
+for p_ in ("## One home, nothing removed, and a seat that has lost the computer (added 25 Dec 2026)", "1. **One home.**", "asks for it once, by name", "writes nothing into any other folder", "does not make a `Atelier` folder or a project folder in whatever folder happens to be connected", "2. **Nothing is removed because of a rule about where things belong.**", "It is not an order to delete, move or tidy", "is named to the owner with its place and left exactly as it is", "Removing it is the owner's decision", "3. **A seat that has lost the computer keeps its work in view.**", "does not write to the Claude app's project documents or anywhere online", "`PF-HELD <slug> <seat> <file name>`", "on the owner's yes, checks that it arrived whole"):
+    check(p_ in SSc_, f"state-schema.md: {p_[:46]}")
+for f_ in ("handover.md", "auto-mode.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins after the 25 Dec additions")
+HOc_ = read(f"{C}/references/handover.md")
+for p_ in ("## Typing into every conversation - what the run reports (added 25 Dec 2026)", "is listed, not skipped", "`could not be opened`", "`no answer yet`, not as skipped or failed", "`held in its conversation`", "- **Nothing is removed by this run.**"): check(p_ in HOc_, f"handover.md: {p_[:46]}")
+AMc_ = read(f"{C}/references/auto-mode.md")
+for p_ in ("## A seat that loses the computer during the hours (added 25 Dec 2026)", "`PF-HELD <slug> <seat> <file name>`", "`seat lost the computer: <seat>`", "so that none stays only in a conversation"): check(p_ in AMc_, f"auto-mode.md: {p_[:46]}")
+check("under `PF-HELD`, so that it can be saved later" in read(f"{C}/references/learning.md") and "nothing is removed" in read(f"{C}/references/learning.md"), "learning.md: a line that cannot be logged is shown, and nothing is removed")
+check("A copy found there is named to the owner and left." in read(f"{C}/references/shared.md"), "shared.md: a copy in a wrong place is named and left")
+check("Nothing is deleted or moved because of this rule." in read(f"{B}/skills/pf-next/SKILL.md"), "builder pf-next: the log rule is not an order to delete")
+BUc_ = read(f"{C}/references/bulletins.md")
+check("| SB-005 | 25 Dec 2026 | 2.27.0 | high |" in BUc_ and "Newest bulletin: SB-005" in BUc_, "bulletins.md: SB-005 carries this version and is the newest")
+for f_, t_, a_ in (("state-schema.md", SSc_, "## One home, nothing removed"), ("handover.md", HOc_, "## Typing into every conversation"), ("auto-mode.md", AMc_, "## A seat that loses the computer")):
+    check(not _re25c.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the one-home text uses no emphasis words")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

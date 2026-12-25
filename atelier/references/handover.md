@@ -102,3 +102,10 @@ At every `/pf-lanes status`, and before a hand-off, the PM looks at each lane's 
 - Run `/pf-lanes seat` to move the PM's address from a conversation that is not the PM seat. Only `/pf-new` on a PM hand-over, or the PM seat itself, moves it.
 - Retire the PM seat on anything but the owner's own `/pf-retire` in its conversation.
 - Start a replacement session in a cloud environment, or type anything but `/pf-link` and the proof into a session this seat started.
+
+## Typing into every conversation - what the run reports (added 25 Dec 2026)
+From a real run over the conversations of one long project on 25 Dec 2026, by a tool that types its lines the same way.
+- **A page the browser tool cannot open is listed, not skipped.** A conversation that answers with a blocked or unavailable page goes on the owner's list by its title, with the reason `could not be opened`.
+- **One look is too early.** A long conversation can take many minutes to answer a typed line. A seat with no `HANDOVER-<seat>.md` at the first look is looked at once more at the backstop (`token-budget.md` rule 3), and until then it is reported as `no answer yet`, not as skipped or failed.
+- **A seat that answers but cannot reach the folder** gives its note whole in its own conversation under the fixed line `PF-HELD <slug> <seat> <file name>`. The PM lists it as `held in its conversation`; on the owner's yes the PM saves the note into the project folder and checks that it arrived whole. Nothing is written to the Claude app's project documents in the meantime.
+- **Nothing is removed by this run.** A note or a record found in a wrong place is named on the owner's list and left where it is.

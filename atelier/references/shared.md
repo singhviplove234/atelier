@@ -32,7 +32,7 @@ written: <timestamp>
 - **The brand** (`/pf-brand`): when the shared files hold the name, the logo, the colours, the type or the voice, `/pf-brand` uses them and does not propose its own. The kit in the repository is built from those files, and its README names each source file with its date. Where the shared files are silent, `/pf-brand` works as usual and offers the result for the inbox.
 - **What is not to be published:** a list in the shared files of what is not said or shown goes into the SPEC as acceptance checks, so that the build is tested against it.
 - **The builder does not read the shared folder.** A request carries what it needs in the SPEC, with the source file named. The Code session works from the request as before.
-- What the product itself has to contain (a logo file, the legal name on a page) is copied into the repository, because a product cannot point at the owner's computer. Nothing else is copied: no shared file is saved into the project folder, a note or a log.
+- What the product itself has to contain (a logo file, the legal name on a page) is copied into the repository, because a product cannot point at the owner's computer. Nothing else is copied: no shared file is saved into the project folder, a note or a log. A copy found there is named to the owner and left.
 
 ## Adding to it - the inbox
 - A factory seat changes one file in the shared folder: the inbox named in the pointer. Every other file there is changed only by the keeper.

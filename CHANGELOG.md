@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.27.0 - one home, nothing removed, a seat that has lost the computer
+- **One home:** a command that cannot see the project's folder asks for it once and writes nothing into any other folder; it does not make a second one.
+- **A rule about where records are kept is not an order to delete:** a file found in a wrong place is named to the owner and left.
+- **A seat that has lost its link to the computer** holds its finished records in its own conversation under `PF-HELD` and writes nothing online; a seat that can reach the folder saves them on the owner's yes.
+- A run that types into every conversation lists the pages it could not open and looks twice before reporting no answer. Security bulletin SB-005.
+
 ## 2.26.0 - one company, several projects
 - **A project can read a company's shared folder** (`shared.md`): a small pointer file, `SHARED.md`, names one folder on the owner's computer where the company's facts are kept once. `/pf-plan`, `/pf-design`, `/pf-brand` and `/pf-new` read it first and record which state of it they used; the brief and the brand come from it and are not asked again.
 - `/pf-setup shared <slug> <path>` writes the pointer; `/pf-lanes status` says when the shared files changed since they were read.
