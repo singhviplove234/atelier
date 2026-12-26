@@ -33,3 +33,6 @@ Finish with the one list for the owner, and log each retire in `factory.json` (`
 - Write a secret, a token or a customer's details into the note.
 - Carry on working in this conversation after the note is written, except to answer the owner's questions about it.
 - Retire the PM seat from `/pf-retire lanes`, a `PF-RETIRE` line, auto mode or your own judgement.
+
+## After the replacements are proved
+`/pf-retire` itself archives nothing. With `archive_old: "yes"`, once a lane's replacement is proved the PM seat archives the old conversation or session from the browser (`handover.md`, "The old one is archived once the new one is proved") and counts them in its report: retired, replaced, archived, left to the owner.

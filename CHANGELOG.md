@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.32.0 - the old conversation is archived once the new one is proved
+- Once the owner has agreed (`archive_old`), a retired conversation or session is archived from the browser after its replacement is proved. Archive only, the right page checked first, nothing archived while it still holds unsaved records. The PM's own old conversation is left for the owner.
+
 ## 2.31.0 - the lead replaces every lane; models and instructions kept current
 - **The PM seat retires and replaces every lane's sessions by itself,** the Cowork seat as well as the Code session, one half of a lane at a time, once the owner has agreed.
 - **The newest model of a lane's tier is looked up at every start;** a session on an older model of its tier is replaced at the next quiet moment.

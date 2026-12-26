@@ -30,3 +30,6 @@ After taking the note, set this conversation's title to `<slug> - <seat>` with t
 
 ## The seat's start
 When the role is `lane`, write `lanes.<lane>.seat_started` with the time the note was taken, or give it to the PM seat in the `PF-LANE` line when only the PM writes `factory.json`.
+
+## Archiving the old conversation
+With `archive_old: "yes"` in `factory.json`: in a project with a PM seat, the PM archives the old conversation after this note is `taken`; in a solo project, do it here after step 5 (`handover.md`, "The old one is archived once the new one is proved"). Without it, end as step 5 says.

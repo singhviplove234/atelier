@@ -196,3 +196,6 @@ Three rules about a project's records. Each answers a fault seen on a real run a
 ## The Cowork seat's start, and models seen (added 26 Dec 2026)
 - `lanes.<name>.seat_started`: when the lane's Cowork seat was taken (`/pf-new`), used by the long check.
 - `maintenance.models_seen`: the model names this project has recorded, each with the day it was first seen; a new one starts the instruction review (`maintenance.md`).
+
+## Archiving (added 26 Dec 2026)
+- `archive_old`: `"yes"` once the owner agreed that a retired conversation or session is archived from the browser after its replacement is proved (`handover.md`, "The old one is archived once the new one is proved"). Absent: the owner archives by hand.

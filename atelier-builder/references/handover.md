@@ -157,3 +157,16 @@ In a project with several lanes the PM seat looks after every lane's sessions by
 4. **A newer model of the lane's tier.** When the model menu offers a newer model of the assigned tier than the one recorded in `started`, the session is due at the next check with nothing in flight. A model is changed only at a fresh start (`models.md`), so the change is made by replacing the session.
 5. **A started conversation that waits for the owner.** Seen on 26 Dec 2026: a conversation started from the browser stopped at a permission question that only the owner could answer, and did its work once he allowed it. So when the note is not taken in ten minutes, the PM says at once, in one line: `<seat>: the new conversation "<title>" may be waiting for a permission - please open it and allow or refuse`. After the owner's word it looks at the note for another ten minutes. It starts no second conversation and answers no permission question itself.
 6. Every step is logged with `stage: "retire"`.
+
+## The old one is archived once the new one is proved (added 26 Dec 2026)
+Until now the owner archived every retired conversation and session by hand. Once the owner has agreed (`archive_old: "yes"`, asked together with `code_spawn` and `cowork_spawn`), the seat that proved the replacement archives the old one from the browser. In a project with lanes that is the PM seat; in a solo project it is the new conversation itself.
+
+1. **When.** Only after the replacement is proved: for a Cowork seat, its note is `taken` with a `new:` link (`/pf-new`); for a Code session, the new session is linked, proved and passed its three checks (`/pf-link`). `/pf-retire` itself still archives nothing.
+2. **Which.** The conversation or session on the note's `from:` line. Its page is opened and its title or link compared with that line before anything is clicked. No match: nothing is archived.
+3. **How.** With the page's own Archive control. Archive only - a delete control is not used, whatever the page offers.
+4. **Not yet, when** the note names work in flight that the new seat has not confirmed it has, or the old conversation holds records under `PF-HELD` that are not yet saved in the project folder (`state-schema.md`). Those are settled first.
+5. **Control not found, or the page cannot be opened:** leave it, and put one line on the owner's list: `archive by hand: <title> <link>`. One attempt.
+6. **The PM's own old conversation** is left for the owner.
+7. Logged: `{stage: "retire", event: "archived <lane> <cowork|code>: <title>"}` or `"archive left to the owner: <title> - <why>"`.
+
+So the full round for a lane is: retire (the note is written) - start the replacement - prove it - archive the old one. `/pf-retire lanes` runs it for every lane, Cowork seats and Code sessions; `/pf-new` takes a Cowork seat; `/pf-link` takes a Code session, or all the lanes that session serves.

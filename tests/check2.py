@@ -1026,4 +1026,15 @@ for f_, ps_ in (("pf-lanes", ("a long Cowork lane seat is retired and replaced l
     t_ = read(f"{C}/skills/{f_}/SKILL.md")
     for p_ in ps_: check(p_ in t_, f"{f_}: {p_[:44]}")
 
+# --- 26 Dec 2026 (late night): the old one is archived once the new one is proved
+import re as _re26e
+check(read(f"{C}/references/handover.md") == read(f"{B}/references/handover.md"), "handover.md: the same in both plugins after the archive step")
+HO26e_ = read(f"{C}/references/handover.md")
+for p_ in ("## The old one is archived once the new one is proved (added 26 Dec 2026)", "`archive_old: \"yes\"`", "the seat that proved the replacement archives the old one", "Only after the replacement is proved", "`/pf-retire` itself still archives nothing", "on the note's `from:` line", "No match: nothing is archived", "Archive only - a delete control is not used", "records under `PF-HELD`", "`archive by hand: <title> <link>`", "**The PM's own old conversation** is left for the owner", "retire (the note is written) - start the replacement - prove it - archive the old one"):
+    check(p_ in HO26e_, f"handover.md: {p_[:46]}")
+check(not _re26e.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", HO26e_[HO26e_.index("## The old one is archived once the new one is proved"):]), "handover.md: the archive text uses no emphasis words")
+check("`archive_old`" in read(f"{C}/references/state-schema.md") and "Absent: the owner archives by hand" in read(f"{C}/references/state-schema.md"), "state-schema.md: archive_old")
+check("## Archiving the old conversation" in read(f"{C}/skills/pf-new/SKILL.md"), "pf-new: archiving")
+check("retired, replaced, archived, left to the owner" in read(f"{C}/skills/pf-retire/SKILL.md"), "pf-retire: the count names archived")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
