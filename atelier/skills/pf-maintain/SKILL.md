@@ -50,3 +50,6 @@ Before the pass, read `${CLAUDE_PLUGIN_ROOT}/references/bulletins.md`: decide ev
 
 ## 5b. A live project is watched (`maintenance.md`)
 On every run of a live project: see that the schedule exists and that its task can read the project folder; see that the repository's alerts are on, or guide the owner through switching them on (the owner's click, `founder-steps.md`); read the alerts open on the repository's Security tab and treat each as a finding. Record `maintenance.alerts`. A live project with no schedule is reported as a finding, with the one command that sets it.
+
+## 5c. Models and instructions (`models.md`, `maintenance.md`)
+On every run: read Anthropic's "Models overview" page again and compare it with the approved list; then run the review in `maintenance.md`, "Instructions age with the models". Proposals only - the owner decides each line.

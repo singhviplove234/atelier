@@ -67,3 +67,9 @@ One line per seat and kind; `pm cowork:` is always the first. A Code session tha
 
 ## A tier for every lane, written where the PM reads it (added 26 Dec 2026)
 The approved list is also written into `factory.json` as `lanes.<lane>.model`, a tier name and not a version number, so that a replacement started weeks later still starts on the model the owner approved, whatever version that tier has by then. A lane with no tier there has no assigned model: the PM asks before it starts a session for it (`handover.md`, "A fresh session starts on its assigned model").
+
+## The newest model of a tier, checked at every start (added 26 Dec 2026)
+A lane is assigned a tier. Which model that is changes when a new one is released, so it is looked up each time and not remembered.
+1. At every start the PM reads the model menu the page offers and takes the newest model of the lane's tier. The exact name goes into `lanes.<lane>.started.model`.
+2. A model name this project has not recorded before is logged once: `{stage: "maintain", event: "model seen: <name> (<tier>)"}`. That line starts the review of the project's standing instructions (`maintenance.md`, "Instructions age with the models").
+3. At every `/pf-lanes models` and every `/pf-maintain` the PM reads Anthropic's "Models overview" page again. When what a tier is recommended for has changed, it proposes a new list with one reason per line, and the owner approves it. The PM does not move a lane to another tier by itself.

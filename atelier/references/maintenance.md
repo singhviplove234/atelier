@@ -64,3 +64,14 @@ A maintenance run finds a flaw only on the day it runs. Three things cover the d
 **3. Bulletins.** Step 1 of every run starts by deciding the security bulletins this project has not been decided for (`bulletins.md`).
 
 The schedule and the alerts only report. Neither changes a live product.
+
+## Instructions age with the models (added 26 Dec 2026)
+An instruction written for an older model can hold a newer one back; Anthropic's own audit commands look for such text (`token-budget.md`, "The audit commands"). A project's standing instructions are in four places: the project's instructions, `LESSONS.md`, the standing rules in the lane files, and the repository's own instruction file.
+
+**When:** a `model seen` line is logged (`models.md`), and at every `/pf-maintain`.
+
+1. Every lesson and standing rule carries the date it was written. One written before the newest model of its seat's tier was first seen is listed as `review`. It is not removed and stays in force until the owner decides.
+2. The PM hands the lane's Code session one request: run the audit commands on the project's instruction files and return what they propose. The commands change nothing.
+3. The PM shows the owner one list: keep, reword or retire, each with its reason. The owner decides each line.
+4. Rules about safety and approval are not on that list: what needs the owner's yes, secrets, scope, what is not typed where. They are not a matter of style, and a newer model does not make them old.
+5. Text in the factory's own files that seems outdated is not changed in the project. It is written into the learning log for whoever keeps the plugin: `kind: finding`, `what: instruction may be outdated: <file> - <why>`.

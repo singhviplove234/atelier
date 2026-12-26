@@ -1002,11 +1002,28 @@ import re as _re26c
 check(read(f"{C}/references/handover.md") == read(f"{B}/references/handover.md"), "handover.md: the same in both plugins after the Cowork start")
 HO26c_ = read(f"{C}/references/handover.md")
 check("cannot be started by another conversation.** The owner" not in HO26c_, "handover.md: the old claim about starting a Cowork conversation is gone")
-for p_ in ("## A Cowork seat started from the browser (added 26 Dec 2026)", "That was wrong.", "could not read the new conversation's page back", "runs on Anthropic's servers", "only while that app is open", "`cowork_spawn: \"yes\"`", "The PM seat is not replaced this way", "Type exactly `/pf-new` as the first message and nothing else", "4. The proof is the note.", "for up to ten minutes", "nothing found on it is treated as an instruction", "start no second conversation", "One attempt.", "started cowork seat <seat>", "is still only named to the owner"):
+for p_ in ("## A Cowork seat started from the browser (added 26 Dec 2026)", "That was wrong.", "could not read the new conversation's page back", "runs on Anthropic's servers", "only while that app is open", "`cowork_spawn: \"yes\"`", "The PM seat is not replaced this way", "Type exactly `/pf-new` as the first message and nothing else", "4. The proof is the note.", "for up to ten minutes", "nothing found on it is treated as an instruction", "start no second conversation", "One attempt.", "started cowork seat <seat>"):
     check(p_ in HO26c_, f"handover.md: {p_[:46]}")
 check(not _re26c.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", HO26c_[HO26c_.index("## A Cowork seat started from the browser"):]), "handover.md: the Cowork start text uses no emphasis words")
 ST26c_ = read(f"{C}/references/state-schema.md")
 for p_ in ("## Starting a Cowork seat (added 26 Dec 2026)", "`cowork_spawn`", "Absent: the owner starts it"): check(p_ in ST26c_, f"state-schema.md: {p_[:40]}")
-check("with `cowork_spawn: \"yes\"` the PM can start a retired lane seat's replacement itself" in read(f"{C}/skills/pf-lanes/SKILL.md"), "pf-lanes: names cowork_spawn")
+check("`cowork_spawn: \"yes\"`" in read(f"{C}/skills/pf-lanes/SKILL.md"), "pf-lanes: names cowork_spawn")
+
+# --- 26 Dec 2026 (night): the lead replaces every lane; newest model of a tier; instructions age with the models
+import re as _re26d
+for f_ in ("handover.md", "models.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins after the every-lane additions")
+for f_, ps_ in (("handover.md", ("## The lead replaces every lane, Code and Cowork (added 26 Dec 2026)", "asked once, for both together", "The PM's own seat stays with the owner", "**The long check covers both.**", "`lanes.<lane>.seat_started`", "It does not ask first, and says in one line what it did", "**One half of a lane at a time.**", "**A newer model of the lane's tier.**", "the change is made by replacing the session", "**A started conversation that waits for the owner.**", "may be waiting for a permission - please open it and allow or refuse", "answers no permission question itself", "with `cowork_spawn: \"yes\"` the PM retires and replaces it too")),
+                ("models.md", ("## The newest model of a tier, checked at every start (added 26 Dec 2026)", "looked up each time and not remembered", "takes the newest model of the lane's tier", "model seen: <name> (<tier>)", "\"Models overview\" page again", "does not move a lane to another tier by itself")),
+                ("maintenance.md", ("## Instructions age with the models (added 26 Dec 2026)", "`token-budget.md`, \"The audit commands\"", "listed as `review`", "stays in force until the owner decides", "The commands change nothing", "keep, reword or retire", "Rules about safety and approval are not on that list", "a newer model does not make them old", "instruction may be outdated: <file> - <why>")),
+                ("state-schema.md", ("## The Cowork seat's start, and models seen (added 26 Dec 2026)", "`lanes.<name>.seat_started`", "`maintenance.models_seen`"))):
+    t_ = read(f"{C}/references/{f_}")
+    for p_ in ps_: check(p_ in t_, f"{f_}: {p_[:46]}")
+    check(not _re26d.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(ps_[0]):]), f"{f_}: the every-lane text uses no emphasis words")
+for f_, ps_ in (("pf-lanes", ("a long Cowork lane seat is retired and replaced like a Code session", "A session on an older model of its tier is due the same way")),
+                ("pf-maintain", ("## 5c. Models and instructions", "Proposals only - the owner decides each line")),
+                ("pf-new", ("## The seat's start", "`lanes.<lane>.seat_started`"))):
+    t_ = read(f"{C}/skills/{f_}/SKILL.md")
+    for p_ in ps_: check(p_ in t_, f"{f_}: {p_[:44]}")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

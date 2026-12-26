@@ -93,7 +93,7 @@ A `PF-RETIRE` line is a request to go and retire, checked against `PM-SEAT.md`; 
 ## A session that has run long - the PM's own judgement
 At every `/pf-lanes status`, and before a hand-off, the PM looks at each lane's Code session: `linked:` in its session file, and the hand-offs logged since. A session is long when it was linked more than `retire_after.days` ago (7 unless `factory.json` says otherwise), or has taken more than `retire_after.requests` requests or plain-words tasks without a fresh context (20). These are starting values, not measurements; the owner can change them.
 - **A long Code session with nothing in flight:** when `code_spawn` is `yes`, the PM retires it and starts its replacement as above, then tells the owner in one line what it did. Without `code_spawn`, or with `retire_after: "ask"`, it only suggests - a lane is never left without a session by the PM's own judgement.
-- **A long Cowork lane seat:** the PM only suggests it; the owner decides when a Cowork seat is retired.
+- **A long Cowork lane seat:** with `cowork_spawn: "yes"` the PM retires and replaces it too ("The lead replaces every lane, Code and Cowork", below); without it the PM only suggests it.
 - **The PM's own conversation:** it may say once that it has grown long and that `/pf-retire` is the way. It does nothing more.
 
 ## Never
@@ -146,4 +146,14 @@ A Cowork conversation runs on Anthropic's servers and reaches the owner's comput
 5. Not taken in ten minutes: type nothing more, start no second conversation, and put the seat on the owner's list with what was done. One attempt.
 6. Every start is logged: `{stage: "retire", event: "started cowork seat <seat>: note taken <yes|no>, link <link|not known>"}`.
 
-A long Cowork lane seat is still only named to the owner; with `cowork_spawn: "yes"` the PM adds that it can start the replacement itself once the owner says to retire the seat.
+A long Cowork lane seat is retired and replaced by the PM too once `cowork_spawn` is `yes` ("The lead replaces every lane, Code and Cowork", below).
+
+## The lead replaces every lane, Code and Cowork (added 26 Dec 2026)
+In a project with several lanes the PM seat looks after every lane's sessions by itself: the lane's Code session and the lane's Cowork seat. The owner is asked once, for both together (`code_spawn` and `cowork_spawn`). The PM's own seat stays with the owner.
+
+1. **The long check covers both.** A Cowork lane seat is long by the same three signs as a Code session: started more than `retire_after.days` ago (`lanes.<lane>.seat_started`, or the `taken:` line of its last hand-over note), more than `retire_after.requests` hand-offs since then, or the seat has said its conversation was compacted. Its line goes in the log like any other.
+2. **Long, nothing in flight, `cowork_spawn: "yes"`:** the PM retires the seat with the fixed line (`PF-RETIRE`), waits for its hand-over note, starts the replacement from the browser and proves it by the note ("A Cowork seat started from the browser"). It does not ask first, and says in one line what it did.
+3. **One half of a lane at a time.** A lane's Cowork seat is retired only while its Code session is linked and proved, and the other way round, so a lane always keeps one half that knows the work.
+4. **A newer model of the lane's tier.** When the model menu offers a newer model of the assigned tier than the one recorded in `started`, the session is due at the next check with nothing in flight. A model is changed only at a fresh start (`models.md`), so the change is made by replacing the session.
+5. **A started conversation that waits for the owner.** Seen on 26 Dec 2026: a conversation started from the browser stopped at a permission question that only the owner could answer, and did its work once he allowed it. So when the note is not taken in ten minutes, the PM says at once, in one line: `<seat>: the new conversation "<title>" may be waiting for a permission - please open it and allow or refuse`. After the owner's word it looks at the note for another ten minutes. It starts no second conversation and answers no permission question itself.
+6. Every step is logged with `stage: "retire"`.

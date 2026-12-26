@@ -192,3 +192,7 @@ Three rules about a project's records. Each answers a fault seen on a real run a
 
 ## Starting a Cowork seat (added 26 Dec 2026)
 - `cowork_spawn`: `"yes"` once the owner agreed that the PM seat may start a replacement Cowork conversation in the project from the browser (`handover.md`, "A Cowork seat started from the browser"). Absent: the owner starts it.
+
+## The Cowork seat's start, and models seen (added 26 Dec 2026)
+- `lanes.<name>.seat_started`: when the lane's Cowork seat was taken (`/pf-new`), used by the long check.
+- `maintenance.models_seen`: the model names this project has recorded, each with the day it was first seen; a new one starts the instruction review (`maintenance.md`).

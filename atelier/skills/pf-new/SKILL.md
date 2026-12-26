@@ -27,3 +27,6 @@ When the project folder holds `SHARED.md`: before the first question, read the r
 
 ## The seat's title
 After taking the note, set this conversation's title to `<slug> - <seat>` with the app's rename control when this session has one. Without one, show the exact title in one line for the owner to set. Write the title into the note's `new:` line (`handover.md`, "A Cowork seat names itself").
+
+## The seat's start
+When the role is `lane`, write `lanes.<lane>.seat_started` with the time the note was taken, or give it to the PM seat in the `PF-LANE` line when only the PM writes `factory.json`.

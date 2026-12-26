@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.31.0 - the lead replaces every lane; models and instructions kept current
+- **The PM seat retires and replaces every lane's sessions by itself,** the Cowork seat as well as the Code session, one half of a lane at a time, once the owner has agreed.
+- **The newest model of a lane's tier is looked up at every start;** a session on an older model of its tier is replaced at the next quiet moment.
+- **Instructions age with the models:** when a new model is first seen, and at every maintenance run, the project's standing instructions are reviewed with the audit commands. Proposals only; safety and approval rules are not on the list.
+- A started conversation that waits at a permission question is named to the owner at once.
+
 ## 2.30.0 - a Cowork seat can be started from the browser
 - **Correction:** earlier versions said a Cowork conversation cannot be started by another conversation. It can, from the project's page in the browser. Once the owner agrees (`cowork_spawn`), the PM seat starts a retired lane seat's replacement, types `/pf-new`, and reads the proof from the hand-over note in the project folder.
 
