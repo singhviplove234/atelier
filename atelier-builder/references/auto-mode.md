@@ -75,3 +75,6 @@ Each one is guided there and then, page by page, as `founder-steps.md` says - be
 
 ## A seat that loses the computer during the hours (added 25 Dec 2026)
 When a lane's or the PM's folder tools disappear, or its link to the computer is gone, in the middle of the hours: that seat stops new work and holds its finished records in its own conversation under the fixed line `PF-HELD <slug> <seat> <file name>`. Nothing is written to the Claude app's project documents or anywhere online in the meantime. The item is parked with the note `seat lost the computer: <seat>`, the run goes on with the items that do not need that seat, and the report lists every held record so that none stays only in a conversation.
+
+## Long sessions during the hours (added 26 Dec 2026)
+After every result that comes back during the hours, the PM runs the long check of `handover.md` ("A long session is replaced as a fixed step") for each lane and logs its line. A session found long is replaced between two requests, on its assigned model; a lane with a request in flight waits for the result first.

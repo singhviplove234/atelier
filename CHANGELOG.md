@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.29.0 - the assigned model, and long sessions replaced as a fixed step
+- **A fresh Code session starts on its assigned model:** every lane has a tier (`fable`, `opus`, `sonnet`, `haiku`) in `factory.json`; a project with no approved list gets one before the PM starts any replacement; the model is checked after the proof and put right before any work.
+- **A long session is replaced as a fixed, logged step:** before every hand-off, at every status and after every result during auto hours; long is days, requests, or a session that says its conversation was compacted.
+- The Code environment is recorded and chosen by name. A Cowork seat sets its own title.
+
 ## 2.28.0 - five things checked on their primary sources
 - **India's DPDP Rules as the Gazette has them:** when each rule applies, what the notice holds, withdrawal as easy as consent, a published contact, rights requests answered within ninety days, breach details within 72 hours. Each becomes an acceptance check and a point for a lawyer. Security bulletin SB-006.
 - **Anthropic's three audit commands** by name, what each reads, and how their output is treated: as proposals that go through the usual path.

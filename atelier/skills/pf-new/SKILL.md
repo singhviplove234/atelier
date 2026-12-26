@@ -24,3 +24,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/handover.md` first; it is the contract. T
 
 ## The company's shared folder (`shared.md`)
 When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. Read it as part of taking the seat over, and say `shared: changed since last read` when a file differs from `shared.last_read`. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.
+
+## The seat's title
+After taking the note, set this conversation's title to `<slug> - <seat>` with the app's rename control when this session has one. Without one, show the exact title in one line for the owner to set. Write the title into the note's `new:` line (`handover.md`, "A Cowork seat names itself").

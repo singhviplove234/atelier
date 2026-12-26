@@ -973,4 +973,28 @@ check("| SB-006 | 26 Dec 2026 | 2.28.0 | high |" in BU26_ and "Newest bulletin: 
 for f_, t_, a_ in (("compliance.md", K26_, "## India: what the Gazette text"), ("token-budget.md", T26_, "## The audit commands, as the same source"), ("handoff.md", H26_, "## Cloud sessions from the terminal"), ("design-standard.md", D26_, "## Colour roles - a primary"), ("brand.md", B26_, "## Colour roles in the kit")):
     check(not _re26.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the 26 Dec text uses no emphasis words")
 
+# --- 26 Dec 2026: the assigned model, the long check as a fixed step, the environment, a seat names itself
+import re as _re26b
+for f_ in ("handover.md", "models.md", "auto-mode.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins after the model and long-check additions")
+HO26_ = read(f"{C}/references/handover.md")
+for p_ in ("## A fresh session starts on its assigned model, and a long session is replaced (added 26 Dec 2026)", "**The model is assigned before a session exists.**", "`lanes.<lane>.model`", "a tier by name (`fable`, `opus`, `sonnet`, `haiku`), not a version number", "the newest model of that tier the page offers", "a lane whose model changed without anyone deciding it is visible", "It asks the owner once for the whole list", "starts no session by itself and says why", "3. A replacement is not started on an unassigned model.", "sets it with the page's own control and looks again, before any work", "no work goes to that session", "A session the owner starts by hand is checked the same way", "**The environment is recorded too.**", "`code_environment`", "Not offered: stop, start nothing and say so", "**A long session is replaced as a fixed step.**", "before every hand-off to a lane, at every `/pf-lanes status`, and after every result during auto hours", "A check that leaves no line did not happen", "`long: compacted`", "It does not ask first", "holds only where the owner set it in words", "no new request goes to it", "A lane is not left without a session", "they are not measurements", "**A Cowork seat names itself.**", "`<slug> - <seat>`"):
+    check(p_ in HO26_, f"handover.md: {p_[:46]}")
+check("neither known - leave it and say so" not in HO26_ and "neither known - no session is started" in HO26_, "handover.md: no replacement on an unknown model")
+check(HO26_.index("## Starting the replacement") < HO26_.index("## A fresh session starts on its assigned model"), "handover.md: the new section follows the older ones")
+for f_, ps_ in (("models.md", ("## A tier for every lane, written where the PM reads it (added 26 Dec 2026)", "a tier name and not a version number", "has no assigned model")),
+                ("auto-mode.md", ("## Long sessions during the hours (added 26 Dec 2026)", "After every result", "on its assigned model")),
+                ("state-schema.md", ("## Models, the environment and the long check (added 26 Dec 2026)", "`lanes.<name>.model`", "`code_environment`", "`long check`")),
+                ("bridge.md", ("## Before a hand-off: the long check and the model (added 26 Dec 2026)", "is replaced first", "gets one from the owner before a session is started"))):
+    t_ = read(f"{C}/references/{f_}")
+    for p_ in ps_: check(p_ in t_, f"{f_}: {p_[:46]}")
+    check(not _re26b.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(ps_[0]):]), f"{f_}: the new text uses no emphasis words")
+check(not _re26b.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", HO26_[HO26_.index("## A fresh session starts on its assigned model"):]), "handover.md: the new text uses no emphasis words")
+for p_, f_, ps_ in ((C, "pf-new", ("## The seat's title", "`<slug> - <seat>`", "the note's `new:` line")),
+                    (C, "pf-lanes", ("The check leaves one log line per lane", "a lane with no assigned model gets one from the owner")),
+                    (B, "pf-link", ("## The assigned model", "`model_assigned: <tier>`", "this session does not change its own model")),
+                    (B, "pf-next", ("## Saying when the conversation has been compacted", "`long: compacted`"))):
+    t_ = read(f"{p_}/skills/{f_}/SKILL.md")
+    for q_ in ps_: check(q_ in t_, f"{f_}: {q_[:44]}")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

@@ -184,3 +184,6 @@ ready | <n> missing
 ```
 
 Rules: plain text; first line is the version header; secrets never appear (env var names only); the builder deletes nothing.
+
+## Before a hand-off: the long check and the model (added 26 Dec 2026)
+Before step 0, run the long check for this lane and log its line (`handover.md`, "A long session is replaced as a fixed step"). A session found long with nothing in flight is replaced first, on the lane's assigned model, and the hand-off goes to the new session. A lane with no assigned model gets one from the owner before a session is started for it.

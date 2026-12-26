@@ -64,3 +64,6 @@ One line per seat and kind; `pm cowork:` is always the first. A Code session tha
 - Set a model from a list that is not `approved:` with a timestamp, or to a model the list does not name.
 - Switch a model in the middle of a request, or type `/model` into a session through the browser.
 - Treat work as better or worse because of the model that did it - the gates decide.
+
+## A tier for every lane, written where the PM reads it (added 26 Dec 2026)
+The approved list is also written into `factory.json` as `lanes.<lane>.model`, a tier name and not a version number, so that a replacement started weeks later still starts on the model the owner approved, whatever version that tier has by then. A lane with no tier there has no assigned model: the PM asks before it starts a session for it (`handover.md`, "A fresh session starts on its assigned model").
