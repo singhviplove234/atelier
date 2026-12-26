@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.30.0 - a Cowork seat can be started from the browser
+- **Correction:** earlier versions said a Cowork conversation cannot be started by another conversation. It can, from the project's page in the browser. Once the owner agrees (`cowork_spawn`), the PM seat starts a retired lane seat's replacement, types `/pf-new`, and reads the proof from the hand-over note in the project folder.
+
 ## 2.29.0 - the assigned model, and long sessions replaced as a fixed step
 - **A fresh Code session starts on its assigned model:** every lane has a tier (`fable`, `opus`, `sonnet`, `haiku`) in `factory.json`; a project with no approved list gets one before the PM starts any replacement; the model is checked after the proof and put right before any work.
 - **A long session is replaced as a fixed, logged step:** before every hand-off, at every status and after every result during auto hours; long is days, requests, or a session that says its conversation was compacted.

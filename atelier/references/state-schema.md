@@ -189,3 +189,6 @@ Three rules about a project's records. Each answers a fault seen on a real run a
 - `code_environment`: the name of the environment on the owner's computer that this project's Code sessions run in, as the Claude Code page lists it.
 - `lanes.<name>.started` also carries `assigned` (the tier) and `environment`.
 - A `log` entry with `stage: "retire"` and an event starting `long check` is written for every lane at every check (`handover.md`).
+
+## Starting a Cowork seat (added 26 Dec 2026)
+- `cowork_spawn`: `"yes"` once the owner agreed that the PM seat may start a replacement Cowork conversation in the project from the browser (`handover.md`, "A Cowork seat started from the browser"). Absent: the owner starts it.

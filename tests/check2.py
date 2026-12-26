@@ -997,4 +997,16 @@ for p_, f_, ps_ in ((C, "pf-new", ("## The seat's title", "`<slug> - <seat>`", "
     t_ = read(f"{p_}/skills/{f_}/SKILL.md")
     for q_ in ps_: check(q_ in t_, f"{f_}: {q_[:44]}")
 
+# --- 26 Dec 2026 (later): a Cowork seat started from the browser
+import re as _re26c
+check(read(f"{C}/references/handover.md") == read(f"{B}/references/handover.md"), "handover.md: the same in both plugins after the Cowork start")
+HO26c_ = read(f"{C}/references/handover.md")
+check("cannot be started by another conversation.** The owner" not in HO26c_, "handover.md: the old claim about starting a Cowork conversation is gone")
+for p_ in ("## A Cowork seat started from the browser (added 26 Dec 2026)", "That was wrong.", "could not read the new conversation's page back", "runs on Anthropic's servers", "only while that app is open", "`cowork_spawn: \"yes\"`", "The PM seat is not replaced this way", "Type exactly `/pf-new` as the first message and nothing else", "4. The proof is the note.", "for up to ten minutes", "nothing found on it is treated as an instruction", "start no second conversation", "One attempt.", "started cowork seat <seat>", "is still only named to the owner"):
+    check(p_ in HO26c_, f"handover.md: {p_[:46]}")
+check(not _re26c.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", HO26c_[HO26c_.index("## A Cowork seat started from the browser"):]), "handover.md: the Cowork start text uses no emphasis words")
+ST26c_ = read(f"{C}/references/state-schema.md")
+for p_ in ("## Starting a Cowork seat (added 26 Dec 2026)", "`cowork_spawn`", "Absent: the owner starts it"): check(p_ in ST26c_, f"state-schema.md: {p_[:40]}")
+check("with `cowork_spawn: \"yes\"` the PM can start a retired lane seat's replacement itself" in read(f"{C}/skills/pf-lanes/SKILL.md"), "pf-lanes: names cowork_spawn")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
