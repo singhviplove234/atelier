@@ -34,3 +34,14 @@ What the factory does with it, in everything it writes for a session to read (re
 - **Delegation is offered, not ordered.** A request may say when a helper is worth it; it does not require one.
 - **A project's own instructions can have the same audit.** In the project's Code session the owner can run Claude Code's own audit, `/doctor prompt-audit`, after `claude update`. It proposes changes and the owner decides. The factory suggests it and never runs it unasked.
 None of this removes a gate (see "What this does not ask for").
+
+## The audit commands, as the same source gives them (added 26 Dec 2026)
+"Unhobbling agent harnesses" (Lance Martin, Anthropic, 8 Dec 2026, claude.dev/blog; read again 26 Dec 2026) names three commands, each run after `claude update` inside a Claude Code session:
+- `/doctor prompt-audit` - reads a project's own instructions: `CLAUDE.md` and its skills.
+- `/claude-api prompt-audit` - run in an agent's working directory; reads its prompts, tool descriptions and skills.
+- `/claude-api harness-audit` - reads the harness code, and uses saved problem reports as evidence when the project keeps them.
+How the factory uses them:
+- They are the owner's to start, in a Code session. The factory names the one that fits and does not run it unasked. For a product whose type is an AI agent (`product-types.md`), the second and third are offered at `/pf-harden`.
+- The source does not say whether a command changes files by itself. So its output is read as proposals: each change goes through the project's usual path - a branch, `verify`, review.
+- The source's own advice is to measure before and after. A change from an audit is kept only when the project's tests still pass and its measured cost has not risen.
+- What the source says to keep stays: required approvals, hard limits as backstops, narrow tools that enforce a boundary, and checks against clear completion criteria with limited retries.

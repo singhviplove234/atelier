@@ -54,3 +54,17 @@ The human approval gates do not move: **design sign-off**, **deploy go-live** (a
 
 ## A founder-only job is guided, never just handed over
 When a step is the owner's alone (a sign-in, a code, a token, a consent, a payment, a reserved final button), follow `founder-steps.md`: a guide card with every non-secret value ready, then one page at a time with the exact words on the page, non-secret fields filled, and each step watched and confirmed - by the Cowork seat in a browser, by the Code session on the computer. Never "please do X and tell me when it is done".
+
+## Cloud sessions from the terminal (added 26 Dec 2026)
+Source: Claude Code's own page "Use Claude Code in the cloud" (code.claude.com/docs, opened 26 Dec 2026). What it says:
+- `claude --cloud "<task>"` starts a new cloud session for the repository in the current directory. The cloud machine clones that repository's GitHub remote at the current branch, so local commits are pushed first. Each such command starts its own session, and the sessions run independently.
+- `claude -p "<message>" --cloud <session-id>` puts one message into a cloud session that is already running and exits without waiting for the answer. It works from any machine signed in with `claude auth login`; `--output-format json` returns `{ok, session_id, url}`.
+- `claude --teleport <session-id>` brings a cloud session into the terminal, from a checkout of the same repository.
+- A cloud session has approximate limits of 4 vCPU, 16 GB RAM and 30 GB disk, which "may change over time". It counts toward the plan's usage, with no separate charge for the machine, and several at once use the limits proportionately.
+- It needs sign-in with a claude.ai account. Organisations with Zero Data Retention or customer-managed encryption keys cannot start cloud sessions. In an Anthropic-hosted environment, network access is limited by default and git credentials stay outside the sandbox.
+What the factory does with it - mode B only, so only where the project's data may be built in the cloud (never by default for `data_sensitivity: high`):
+- **A second way to deliver a fixed line.** When the PM cannot type into a lane's cloud session through the browser, the PM's own Code session may send the same fixed line with `claude -p "<the line>" --cloud <session-id>`. The line, the authorized-session file and the proof are unchanged (`session-link.md`); only the way the line travels differs. A Remote Control session on the owner's computer is not a cloud session and cannot be reached this way.
+- **One lane, one cloud session, one branch.** Lanes that run at the same time each get their own session and their own branch, as in mode A.
+- **Lanes that test at the same time do not share one test database.** Each lane's tests run against a test database or schema of its own, made for the run and removed after it (`migrations.md` A). No lane tests against production.
+- **Usage is said before it is spent.** Several sessions at once draw on the same plan. The PM says how many it means to start and waits for the owner's yes.
+Not yet seen on a real project.

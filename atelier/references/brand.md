@@ -32,3 +32,6 @@ The chosen name and one-line description become the Brief's `Entity:` block (`se
 
 ## Never
 Present the name check as legal advice or as a guarantee. Register a domain, a handle or a trade mark. Copy another brand's name, mark, colours-and-layout together, or voice. Invent customer quotes, awards or numbers for the kit's examples.
+
+## Colour roles in the kit (added 26 Dec 2026)
+`BRAND.md` names each colour's role - primary, secondary when there is one, and the one accent - as `design-standard.md`, "Colour roles", has them. A brand that arrives with two colours is shown with and without one proposed accent, and the owner chooses. A locked brand's colours are not changed.

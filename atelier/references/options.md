@@ -34,6 +34,7 @@ An option is **off until chosen**. Choosing one never unlocks a paid tool by its
 | **Launch pack** (checklist, share images, waitlist, announcement drafts) | a live product that will be announced | `/pf-launch` | `options.launch_pack`, `launch` | `launch.md` |
 | **Feedback loop** | a live product with users | `/pf-feedback` | `options.feedback`, `feedback` | `feedback.md` |
 | **Experiments** | a growth item that is a guess, on a page with enough visitors | `/pf-grow --experiment` | `options.experiments`, `experiments` | `experiments.md` |
+| **Outside design system** (Astryx by Meta is the first one checked) | a product with many standard screens, where the owner prefers a ready component set | `/pf-plan` | `options.design_system` | `design-standard.md` "An outside design system" |
 The rows in bold are recorded under `factory.json.options` (the product type under `brief`); every other row keeps the field it already had — this page indexes them, it does not move them.
 
 ## Rules

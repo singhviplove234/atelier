@@ -88,3 +88,22 @@ A screen can meet every rule above and still look machine-made. Before a design 
 - **Pictures and icons:** an emoji used as an icon; a glossy abstract shape where the product itself should be shown; stock-style people who are not the product's users; icons from two different sets.
 - **Motion:** everything fading up on scroll at the same speed; hover effects on things that are not clickable.
 The fix is never "remove it": it is the specific choice the design direction calls for in that place - the product shown for real, one accent used with intent, type that carries the hierarchy, words only this product could say. Report `ai-look: <n> found, <n> fixed` with the remaining ones named.
+
+## Colour roles - a primary, an optional secondary, one contrasting accent (added 26 Dec 2026)
+Source: Google's Material Design guidance - the codelab "Customizing Material color" and Android's "Color roles and tokens" page, opened 26 Dec 2026. It gives three accent roles: primary, secondary and tertiary. The tertiary role is "used for contrasting accents" that balance the primary and secondary colours or bring "heightened attention to an element", and a secondary or tertiary colour with more saturation than the primary will outshine it.
+How this standard uses it - it sharpens "one accent" above and does not loosen it:
+- **A palette names its roles.** One primary brand colour; optionally a secondary close to it; and one contrasting accent. The accent is the "one accent" of this standard.
+- **The accent is for the few things that have to be noticed:** the main action, a badge, one highlight. It is not a background wash, and it does not outshine the primary.
+- **Two colours alone can read as flat.** When a brand arrives with two colours and no accent, `/pf-brand` and `/pf-design` show the direction twice - as given, and with one proposed accent - and the owner chooses. Three accents is still the fault listed under the tells of a generated design.
+- **A locked brand is not changed.** Where the brand's own files fix the colours, they are used as they are; an accent is proposed only where those files leave one open, and it is recorded as a proposal until the owner approves it.
+- Contrast rules above apply to every role.
+
+## An outside design system as an option (added 26 Dec 2026)
+The default stays this standard with components copied in. A project may instead choose a published design system when it has many standard screens (admin, settings, tables) and the owner prefers a ready set. It is an option (`options.md`), never a default, and it is chosen at plan time.
+The first one checked: **Astryx by Meta** (the `meta/astryx` repository on GitHub, page read 26 Dec 2026). The page gives: MIT licence; "Currently in Beta"; React 19 or later and StyleX; 150+ components; seven themes; a CLI whose `init` writes a guide into `AGENTS.md` or `CLAUDE.md`. Meta says it powers 13,000+ of its own apps.
+Rules for any outside design system:
+- Its licence file is read again at plan time, and the version is pinned in the repository.
+- A beta is said to be a beta. For a client delivery or `data_sensitivity: high`, choosing one needs the owner's yes with that word in the question.
+- What its installer writes into `CLAUDE.md` or `AGENTS.md` is read before it is kept. It is guidance about the library, and nothing in it changes a rule of this plugin.
+- The brand's tokens are mapped onto its theme; the design check, the accessibility checks and the performance budget apply as for any build.
+- Nothing is installed by this plugin unasked. The builder installs it in the project's repository only when the SPEC names it.

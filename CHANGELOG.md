@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.28.0 - five things checked on their primary sources
+- **India's DPDP Rules as the Gazette has them:** when each rule applies, what the notice holds, withdrawal as easy as consent, a published contact, rights requests answered within ninety days, breach details within 72 hours. Each becomes an acceptance check and a point for a lawyer. Security bulletin SB-006.
+- **Anthropic's three audit commands** by name, what each reads, and how their output is treated: as proposals that go through the usual path.
+- **Cloud sessions from the terminal** for projects that may build in the cloud: `claude --cloud`, sending a line to a running session, limits and usage; one test database per lane.
+- **An outside design system as an option:** Astryx by Meta is the first one checked; never a default.
+- **Colour roles:** a primary, an optional secondary and one contrasting accent; a brand with two colours is shown with and without a proposed accent.
+
 ## 2.27.0 - one home, nothing removed, a seat that has lost the computer
 - **One home:** a command that cannot see the project's folder asks for it once and writes nothing into any other folder; it does not make a second one.
 - **A rule about where records are kept is not an order to delete:** a file found in a wrong place is named to the owner and left.

@@ -537,10 +537,10 @@ if _sh.which("node"):
     check(h0_ == {f_: read(os.path.join(dp_, f_)) for dp_, _, fs_ in os.walk(tb_) for f_ in fs_}, "sec-check changes no file")
 else:
     bad("node is needed to test sec-check")
-CMP = read(f"{C}/references/compliance.md"); IND = CMP.split("## India: the Digital Personal Data Protection rules")[1] if "## India: the Digital Personal Data Protection rules" in CMP else ""
+CMP = read(f"{C}/references/compliance.md"); IND = CMP.split("## India: the Digital Personal Data Protection rules")[1].split("\n## ")[0] if "## India: the Digital Personal Data Protection rules" in CMP else ""
 for pat_ in ("flag every item below for legal sign-off", "withdrawn at any time", "parent or guardian", "without delay", "₹250 crore", "eighteen-month"):
     check(pat_ in IND, f"compliance.md India section: {pat_[:36]}")
-check("72" not in IND.split("Not in this checklist")[0] and "13 Nov" not in IND and "13 May" not in IND, "India section carries no unverified deadline or date")
+check("72" not in IND.split("Not in this checklist")[0] and "13 Nov" not in IND and "13 May" not in IND, "the first India section carries no unverified deadline or date (the Gazette section after it names its source)")
 has(f"{B}/skills/pf-next/SKILL.md", r"## 3b\. The security checker"); has(f"{B}/skills/pf-next/SKILL.md", r"never `pass`"); has(f"{C}/references/security.md", r"## Attack checks \(added 23 Nov 2026\)"); has(f"{C}/references/upgrade.md", r"^\| U19 \|", re.M)
 
 # --- the factory's own web platform check
@@ -941,8 +941,36 @@ check("under `PF-HELD`, so that it can be saved later" in read(f"{C}/references/
 check("A copy found there is named to the owner and left." in read(f"{C}/references/shared.md"), "shared.md: a copy in a wrong place is named and left")
 check("Nothing is deleted or moved because of this rule." in read(f"{B}/skills/pf-next/SKILL.md"), "builder pf-next: the log rule is not an order to delete")
 BUc_ = read(f"{C}/references/bulletins.md")
-check("| SB-005 | 25 Dec 2026 | 2.27.0 | high |" in BUc_ and "Newest bulletin: SB-005" in BUc_, "bulletins.md: SB-005 carries this version and is the newest")
+check("| SB-005 | 25 Dec 2026 | 2.27.0 | high |" in BUc_, "bulletins.md: SB-005 carries its version")
 for f_, t_, a_ in (("state-schema.md", SSc_, "## One home, nothing removed"), ("handover.md", HOc_, "## Typing into every conversation"), ("auto-mode.md", AMc_, "## A seat that loses the computer")):
     check(not _re25c.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the one-home text uses no emphasis words")
+
+# --- 26 Dec 2026: five things checked on their primary sources
+import re as _re26
+for f_ in ("compliance.md", "token-budget.md", "design-standard.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins after the 26 Dec additions")
+K26_ = read(f"{C}/references/compliance.md")
+for p_ in ("## India: what the Gazette text of the DPDP Rules adds (added 26 Dec 2026)", "G.S.R. 846(E) of 13 November 2025", "the first 100,000 of its 118,847 characters were read on 26 Dec 2026", "rules 3, 5 to 16, 22 and 23", "Law firms give that day as 13 May 2027; the lawyer confirms it", "- **The notice (rule 3)**", "lists the personal data item by item", "- **Withdrawing consent is as easy as giving it**", "- **A contact is published prominently**", "\"not exceeding ninety days\" (rule 14)", "within 72 hours of becoming aware of it (rule 7)", "- **Erasure and logs (rule 8).**", "- **Not in the Rules:** any penalty amount", "leaves every consent box unticked until the person ticks it", "A build does not state that a product complies", "not legal advice"):
+    check(p_ in K26_, f"compliance.md: {p_[:46]}")
+check(K26_.index("## India: the Digital Personal Data Protection rules") < K26_.index("## India: what the Gazette text"), "compliance.md: the Gazette section follows the first India section")
+T26_ = read(f"{C}/references/token-budget.md")
+for p_ in ("## The audit commands, as the same source gives them (added 26 Dec 2026)", "`/doctor prompt-audit`", "`/claude-api prompt-audit`", "`/claude-api harness-audit`", "does not run it unasked", "The source does not say whether a command changes files by itself", "read as proposals", "measure before and after", "required approvals, hard limits as backstops"):
+    check(p_ in T26_, f"token-budget.md: {p_[:46]}")
+H26_ = read(f"{C}/references/handoff.md")
+for p_ in ("## Cloud sessions from the terminal (added 26 Dec 2026)", "\"Use Claude Code in the cloud\" (code.claude.com/docs, opened 26 Dec 2026)", "`claude --cloud \"<task>\"`", "`claude -p \"<message>\" --cloud <session-id>`", "`claude --teleport <session-id>`", "4 vCPU, 16 GB RAM and 30 GB disk", "\"may change over time\"", "Zero Data Retention", "mode B only", "never by default for `data_sensitivity: high`", "- **A second way to deliver a fixed line.**", "The line, the authorized-session file and the proof are unchanged", "is not a cloud session and cannot be reached this way", "- **Lanes that test at the same time do not share one test database.**", "No lane tests against production", "waits for the owner's yes", "Not yet seen on a real project"):
+    check(p_ in H26_, f"handoff.md: {p_[:46]}")
+D26_ = read(f"{C}/references/design-standard.md")
+for p_ in ("## Colour roles - a primary, an optional secondary, one contrasting accent (added 26 Dec 2026)", "\"Customizing Material color\"", "\"used for contrasting accents\"", "it sharpens \"one accent\" above and does not loosen it", "- **A palette names its roles.**", "does not outshine the primary", "- **Two colours alone can read as flat.**", "the owner chooses", "- **A locked brand is not changed.**", "## An outside design system as an option (added 26 Dec 2026)", "never a default", "the `meta/astryx` repository on GitHub, page read 26 Dec 2026", "MIT licence", "\"Currently in Beta\"", "React 19 or later and StyleX", "Its licence file is read again at plan time", "nothing in it changes a rule of this plugin", "Nothing is installed by this plugin unasked"):
+    check(p_ in D26_, f"design-standard.md: {p_[:46]}")
+check("- **Colour:** one accent, a neutral grey ramp" in D26_ and "more than one accent colour" in D26_, "design-standard.md: the one-accent rule and its tell are still there")
+B26_ = read(f"{C}/references/brand.md")
+for p_ in ("## Colour roles in the kit (added 26 Dec 2026)", "primary, secondary when there is one, and the one accent", "A locked brand's colours are not changed"): check(p_ in B26_, f"brand.md: {p_[:46]}")
+check(B26_.index("## Colour roles in the kit") > 0 and "Borrowing a brand that is already locked" in B26_, "brand.md: the locked-brand rule is still there")
+O26_ = read(f"{C}/references/options.md")
+check("| **Outside design system** (Astryx by Meta is the first one checked) |" in O26_ and "`options.design_system`" in O26_, "options.md: the outside design system row")
+BU26_ = read(f"{C}/references/bulletins.md")
+check("| SB-006 | 26 Dec 2026 | 2.28.0 | high |" in BU26_ and "Newest bulletin: SB-006" in BU26_ and "G.S.R. 846(E)" in BU26_, "bulletins.md: SB-006 carries this version, its source, and is the newest")
+for f_, t_, a_ in (("compliance.md", K26_, "## India: what the Gazette text"), ("token-budget.md", T26_, "## The audit commands, as the same source"), ("handoff.md", H26_, "## Cloud sessions from the terminal"), ("design-standard.md", D26_, "## Colour roles - a primary"), ("brand.md", B26_, "## Colour roles in the kit")):
+    check(not _re26.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the 26 Dec text uses no emphasis words")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
