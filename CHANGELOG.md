@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.34.0 - voice and tone, the form for the situation, other languages
+- **`references/writing-voice.md`:** voice against tone, the four dimensions, the voice card, six ways of saying one thing, a table of situations and the form each takes, error messages.
+- **`references/writing-languages.md`:** writing in a language and not across from English, eight decisions to settle per language, what the opened guides say for German and Hindi, and the signs of machine text in German, Russian and French. It says what was not opened.
+- **`writecheck.py --lang`:** phrase lists for German, Russian and French; language-free rules for any other language, and it says which it applied.
+- **`/pf-write --tone`, `--lang`.**
+
 ## 2.33.0 - writing: words from facts, in plain language, without the signs of machine text
 - **`references/writing.md`:** substance first, words, form, eleven kinds of writing and the four kinds of documentation, industries, and writing for readers in more than one country. Every rule comes from a named page opened on 29 Dec 2026.
 - **`/pf-write`:** writes or checks a text from facts on file and never publishes it.

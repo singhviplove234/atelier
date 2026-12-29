@@ -38,3 +38,6 @@ When the project folder holds `SHARED.md`: before the first question, read the r
 
 ## Words for readers (`writing.md`)
 Words this command writes for people outside the project follow `${CLAUDE_PLUGIN_ROOT}/references/writing.md`, and pass `scripts/writecheck.py` with no FIX line before the owner sees them.
+
+## The voice card (`writing-voice.md`)
+The voice guide in the kit is the card of `${CLAUDE_PLUGIN_ROOT}/references/writing-voice.md`, section 3: the brand's line and where it may appear, the four dimensions, three tone words and three it is not, the words for its own things, and how the tone moves. One block per language the brand writes in (`writing-languages.md`, section 2).

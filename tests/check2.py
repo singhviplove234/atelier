@@ -1079,4 +1079,40 @@ with _tf29.TemporaryDirectory() as td_:
     r_ = _sp29.run([sys.executable, "-I", WC_], capture_output=True, text=True)
     check(r_.returncode == 2 and "not run" in r_.stdout, "writecheck exits 2 with the reason when it cannot run")
 
+# --- 29 Dec 2026 (later): voice and tone, form by situation, other languages, writecheck --lang
+for f_ in ("writing.md", "writing-voice.md", "writing-languages.md"):
+    check(read(f"{C}/references/{f_}") == read(f"{B}/references/{f_}"), f"{f_}: the same in both plugins")
+check(read(f"{C}/scripts/writecheck.py") == read(f"{B}/scripts/writecheck.py"), "writecheck.py identical in both plugins after --lang")
+WV_ = read(f"{C}/references/writing-voice.md"); WL_ = read(f"{C}/references/writing-languages.md")
+for p_ in ("## 1. Voice and tone are two things", "## 2. The four dimensions", "Formal or casual", "Matter-of-fact or enthusiastic", "## 3. The voice card", "Three tone words it is, and three it is not", "## 4. Ways of saying one thing", "| Direct |", "| Explaining |", "| Warm |", "| Formal |", "| In the brand's voice |", "| Story |", "The moment decides before the brand does", "One way per text", "## 5. Which form for which situation", "| We made a mistake |", "| A legal or money duty |", "## 6. The reader's level", "## 7. Error messages, in full", "## 8. Asking for variants", "this plugin's own working set", "Not opened: any book on rhetoric"):
+    check(p_ in WV_, f"writing-voice.md: {p_[:46]}")
+for p_ in ("This file is thin on purpose", "It has none in Hindi, Arabic or Spanish", "so none of the three is used", "is checked by a person who does, before it is published", "## 1. Write in the language; do not carry English across", "Machine translation is a draft", "## 2. Decisions to settle for each language", "8. Direction:", "## 3. What the opened pages say", "No \"du\" to users", "The danda as the full stop", "English has two forms, Russian four", "## 4. Signs of machine text, by language", "## 5. The check", "means only that nothing was left over from the making"):
+    check(p_ in WL_, f"writing-languages.md: {p_[:46]}")
+for t_, n_ in ((WV_, "writing-voice.md"), (WL_, "writing-languages.md")):
+    check(not _re29.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_) and "\u2014" not in t_.replace("\u00ab", ""), f"{n_}: no emphasis words, no long dash")
+check("## 9. Voice, form and other languages" in read(f"{C}/references/writing.md"), "writing.md points at the two new files")
+SW2_ = read(f"{C}/skills/pf-write/SKILL.md")
+for p_ in ("[--lang <code>] [--tone]", "6. The situation and the way", "7. The language.", "With `--tone`, write the same text in two or three of the ways", "not as a pass", "Say that it still needs that reader"):
+    check(p_ in SW2_, f"pf-write: {p_[:44]}")
+check("## The voice card (`writing-voice.md`)" in read(f"{C}/skills/pf-brand/SKILL.md"), "pf-brand: the voice card")
+with _tf29.TemporaryDirectory() as td_:
+    def run29b(text, *args):
+        f_ = os.path.join(td_, "t.md"); open(f_, "w", encoding="utf-8").write(text)
+        r_ = _sp29.run([sys.executable, "-I", WC_, f_, "--json", *args], capture_output=True, text=True)
+        return r_.returncode, (_js29.loads(r_.stdout)[0] if r_.stdout.strip().startswith("[") else {})
+    rc_, o_ = run29b("# Fazit\n\nNat\u00fcrlich! Die Stadt, eingebettet im Herzen von Bayern, spielt eine wichtige Rolle. Sie ist nicht nur sch\u00f6n, sondern auch alt. Zusammenfassend steht sie vor mehreren Herausforderungen.\n", "--lang", "de")
+    cd_ = {f_["code"] for f_ in o_.get("found", []) if f_["level"] == "FIX"}
+    check(rc_ == 1 and {"chat", "importance", "promo", "parallel", "summary", "formula"} <= cd_ and o_.get("lists") == "own phrase list", "writecheck --lang de finds the German signs")
+    rc_, o_ = run29b("Jedes Glas wird aus einem Block Teakholz gedreht. Es wiegt 180 Gramm \u2013 bitte von Hand sp\u00fclen. Die Gro\u00dfe Halle Ist Alt.\n", "--lang", "de")
+    check(rc_ == 0 and o_.get("fix") == 0, "writecheck --lang de: plain German passes; English heading, dash and quote rules are off")
+    rc_, o_ = run29b("\u0412 \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u043c \u043c\u0438\u0440\u0435 \u043c\u043d\u043e\u0433\u0438\u0435 \u044d\u043a\u0441\u043f\u0435\u0440\u0442\u044b \u0441\u0447\u0438\u0442\u0430\u044e\u0442, \u0447\u0442\u043e \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u0441\u0442\u0430\u043a\u0430\u043d, \u0430 \u0441\u0438\u043c\u0432\u043e\u043b.\n\n## \u0417\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\n", "--lang", "ru")
+    cr_ = {f_["code"] for f_ in o_.get("found", []) if f_["level"] == "FIX"}
+    check(rc_ == 1 and {"attribution", "parallel", "opener", "summary"} <= cr_, "writecheck --lang ru finds the Russian signs")
+    rc_, o_ = run29b("\u0939\u0930 \u0917\u093f\u0932\u093e\u0938 \u0938\u093e\u0917\u094c\u0928 \u0938\u0947 \u092c\u0928\u0924\u093e \u0939\u0948\u0964 Certainly! [Insert link here]\n", "--lang", "hi")
+    check(rc_ == 1 and o_.get("lists") == "language-free rules only" and {f_["code"] for f_ in o_["found"]} == {"chat", "placeholder"}, "writecheck --lang hi: only language-free rules, and it says so")
+    rc_, o_ = run29b("# Conclusion\n\nLe verre est en teck.\n", "--lang", "fr")
+    check(rc_ == 1 and any(f_["code"] == "summary" for f_ in o_["found"]), "writecheck --lang fr: the closing section the French page names")
+    rc_, o_ = run29b(_good29, "--kind", "web", "--global")
+    check(rc_ == 0 and o_.get("lists") == "full" and o_.get("fix") == 0, "writecheck: English is unchanged by --lang support")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

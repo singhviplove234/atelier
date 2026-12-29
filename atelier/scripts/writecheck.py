@@ -2,7 +2,7 @@
 """Writing check - does this text carry the known signs of machine-written prose, or break the plain-language rules?
 
   python writecheck.py <text file> [more files] [--kind web|product|article|email|ad|social|docs|release|report]
-                       [--global] [--plain] [--json]
+                       [--lang en|de|ru|fr|<other code>] [--global] [--plain] [--json]
 
 Read-only. Standard library only. Makes no network call and writes no file.
 
@@ -12,6 +12,10 @@ mark, a formula phrase). LOOK: a word or pattern that is often a sign but has ho
 
 --global  the text is for readers in more than one country, or will be translated
 --plain   the text goes somewhere that does not show Markdown (an email body, a form field, a caption)
+--lang    the language of the text (default en). German, Russian and French have their own phrase lists
+          (references/writing-languages.md). Any other code gets only the rules that do not depend on the
+          language: marks left from the making, blanks, Markdown, emoji, labelled lists, dates. The rules
+          on heading case, dashes and quotation marks are English typography and are left out.
 
 The lists come from the pages named in references/writing.md. A word is matched as a whole word and
 only as listed: its synonyms are not on the list. Passing this check does not make a text good, true or
@@ -88,6 +92,55 @@ GLOBAL_RULES = [
   W(["simply", "easily", "obviously", "of course"]), I),
 ]
 
+LANG_FREE = ("chat", "cutoff", "placeholder", "artefact", "note", "list", "emoji")
+
+LANG_RULES = {
+ "de": [
+  (FIX, "chat", "talk meant for the person who asked, left in the text",
+   r"\bIch hoffe, (?:das hilft|diese Nachricht erreicht Sie wohlauf)\b|\bNat\u00fcrlich!|\bSicherlich!|\bM\u00f6chten Sie\b|\bgibt es noch etwas\b|\blassen Sie mich wissen\b|\bdetailliertere Aufschl\u00fcsselung\b", I),
+  (FIX, "cutoff", "a statement about the model's own knowledge date",
+   r"\bStand meines letzten Wissensupdates\b|\bBis zu meinem letzten Update\b", I),
+  (FIX, "hedge", "a disclaimer about what the sources do not say",
+   r"\bbasierend auf verf\u00fcgbaren Informationen\b|\bObwohl spezifische Details (?:begrenzt|rar) sind\b", I),
+  (FIX, "importance", "importance is claimed, not shown - say what happened or what it does",
+   r"\b(?:dient|steht) als Zeugnis\b|\bspielt eine (?:wichtige|bedeutende) Rolle\b|\bunterstreicht (?:seine|ihre) Bedeutung\b|\bhinterl\u00e4sst (?:einen )?bleibenden Eindruck\b|\btief verwurzelt\b|\bSchl\u00fcsselmoment\b|\bunersch\u00fctterliche Hingabe\b|\bbleibendes Verm\u00e4chtnis\b", I),
+  (FIX, "promo", "brochure wording - give the fact a reader could check",
+   r"\breiches kulturelles Erbe\b|\breiche Geschichte\b|\batemberaubend\w*|\bunbedingt (?:besuchen|sehen)\b|\bnat\u00fcrliche Sch\u00f6nheit\b|\beingebettet\b|\bim Herzen von\b", I),
+  (FIX, "editorial", "the writer's comment on the subject",
+   r"\bes ist bemerkenswert\b|\bkeine Diskussion w\u00e4re vollst\u00e4ndig ohne\b", I),
+  (FIX, "summary", "a closing line or section that repeats the text",
+   r"(?:^|(?<=[.!?]\s))(?:Zusammenfassend|Abschlie\u00dfend|Insgesamt)\b|^#{1,6}\s*Fazit\s*$", re.M),
+  (FIX, "formula", "the 'despite its successes it faces challenges' ending",
+   r"\bsteht\b[^.?!\n]{0,30}\bvor mehreren Herausforderungen\b|\bTrotz (?:seiner|ihrer|dieser) Erfolge\b", I),
+  (FIX, "parallel", "a contrast with a view nobody stated - say the thing itself",
+   r"\bnicht nur\b[^.?!\n]{0,90}\bsondern\b|\bes geht nicht nur um\b", I),
+  (FIX, "attribution", "an unnamed authority - name the source or drop the claim",
+   r"\bBranchenberichte\b|\bBeobachter haben\b|\bEinige Kritiker argumentieren\b", I),
+  (LOOK, "connector", "a connecting word the German page lists as overused - is it needed?",
+   r"\b(?:dar\u00fcber hinaus|au\u00dferdem|ferner|zus\u00e4tzlich|andererseits)\b", I),
+  (LOOK, "vocabulary", "often a sign; keep only in its plain sense",
+   r"\bWendepunkt\b|\bVerm\u00e4chtnis\b|\bkulturelles Erbe\b", I),
+ ],
+ "ru": [
+  (FIX, "attribution", "an unnamed authority - name the source or drop the claim",
+   r"\u043c\u043d\u043e\u0433\u0438\u0435 \u044d\u043a\u0441\u043f\u0435\u0440\u0442\u044b \u0441\u0447\u0438\u0442\u0430\u044e\u0442|\u0434\u0430\u043d\u043d\u044b\u0435 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442", I),
+  (FIX, "parallel", "a contrast with a view nobody stated - say the thing itself",
+   r"\b\u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e\b[^.?!\n]{1,80},\s*\u0430\b|\b\u043d\u0435 \u043f\u0440\u043e\b[^.?!\n]{1,60},\s*\u0430 \u043f\u0440\u043e\b|\b\u043d\u0435 \u0442\u043e\u043b\u044c\u043a\u043e\b[^.?!\n]{1,80}\b\u043d\u043e \u0438\b", I),
+  (FIX, "opener", "an opening or filler phrase that says nothing",
+   r"\u0432 \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u043c \u043c\u0438\u0440\u0435|\u0432 \u0434\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0435 \u043c\u044b \u0440\u0430\u0441\u0441\u043c\u043e\u0442\u0440\u0438\u043c|\u0432\u0430\u0436\u043d\u043e (?:\u043e\u0442\u043c\u0435\u0442\u0438\u0442\u044c|\u043f\u043e\u043c\u043d\u0438\u0442\u044c)|\u0441\u0442\u043e\u0438\u0442 (?:\u043f\u043e\u0434\u0447\u0435\u0440\u043a\u043d\u0443\u0442\u044c|\u0443\u0447\u0435\u0441\u0442\u044c|\u0437\u0430\u043f\u043e\u043c\u043d\u0438\u0442\u044c|\u043e\u0442\u043c\u0435\u0442\u0438\u0442\u044c)|\u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u043d\u043e\u0432\u044b\u0435 \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u044b", I),
+  (FIX, "summary", "a closing line or section that repeats the text",
+   r"\u043f\u043e\u0434\u0432\u043e\u0434\u044f \u0438\u0442\u043e\u0433\u0438|^#{1,6}\s*\u0417\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\s*$", I | re.M),
+  (LOOK, "vocabulary", "often a sign; keep only in its plain sense",
+   r"\b(?:\u043a\u043b\u044e\u0447\u0435\u0432\w+|\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441\u043d\w+)\b|\u0442\u0430\u043a\u0438\u043c \u043e\u0431\u0440\u0430\u0437\u043e\u043c|\u043a\u0443\u043b\u044c\u0442\u0443\u0440\u043d\w+ \u043d\u0430\u0441\u043b\u0435\u0434\u0438\w+", I),
+ ],
+ "fr": [
+  (FIX, "summary", "a closing section the French page names as a sign",
+   r"^#{1,6}\s*(?:Conclusion|H\u00e9ritage)\s*$", I | re.M),
+  (LOOK, "heading", "a heading written as a question",
+   r"^#{1,6}\s+[^\n]*\?\s*$", re.M),
+ ],
+}
+
 CLAIM_RULE = (LOOK, "claim", "a claim like this needs evidence on file before it is published",
   r"\b(?:best|fastest|cheapest|number one|#1|leading|guaranteed|100%|clinically proven|risk-free|free)\b", I)
 
@@ -114,13 +167,14 @@ def line_of(text, pos):
     return text.count("\n", 0, pos) + 1
 
 
-def check(text, kind, is_global, is_plain):
+def check(text, kind, is_global, is_plain, lang="en"):
     found = []
     body = strip_code(text)
-    rules = list(RULES)
+    english = lang == "en"
+    rules = list(RULES) if english else [x for x in RULES if x[1] in LANG_FREE] + LANG_RULES.get(lang, [])
     if is_global:
-        rules += GLOBAL_RULES
-    if kind in ("web", "product", "ad", "social", "email"):
+        rules += GLOBAL_RULES if english else GLOBAL_RULES[:1]
+    if english and kind in ("web", "product", "ad", "social", "email"):
         rules.append(CLAIM_RULE)
     if is_plain:
         rules.append(PLAIN_RULE)
@@ -128,8 +182,8 @@ def check(text, kind, is_global, is_plain):
         for m in re.finditer(pat, body, flags):
             found.append({"level": level, "code": code, "line": line_of(body, m.start()), "text": m.group(0).strip()[:70], "do": what})
     lines = body.split("\n")
-    # headings: sentence case
-    for n, ln in enumerate(lines, 1):
+    # headings: sentence case (English typography only)
+    for n, ln in enumerate(lines if english else [], 1):
         m = re.match(r"\s*#{1,6}\s+(.*\S)\s*$", ln)
         if not m:
             continue
@@ -138,18 +192,18 @@ def check(text, kind, is_global, is_plain):
         caps = [w for w in rest if w[0].isupper() and not w.isupper()]
         if len(rest) >= 2 and len(caps) == len(rest):
             found.append({"level": FIX, "code": "heading", "line": n, "text": m.group(1)[:70], "do": "a heading with every word capitalised - use sentence case, unless each word is a name"})
-    words = re.findall(r"[A-Za-z0-9'\u2019-]+", body)
+    words = re.findall(r"[^\W_][\w'\u2019-]*", body)
     count = max(len(words), 1)
     per300 = lambda k: k * 300.0 / count
     # quotes: one kind only
-    if re.search(r"[\u201c\u201d\u2018\u2019]", body) and re.search(r"[\"']", re.sub(r"\w'\w", "", body)):
+    if english and re.search(r"[\u201c\u201d\u2018\u2019]", body) and re.search(r"[\"']", re.sub(r"\w'\w", "", body)):
         found.append({"level": FIX, "code": "quotes", "line": 0, "text": "curly and straight quotation marks in one text", "do": "use one kind throughout, the one the place it is published uses"})
     # long dashes with no spaces: how many
     tight = len(re.findall(r"\S\u2014\S", body))
-    if tight and per300(tight) > 1:
+    if english and tight and per300(tight) > 1:
         found.append({"level": LOOK, "code": "dash", "line": 0, "text": f"{tight} long dashes in {count} words", "do": "more than one in 300 words - most can be a comma, a colon or a new sentence"})
     # no punctuation but commas and full stops, in a long text
-    if count >= 300 and not re.search(r"[:;()\u2013\u2014]", body):
+    if english and count >= 300 and not re.search(r"[:;()\u2013\u2014]", body):
         found.append({"level": LOOK, "code": "flat", "line": 0, "text": "only commas and full stops", "do": "a long text with no colon, bracket or semicolon anywhere is its own sign - punctuate as the sentences need"})
     # bold scattered through prose
     bold = len(re.findall(r"\*\*[^*\n]+\*\*", body))
@@ -157,10 +211,14 @@ def check(text, kind, is_global, is_plain):
         found.append({"level": LOOK, "code": "bold", "line": 0, "text": f"{bold} bold phrases in {count} words", "do": "bold is for the one thing a scanning reader must not miss"})
     # threes
     threes = [m for m in re.finditer(r"\b[\w'-]+(?: [\w'-]+)?, [\w'-]+(?: [\w'-]+)?,? and [\w'-]+", body)]
-    if len(threes) >= 3 and per300(len(threes)) > 2:
+    if english and len(threes) >= 3 and per300(len(threes)) > 2:
         for m in threes[:6]:
             found.append({"level": LOOK, "code": "three", "line": line_of(body, m.start()), "text": m.group(0)[:70], "do": "lists of three keep coming - is each one three real things, or two and a filler?"})
     # sentence and paragraph length (plain-language rules)
+    paras = [p for p in re.split(r"\n\s*\n", body) if p.strip() and not re.match(r"\s*(?:#|[-*\u2022]|\d+\.|\|)", p)]
+    ones = [p for p in paras if len([x for x in re.split(r"(?<=[.!?])\s+", p.strip()) if x]) == 1]
+    if lang == "fr" and len(paras) >= 5 and len(ones) * 10 >= len(paras) * 7:
+        found.append({"level": LOOK, "code": "paragraph", "line": 0, "text": f"{len(ones)} of {len(paras)} paragraphs are one sentence", "do": "one sentence to a paragraph throughout is a sign the French page names - group what belongs together"})
     for n, para in enumerate(re.split(r"\n\s*\n", body)):
         if re.match(r"\s*(?:#|[-*\u2022]|\d+\.|\|)", para):
             continue
@@ -168,7 +226,7 @@ def check(text, kind, is_global, is_plain):
         if len(sents) > 5:
             found.append({"level": LOOK, "code": "paragraph", "line": line_of(body, body.find(para.strip()[:40])), "text": f"{len(sents)} sentences", "do": "more than five sentences - split the paragraph"})
         for s in sents:
-            k = len(re.findall(r"[A-Za-z0-9'\u2019-]+", s))
+            k = len(re.findall(r"[^\W_][\w'\u2019-]*", s))
             if k > 25:
                 found.append({"level": LOOK, "code": "sentence", "line": line_of(body, body.find(s[:40])), "text": f"{k} words: {s[:44]}", "do": "more than 25 words - split it"})
     found.sort(key=lambda f: (f["level"] != FIX, f["line"]))
@@ -176,11 +234,13 @@ def check(text, kind, is_global, is_plain):
 
 
 def main(argv):
-    files, kind, is_global, is_plain, as_json = [], "article", False, False, False
+    files, kind, is_global, is_plain, as_json, lang = [], "article", False, False, False, "en"
     it = iter(argv)
     for a in it:
         if a == "--kind":
             kind = next(it, "")
+        elif a == "--lang":
+            lang = (next(it, "") or "").lower().split("-")[0]
         elif a == "--global":
             is_global = True
         elif a == "--plain":
@@ -194,6 +254,8 @@ def main(argv):
     kinds = ("web", "product", "article", "email", "ad", "social", "docs", "release", "report")
     if kind not in kinds:
         fail("--kind is one of " + ", ".join(kinds))
+    if not re.fullmatch(r"[a-z]{2,3}", lang):
+        fail("--lang is a language code such as en, de, ru, fr, hi, ar, es")
     if not files:
         fail("give at least one text file")
     out, worst = [], 0
@@ -203,16 +265,16 @@ def main(argv):
                 text = fh.read()
         except (OSError, UnicodeDecodeError) as e:
             fail(f"{path}: {e}")
-        found, count = check(text, kind, is_global, is_plain)
+        found, count = check(text, kind, is_global, is_plain, lang)
         fixes = sum(1 for f in found if f["level"] == FIX)
         looks = len(found) - fixes
         worst = max(worst, 1 if fixes else 0)
-        out.append({"file": path, "words": count, "fix": fixes, "look": looks, "found": found})
+        out.append({"file": path, "lang": lang, "lists": "full" if lang == "en" else ("own phrase list" if lang in LANG_RULES else "language-free rules only"), "words": count, "fix": fixes, "look": looks, "found": found})
     if as_json:
         print(json.dumps(out, indent=1))
     else:
         for r in out:
-            print(f"{r['file']}: {r['words']} words, {r['fix']} to fix, {r['look']} to look at")
+            print(f"{r['file']} [{r['lang']}: {r['lists']}]: {r['words']} words, {r['fix']} to fix, {r['look']} to look at")
             for f in r["found"]:
                 where = f"line {f['line']}" if f["line"] else "whole text"
                 print(f"  {f['level']:4} {f['code']:11} {where:10} \"{f['text']}\" - {f['do']}")

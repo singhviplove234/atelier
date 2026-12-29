@@ -113,3 +113,7 @@ The check finds known faults. It does not know whether a sentence is true, and a
 
 ## 8. Words on a product's screens (the builder session)
 The words a user reads - headings, labels, descriptions, errors, empty states - follow this file. Before the result file is written, the builder runs `python3 scripts/writecheck.py` from its plugin's folder on the file or files that hold the copy, with `--kind web`, and `--global` when the SPEC names more than one country. It fixes every FIX line. It lists each LOOK line it kept, with the reason, in the result's `notes:`. Words the SPEC gives as fixed are not changed: a FIX line in them goes in `notes:` as a question for the PM seat.
+
+## 9. Voice, form and other languages
+- How the same thing is said in different ways, the voice card, and which form fits which situation: `writing-voice.md`.
+- A text in, or translated into, another language: `writing-languages.md`. The check takes `--lang`.
