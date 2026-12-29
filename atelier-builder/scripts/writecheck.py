@@ -21,7 +21,9 @@ The lists come from the pages named in references/writing.md. A word is matched 
 only as listed: its synonyms are not on the list. Passing this check does not make a text good, true or
 "human". It only removes known faults; the facts and the reader come first.
 
-Exit code: 0 no FIX line, 1 at least one FIX line, 2 not run (the reason is printed).
+Exit code: 0 no FIX line, 1 at least one FIX line, 2 not run (the reason is printed),
+3 no FIX line but NOT CHECKED: the language has no phrase list, so only the language-free rules ran.
+Exit 3 is not a pass.
 """
 import json, re, sys
 
@@ -270,6 +272,9 @@ def main(argv):
         looks = len(found) - fixes
         worst = max(worst, 1 if fixes else 0)
         out.append({"file": path, "lang": lang, "lists": "full" if lang == "en" else ("own phrase list" if lang in LANG_RULES else "language-free rules only"), "words": count, "fix": fixes, "look": looks, "found": found})
+    unlisted = lang != "en" and lang not in LANG_RULES
+    if unlisted and not worst:
+        worst = 3
     if as_json:
         print(json.dumps(out, indent=1))
     else:
@@ -278,7 +283,7 @@ def main(argv):
             for f in r["found"]:
                 where = f"line {f['line']}" if f["line"] else "whole text"
                 print(f"  {f['level']:4} {f['code']:11} {where:10} \"{f['text']}\" - {f['do']}")
-        print("writecheck: " + ("FIX lines remain" if worst else "no FIX line. This removes known faults only; it does not prove the text is true or good."))
+        print("writecheck: " + ("FIX lines remain" if worst == 1 else f"NOT CHECKED in '{lang}': no phrase list for this language, only the language-free rules ran. A reader of the language is still needed." if worst == 3 else "no FIX line. This removes known faults only; it does not prove the text is true or good."))
     sys.exit(worst)
 
 

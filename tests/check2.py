@@ -1110,9 +1110,15 @@ with _tf29.TemporaryDirectory() as td_:
     check(rc_ == 1 and {"attribution", "parallel", "opener", "summary"} <= cr_, "writecheck --lang ru finds the Russian signs")
     rc_, o_ = run29b("\u0939\u0930 \u0917\u093f\u0932\u093e\u0938 \u0938\u093e\u0917\u094c\u0928 \u0938\u0947 \u092c\u0928\u0924\u093e \u0939\u0948\u0964 Certainly! [Insert link here]\n", "--lang", "hi")
     check(rc_ == 1 and o_.get("lists") == "language-free rules only" and {f_["code"] for f_ in o_["found"]} == {"chat", "placeholder"}, "writecheck --lang hi: only language-free rules, and it says so")
+    rc_, o_ = run29b("\u0939\u0930 \u0917\u093f\u0932\u093e\u0938 \u0938\u093e\u0917\u094c\u0928 \u0938\u0947 \u092c\u0928\u0924\u093e \u0939\u0948\u0964\n", "--lang", "hi")
+    check(rc_ == 3 and o_.get("fix") == 0, "writecheck: a clean text in a language with no list exits 3, not 0")
     rc_, o_ = run29b("# Conclusion\n\nLe verre est en teck.\n", "--lang", "fr")
     check(rc_ == 1 and any(f_["code"] == "summary" for f_ in o_["found"]), "writecheck --lang fr: the closing section the French page names")
     rc_, o_ = run29b(_good29, "--kind", "web", "--global")
     check(rc_ == 0 and o_.get("lists") == "full" and o_.get("fix") == 0, "writecheck: English is unchanged by --lang support")
+
+# --- 29 Dec 2026 (evening): NOT CHECKED
+check("## 6. Not checked is not a pass (added 29 Dec 2026)" in read(f"{C}/references/writing-languages.md") and read(f"{C}/references/writing-languages.md") == read(f"{B}/references/writing-languages.md"), "writing-languages.md: NOT CHECKED, same in both")
+check("exit code 3" in read(f"{C}/skills/pf-write/SKILL.md"), "pf-write: exit code 3")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

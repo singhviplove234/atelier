@@ -36,7 +36,7 @@ With `--tone`, write the same text in two or three of the ways and name each. Ev
 ## 4. Check
 Save the draft as a file and run:
 `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/writecheck.py <file> --kind <kind> [--lang <code>] [--global] [--plain]`
-- The check has phrase lists for English, German, Russian and French. For any other language it applies only the rules that do not depend on the language and says so: report that to the owner in those words, not as a pass.
+- The check has phrase lists for English, German, Russian and French. For any other language it applies only the rules that do not depend on the language and says so: report that to the owner in those words, not as a pass. The check then ends with NOT CHECKED and exit code 3.
 - Every FIX line: rewrite the sentence around its fact. Swapping the word for a near one is not a fix, and the check is run again after every round.
 - Every LOOK line: change it, or keep it and write the reason in the record.
 - Three rounds that still leave a FIX line: stop, show the owner the lines, and say why they resist. Usually a fact is missing.

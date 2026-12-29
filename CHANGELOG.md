@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.35.0 - not checked is not a pass
+- **`writecheck.py`:** for a language with no phrase list it ends with NOT CHECKED and exit code 3.
+
 ## 2.34.0 - voice and tone, the form for the situation, other languages
 - **`references/writing-voice.md`:** voice against tone, the four dimensions, the voice card, six ways of saying one thing, a table of situations and the form each takes, error messages.
 - **`references/writing-languages.md`:** writing in a language and not across from English, eight decisions to settle per language, what the opened guides say for German and Hindi, and the signs of machine text in German, Russian and French. It says what was not opened.

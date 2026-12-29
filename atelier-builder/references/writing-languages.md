@@ -61,3 +61,6 @@ For any other language the check applies only what does not depend on the langua
 
 ## 5. The check
 `writecheck.py <file> --lang de|ru|fr|<other code> ...`. With a language other than English it leaves out the English word lists, the heading-case rule and the rules on dashes and quotation marks, which follow each language's own typography, and adds that language's phrases where it has them. It prints which rules it applied. A clean result in a language it has no list for means only that nothing was left over from the making.
+
+## 6. Not checked is not a pass (added 29 Dec 2026)
+For a language with no phrase list the check ends with the words NOT CHECKED and exit code 3 when it found no FIX line. A session reads 3 as "a reader of the language is still needed", never as clean.
