@@ -35,3 +35,6 @@ Record `brand.logo` and `brand.kit` (paths); append `log {stage: "brand", event:
 
 ## The company's shared folder (`shared.md`)
 When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. When those files hold the name, the logo, the colours, the type or the voice, use them and propose none of your own; the kit's README names each source file with its date. Where they are silent, work as usual and offer the result for the inbox. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.
+
+## Words for readers (`writing.md`)
+Words this command writes for people outside the project follow `${CLAUDE_PLUGIN_ROOT}/references/writing.md`, and pass `scripts/writecheck.py` with no FIX line before the owner sees them.

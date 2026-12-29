@@ -38,3 +38,6 @@ Write the 48-hour watch list (`launch.md` E). Ask for the launch date and record
 
 ## Founder-only steps
 Any step here that only the owner can do is guided page by page, with the non-secret values filled in and each step watched (`founder-steps.md`).
+
+## Words for readers (`writing.md`)
+Words this command writes for people outside the project follow `${CLAUDE_PLUGIN_ROOT}/references/writing.md`, and pass `scripts/writecheck.py` with no FIX line before the owner sees them.

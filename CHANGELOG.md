@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.33.0 - writing: words from facts, in plain language, without the signs of machine text
+- **`references/writing.md`:** substance first, words, form, eleven kinds of writing and the four kinds of documentation, industries, and writing for readers in more than one country. Every rule comes from a named page opened on 29 Dec 2026.
+- **`/pf-write`:** writes or checks a text from facts on file and never publishes it.
+- **`scripts/writecheck.py`:** read-only, standard library; FIX lines stop a text, LOOK lines are answered. It finds known faults and does not judge whether a text is true.
+
 ## 2.32.0 - the old conversation is archived once the new one is proved
 - Once the owner has agreed (`archive_old`), a retired conversation or session is archived from the browser after its replacement is proved. Archive only, the right page checked first, nothing archived while it still holds unsaved records. The PM's own old conversation is left for the owner.
 

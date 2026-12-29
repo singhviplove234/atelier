@@ -1037,4 +1037,46 @@ check("`archive_old`" in read(f"{C}/references/state-schema.md") and "Absent: th
 check("## Archiving the old conversation" in read(f"{C}/skills/pf-new/SKILL.md"), "pf-new: archiving")
 check("retired, replaced, archived, left to the owner" in read(f"{C}/skills/pf-retire/SKILL.md"), "pf-retire: the count names archived")
 
+# --- 29 Dec 2026: writing.md, /pf-write, scripts/writecheck.py
+import re as _re29, subprocess as _sp29, tempfile as _tf29, json as _js29
+WR_ = read(f"{C}/references/writing.md")
+check(WR_ == read(f"{B}/references/writing.md"), "writing.md: the same in both plugins")
+WC_ = os.path.abspath(f"{C}/scripts/writecheck.py"); WCS_ = read(WC_)
+check(WCS_ == read(f"{B}/scripts/writecheck.py"), "writecheck.py identical in both plugins")
+for bad_ in ("import subprocess", "import socket", "urllib", "requests", "os.system", "eval(", "exec("):
+    check(bad_ not in WCS_, f"writecheck has no {bad_}: read-only, no network, standard library only")
+check(len(_re29.findall(r"\bopen\(", WCS_)) == 1 and 'open(path, encoding="utf-8")' in WCS_, "writecheck opens files for reading only")
+for p_ in ("## What this is, and what it is not", "The signs are symptoms", "A listed word is listed alone", "not a way to pass a detector", "A fix is a rewrite of the sentence around a fact", "a text is not said to be written by a person when it was not", "## Sources, each opened on 29 Dec 2026", "reads like a prank edit and is not used", "Not opened, so nothing here rests on them", "## 1. Substance first", "No fact, no sentence", "## 2. Words", "## 3. Form", "## 4. Kinds of writing", "four kinds with four jobs (Diataxis)", "## 5. Industries", "## 6. Writing for the world", "three different days in three countries", "## 7. The check", "It does not know whether a sentence is true"):
+    check(p_ in WR_, f"writing.md: {p_[:46]}")
+check(not _re29.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", WR_), "writing.md uses no emphasis words")
+check("\u2014" not in WR_ and not _re29.search(r"^- \*\*", WR_, _re29.M), "writing.md keeps its own form rules: no long dash, no bold-label list")
+SW_ = read(f"{C}/skills/pf-write/SKILL.md")
+for p_ in ("name: pf-write", "## 1. Five lines before any sentence", "## 2. Facts on file", "Swapping the word for a near one is not a fix", "Three rounds that still leave a FIX line", "## 5. Read as four people", "Publish, send or post", "promise that it will pass a detector", "Approve a regulated statement"):
+    check(p_ in SW_, f"pf-write: {p_[:44]}")
+check("| `/pf-write` |" in read(f"{C}/README.md"), "README lists /pf-write")
+for sk_ in ("pf-launch", "pf-grow", "pf-brand"):
+    check("## Words for readers (`writing.md`)" in read(f"{C}/skills/{sk_}/SKILL.md"), f"{sk_}: words follow writing.md")
+check("## Copy\n`references/writing.md`" in read(f"{B}/skills/pf-build-from-spec/SKILL.md") and "## 8. Words on a product's screens (the builder session)" in WR_, "pf-build-from-spec: screen words are checked")
+_bad29 = "# Our Story And Our Mission\n\nCertainly! Here is a revised draft. Nestled in the heart of the old town, the studio stands as a testament to craft, highlighting its commitment to quality. It's not just a shop, it's a movement \u2014 a vibrant tapestry of makers.\n\n- **Quality:** every piece is checked\n- **Speed:** ships fast\n\nIn summary, experts agree the brand plays a pivotal role. Order before 03/04/26. [Insert link here]\n"
+_good29 = "# How the glass is made\n\nEach glass is turned from one block of teak on a lathe. A turner makes about twelve a day. The inside is sealed with a food-safe oil, so it holds water or juice without taking on the taste.\n\nIt weighs 180 grams and holds 250 millilitres. Wash it by hand; a dishwasher dries the wood out.\n\nOrders placed by 3 April 2026 ship within five working days.\n"
+_lit29 = "The garden's landscape plan shows a robust oak fence. A file name may hold an underscore. The moves and gives of the game are listed below.\n"
+with _tf29.TemporaryDirectory() as td_:
+    def run29(text, *args):
+        f_ = os.path.join(td_, "t.md"); open(f_, "w", encoding="utf-8").write(text)
+        r_ = _sp29.run([sys.executable, "-I", WC_, f_, "--json", *args], capture_output=True, text=True)
+        return r_.returncode, (_js29.loads(r_.stdout)[0] if r_.stdout.strip().startswith("[") else {})
+    rc_, o_ = run29(_bad29, "--kind", "web", "--global")
+    codes_ = {f_["code"] for f_ in o_.get("found", []) if f_["level"] == "FIX"}
+    check(rc_ == 1, "writecheck exits 1 on a text with signs")
+    for c_ in ("heading", "chat", "importance", "promo", "vocabulary", "parallel", "tail", "dash", "list", "summary", "attribution", "placeholder", "date"):
+        check(c_ in codes_, f"writecheck finds: {c_}")
+    rc_, o_ = run29(_good29, "--kind", "web", "--global")
+    check(rc_ == 0 and o_.get("fix") == 0 and o_.get("look") == 0, "writecheck passes a plain, factual text with nothing to look at")
+    rc_, o_ = run29(_lit29)
+    check(rc_ == 0 and {f_["code"] for f_ in o_.get("found", [])} == {"vocabulary"} and all(f_["level"] == "LOOK" for f_ in o_["found"]), "writecheck: literal uses are LOOK, never FIX, and words are matched whole")
+    rc_, o_ = run29("Send it **today**.\n", "--plain")
+    check(rc_ == 1 and any(f_["code"] == "markdown" for f_ in o_["found"]), "writecheck --plain refuses Markdown marks")
+    r_ = _sp29.run([sys.executable, "-I", WC_], capture_output=True, text=True)
+    check(r_.returncode == 2 and "not run" in r_.stdout, "writecheck exits 2 with the reason when it cannot run")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

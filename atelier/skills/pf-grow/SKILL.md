@@ -35,3 +35,6 @@ The user picks; each chosen item becomes a normal `/pf-build` fix or `/pf-harden
 - Publish a draft, or redraft the same page inside 28 days — an accepted draft goes through `/pf-build` like any other change.
 - Change the live site, its content or settings on its own — it proposes; The user picks; the normal flow builds it.
 - Require or recommend a paid SEO tool — the free sources suffice; paid only on an explicit ask.
+
+## Words for readers (`writing.md`)
+Words this command writes for people outside the project follow `${CLAUDE_PLUGIN_ROOT}/references/writing.md`, and pass `scripts/writecheck.py` with no FIX line before the owner sees them.

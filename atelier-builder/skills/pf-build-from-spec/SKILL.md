@@ -128,3 +128,6 @@ failures: <one line per failed check, or none>
 notes: <short>
 ```
 `status: ok` only when `verify` passed, every acceptance check passed and every gate above is met. Then: "Result written — Cowork will pick it up (it is woken by the PR event, not polling)."
+
+## Copy
+`references/writing.md` §8
