@@ -1121,4 +1121,23 @@ with _tf29.TemporaryDirectory() as td_:
 check("## 6. Not checked is not a pass (added 29 Dec 2026)" in read(f"{C}/references/writing-languages.md") and read(f"{C}/references/writing-languages.md") == read(f"{B}/references/writing-languages.md"), "writing-languages.md: NOT CHECKED, same in both")
 check("exit code 3" in read(f"{C}/skills/pf-write/SKILL.md"), "pf-write: exit code 3")
 
+# --- 29 Dec 2026 (night): colour read against the studies, in the public plugin
+import hashlib as _hl29
+
+# --- 29 Dec 2026 (evening): colour read against the studies
+import hashlib as _hl29
+CP_ = os.path.abspath(f"{C}/scripts/colour.py"); CPS_ = read(CP_)
+check(_hl29.sha256(open(CP_, "rb").read()).hexdigest().startswith("54890de38b4ac34c79d9") and _hl29.sha256(open(f"{C}/data/colour.json", "rb").read()).hexdigest().startswith("44d05b253877be64cd02"), "colour.py and colour.json are the files as received, unchanged")
+for bad_ in ("import subprocess", "import socket", "urllib", "requests", "os.system", "eval(", "exec(", "open("):
+    check(bad_ not in CPS_, f"colour.py has no {bad_}: read-only, no network, standard library only")
+CJ_ = _js29.loads(read(f"{C}/data/colour.json"))
+check(len(CJ_["sources"]) == 32 and all(s_.get("limit") for s_ in CJ_["sources"]), "colour.json: 32 sources, each with its limit")
+r_ = _sp29.run([sys.executable, "-I", CP_, "read", "--hex", "#1B1A17 #F4EFE6 #7A3B2E #C8102E"], capture_output=True, text=True)
+check(r_.returncode == 0 and "contrast 15.19 to 1" in r_.stdout and "As a set of 4" in r_.stdout and "Limit:" in r_.stdout, "colour.py read: measures, reads pairs and the set, and names limits")
+DS29_ = read(f"{C}/references/design-standard.md")
+check(DS29_ == read(f"{B}/references/design-standard.md"), "design-standard.md: the same in both plugins after the colour section")
+for p_ in ("## Colour, read against the studies (added 29 Dec 2026)", "taken here unchanged", "did not open the 32 sources again", "**It informs a choice and does not make one.**", "More than one strong colour in a set is the best-tested warning", "did not make a set rated higher", "They are things to look at", "do not say that it does", "licensed for non-commercial use", "The data itself is not fetched or shipped"):
+    check(p_ in DS29_, f"design-standard.md: {p_[:46]}")
+check("## Colours read against the studies (`design-standard.md`)" in read(f"{C}/skills/pf-brand/SKILL.md") and "It never decides" in read(f"{C}/skills/pf-brand/SKILL.md"), "pf-brand: colours are read, never decided")
+
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)

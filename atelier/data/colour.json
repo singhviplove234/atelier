@@ -1,0 +1,1027 @@
+{
+ "what": "What was read about colour on 29 Dec 2026, each finding with where it comes from and its limit: which colours go together, what colours mean in different places, which colours suit which kind of product and brand character, what makes a brand read as high in status without saying so, and how colour is measured so that everyone can see it. It informs a choice; it never makes one. The colours are the owner's.",
+ "owner": "The owner, 29 Dec 2026: 'tr on color, tr as per region, tr on which color suits what type of brand or industry, tr on which color goes with what, tr on what colors and color combinations make a brand look like luxury without saying luxury, tr on everything related to color'.",
+ "sources": [
+  {
+   "id": "schloss-palmer-2011",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3037488",
+   "who": "Schloss and Palmer, Attention, Perception and Psychophysics, 2011",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "48 people rated 992 pairs of 32 colours. Liking a pair and judging that it goes together both fell as the two hues moved apart; pairs of the same or near hue, cooler, lighter and less saturated were the most harmonious. Liking leaned more on lightness contrast than harmony did. A colour as a small figure was liked more on a ground of a different hue; saturated colours were the best-liked figures and saturated grounds the worst. Opposite hues gave no general gain; saturated red made the most disliked pairs.",
+   "limit": "48 people at one American university; pairs only, a square on a ground; the page read stops before the end of the discussion"
+  },
+  {
+   "id": "ou-luo-2008",
+   "url": "https://core.ac.uk/download/100025.pdf",
+   "who": "Ou, Luo and Cui, Design Research Society conference, 2008",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "four patterns of harmony in two-colour pairs: alike in hue and chroma, different in lightness, high lightness, and an effect of hue",
+   "limit": "search summary of the abstract only; the paper was not read"
+  },
+  {
+   "id": "palmer-schloss-2010",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2889342",
+   "who": "Palmer and Schloss, PNAS, 2010",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "single colours: blue the most liked, a yellow-green the least; saturated liked over light and muted; dark orange (brown) and dark yellow (olive) the least liked darks. Liking followed how people feel about the things that have that colour (80 percent of the variation). In Japan the same measure fitted less well.",
+   "limit": "48 adults near San Francisco; the Japanese and university-colour results are called preliminary; correlational"
+  },
+  {
+   "id": "jonauskaite-2020",
+   "url": "https://serval.unil.ch/resource/serval:BIB_DF45797C8FB8.P001/REF",
+   "who": "Jonauskaite and 35 others, Psychological Science, 2020",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "4,598 people in 30 nations and 22 languages matched 12 colour words to 20 emotions. Nations agreed closely (average similarity .88; from .68 in Egypt to .94 in Spain). Shared: black with sadness, fear and hate; red with love and anger; pink with love and joy; grey with sadness; yellow and orange with joy; white with relief. Local: white also with sadness in China; purple with sadness in Greece; yellow not with joy in Egypt; red also with fear in Nigeria. Purple and yellow differed most between nations.",
+   "limit": "colour words, not colours seen; online and computer-literate samples; what people associate, not what they feel; the list of nations is in a table that was not on the page read, so India and the Gulf states are not confirmed as included"
+  },
+  {
+   "id": "jonauskaite-mohr-2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12325498/",
+   "who": "Jonauskaite and Mohr, Psychonomic Bulletin and Review, 2025 (a review of 132 studies, 42,266 people, 64 countries)",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "light colours go with positive feeling and dark with negative; saturation unclear. Yellow, green, blue, pink and white positive; brown, grey and black negative; red, orange and purple mixed. Red, and black, high in power; blue, green, grey and white calm.",
+   "limit": "79 of the studies are from Western countries and 28 from others; most test associations in the abstract, not felt emotion or a real setting; the page read stops before the sections on culture and on limits"
+  },
+  {
+   "id": "madden-2000",
+   "url": "https://libraryarchives.metro.net/dpgtl/articles/2003_culture_communications_color_meanings.pdf",
+   "who": "Madden, Hewett and Roth, Journal of International Marketing, 2000, as reported by Byrne (2003) and by Bottomley and Doyle (2006)",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "eight countries (Austria, Brazil, Canada, Colombia, Hong Kong, China, Taiwan, United States): blue was first choice in five and second in three; blue, green and white sat together as peaceful, gentle and calming in all eight; black and brown as sad and stale in most; red as active, hot and vibrant. Liking for black, green, red and white did not differ by country; liking for blue, brown, gold, orange, purple and yellow did.",
+   "limit": "the paper itself was not opened: this is two later writers' account of it; students; no country of South Asia, the Gulf, Europe's east or Africa"
+  },
+  {
+   "id": "cyr-2010",
+   "url": "https://scispace.com/pdf/colour-appeal-in-website-design-within-and-across-cultures-a-37j0u9uc1t.pdf",
+   "who": "Cyr, Head and Larios, International Journal of Human-Computer Studies, 2010",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "one shop site shown in grey, blue and yellow to 30 people each from Canada, Germany and Japan. Yellow was liked least in all three; blue was the German favourite; Canadians liked grey more than the others did. How much the colour appealed predicted trust and satisfaction.",
+   "limit": "90 people, mostly students; one site; an electronics shop; culture's effect fell just short of significance"
+  },
+  {
+   "id": "saudi-2013",
+   "url": "https://dergipark.org.tr/en/download/article-file/257211",
+   "who": "Alkhamisi, Ba-brahem and Abdullah, International Journal of Social Sciences and Humanity Studies, 2013",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "75 people, mostly Saudi women: blue for reliability; black, then white, for high quality; grey, then white, for cheap; brown the least liked.",
+   "limit": "75 people recruited through social media, 56 of them women; few exact figures; the paper contradicts itself in places"
+  },
+  {
+   "id": "kerala-2020",
+   "url": "https://account.kjm.sljol.info/index.php/sljo-j-kjm/article/view/7645/5931",
+   "who": "Ramanathan, De Alwis and Murali, Kelaniya Journal of Management, 2020",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "120 people aged 20 to 25 in Kerala: blue the most liked and black the least; blue with royal, red with vibrant, green with faith and safety, white with faith and trust.",
+   "limit": "one Indian state, one age band, convenience sample; the paper's two sets of results do not agree with each other; it cannot stand for India"
+  },
+  {
+   "id": "labrecque-milne-2012",
+   "url": "https://www.academia.edu/8635094/Exciting_red_and_competent_blue_the_importance_of_color_in_marketing",
+   "who": "Labrecque and Milne, Journal of the Academy of Marketing Science, 2012",
+   "opened": "2026-12-29",
+   "how": "page reader, a copy on a paper-sharing site",
+   "gave": "Four studies. With 255 students and made-up logos: white and pink read as sincere; red as exciting (orange partly, yellow not); blue as competent (brown not); black, purple and pink as sophisticated, with orange counting against; brown as rugged, with purple and pink counting against. With 291 students: stronger colour raised excitement and ruggedness, and darker colour raised ruggedness. On mock packs (119 students) judged sophistication predicted intention to buy and ruggedness did not. With 450 American adults and 100 real logos, colour raised liking but not familiarity.",
+   "limit": "Mostly American students; single-colour made-up logos; the authors say product category may change which meaning a colour calls up; one table reached the reader garbled"
+  },
+  {
+   "id": "bottomley-doyle-2006",
+   "url": "https://www.semanticscholar.org/paper/The-interactive-effects-of-colors-and-products-on-Bottomley-Doyle/553ace4aba7f25c15d990cf74ba82599f907c475",
+   "who": "Bottomley and Doyle, Marketing Theory, 2006",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "a logo colour is judged more fitting when it matches the kind of product: grey, black, blue and green for products bought for what they do (tools, tyres, services); red, yellow, pink and violet for products bought for pleasure or for show (perfume, ice cream, a restaurant). When people know what a brand is trying to be, colours that match that are judged more fitting.",
+   "limit": "abstract and quoted passages only; British students; logos of brand names in colour, nothing else"
+  },
+  {
+   "id": "lyons-wien-2018",
+   "url": "https://munin.uit.no/bitstream/10037/13707/3/article.pdf",
+   "who": "Lyons and Wien, Food Quality and Preference, 2018",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "whether a pack reads as premium depended on the match of colour, message and kind of product, not on the colour: for coffee sold on taste, red read as more premium than green; for cod, the reverse pairing won.",
+   "limit": "two colours, two products, Norwegian students, small effects, one question"
+  },
+  {
+   "id": "zhou-2025",
+   "url": "https://libraries.escp.eu/doc/bth/192754203",
+   "who": "Zhou, Xiao, Yoon and Zhu, 'The Color of Status', Journal of Consumer Research",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "seven experiments and field studies: less saturated colour raised how high in status a luxury brand was judged, because muted colour made the brand seem long-established; it also moved what people would pay and choose.",
+   "limit": "abstract only; luxury brands; where the studies were run was not on the page"
+  },
+  {
+   "id": "urbina-2025",
+   "url": "https://repositorio.ie.edu/entities/publication/72794ac3-cbcf-4312-912c-3253fbfc4f2a/full",
+   "who": "Calderon Urbina and Stamatogiannakis, 'Status without cost'",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "six studies: darker colour raised judged status, and preference among people looking for status. The effect faded when the darkness was pointed out, and came back when people were busy.",
+   "limit": "abstract only; who took part and where is not on the page read"
+  },
+  {
+   "id": "hagtvedt-brasel-2017",
+   "url": "https://www.bc.edu/content/bc-web/bcnews/nation-world-society/business-and-management/color-and-consumer-perception.html",
+   "who": "Hagtvedt and Brasel, Journal of Consumer Research, 2017, as described by their university",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "six experiments: a more saturated colour makes a thing look bigger and draws the eye; people wanting a large case liked it more in a saturated colour and people wanting a small one in a muted colour.",
+   "limit": "the university's news page, not the paper; students at one American college"
+  },
+  {
+   "id": "wcag-contrast",
+   "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum",
+   "who": "W3C, Understanding WCAG success criteria 1.4.3 and 1.4.11",
+   "opened": "2026-12-29",
+   "how": "search results of W3C's own pages",
+   "gave": "text needs a contrast of at least 4.5 to 1 with its ground; large text (18 point, or 14 point bold) at least 3 to 1; the parts of a control or a graphic that carry meaning at least 3 to 1. Values are not rounded up. A logo is exempt.",
+   "limit": "a standard for reading on screens, not a rule of taste"
+  },
+  {
+   "id": "medlineplus-cvd",
+   "url": "https://medlineplus.gov/download/genetics/condition/color-vision-deficiency.pdf",
+   "who": "MedlinePlus Genetics (US National Library of Medicine)",
+   "opened": "2026-12-29",
+   "how": "search result of the page",
+   "gave": "red-green colour vision deficiency: about 1 in 12 men and 1 in 200 women of Northern European ancestry, fewer in almost all other populations studied; blue-yellow: fewer than 1 in 10,000.",
+   "limit": "the figure is for one ancestry"
+  },
+  {
+   "id": "machado-2009",
+   "url": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+   "who": "Machado, Oliveira and Fernandes, IEEE Transactions on Visualization and Computer Graphics, 2009",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "matrices that turn a colour into how it looks without working red cones, green cones or blue cones (their Table 1, severity 1.0)",
+   "limit": "the page does not say whether the matrices are for linear or screen-encoded values; this plugin applies them to linear values and calls the result an estimate"
+  },
+  {
+   "id": "ottosson-oklab",
+   "url": "https://bottosson.github.io/posts/oklab/",
+   "who": "Bjorn Ottosson, 'A perceptual color space for image processing', 2020",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "the two matrices and cube root that turn a screen colour into lightness, strength of colour (chroma) and hue angle in steps that look even",
+   "limit": "fitted to another model's numbers, not to people; assumes normal, well-lit viewing"
+  },
+  {
+   "id": "odonovan-2011",
+   "url": "https://www.dgp.toronto.edu/~donovan/color/colorcomp.pdf",
+   "who": "O'Donovan, Agarwala and Hertzmann, ACM Transactions on Graphics (SIGGRAPH), 2011",
+   "opened": "2026-12-29",
+   "how": "page reader; its rated sets were also downloaded and measured, and are not in this plugin",
+   "gave": "Sets of five colours with ratings: 10,743 sets each rated by about 40 people, and 46,137 sets rated on a designers' site. Sets that follow a colour-wheel scheme were not rated higher. Overall lightness was the strongest single sign of a liked set and dark sets were rated poorly; sets whose colours were too alike lost; two or three hues did best on the designers' site. What people like as single colours was not what they liked in sets. Raters on the designers' site agreed with each other about half the time.",
+   "limit": "Five bars on black with no use in mind, on uncontrolled screens, rated in 2010; ratings on the designers' site are few per set. The data is licensed for non-commercial use, so it was measured for this research only and is not shipped"
+  },
+  {
+   "id": "gramazio-2017",
+   "url": "http://gramaz.io/pdf/gramazio-2016-ccd.pdf",
+   "who": "Gramazio, Laidlaw and Schloss, IEEE Transactions on Visualization and Computer Graphics, 2017",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "A palette maker built on the pair study's model (cool hues, a step in lightness, near hues). Sets that scored higher on that model were liked more (correlation .97 for three colours, .57 for five, .80 for eight) and were also confused more often: liked and easy to tell apart pull against each other.",
+   "limit": "About 20 online raters for each size of set; colours as marks on a map; the authors say a model of pairs may not carry to five or eight colours"
+  },
+  {
+   "id": "bonnardel-2018",
+   "url": "https://research.winchester.ac.uk/en/publications/gender-difference-in-color-preference-across-cultures-an-archetyp-3/",
+   "who": "Bonnardel, Beniwal, Dubey, Pande and Bimler, 2018",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "81 young Indian design students and 80 British psychology students: both groups preferred cool colours over warm. Women in both also liked pink, with a lean to warm colours among the Indian women and to cool among the British women.",
+   "limit": "Abstract only; students at two schools; the authors call the difference between the women unexplained"
+  },
+  {
+   "id": "al-rasheed-2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4311615",
+   "who": "Al-Rasheed, Frontiers in Psychology, 2015",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "71 Arabic-speaking students in Riyadh and 38 English-speaking students in Surrey chose between eight hues of one lightness and strength. Pooled, the Riyadh group peaked in reddish hues and liked green-yellow least; the Surrey group peaked in blue-green and liked yellow-red least. The men of both groups were alike (blue-green); the women differed (red-pink in Riyadh, purple and blue-green in Surrey).",
+   "limit": "Small groups at one university each, only 17 English men; one lightness and one strength of colour"
+  },
+  {
+   "id": "al-rasheed-2022",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1010108/full",
+   "who": "Al-Rasheed, Franklin and Maule, Frontiers in Psychology, 2022",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "409 Saudi students rated 24 colours. Dark blue, dark red and light blue were liked most; dark yellow, dark yellow-green and dark orange least. Men put dark blue first; women dark red and light blue. The things people tie to a colour explained no more than half of the liking, against four fifths in the American study.",
+   "limit": "Students at one university in Riyadh; the page read stops before the full results"
+  },
+  {
+   "id": "gcc-2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13076641/",
+   "who": "BDJ Open, 2026: survey of colour in the dental clinic in Oman, the United Arab Emirates and Bahrain",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "613 university students, 250 of them in the United Arab Emirates, chose colours for a clinic. In the UAE: blue 52.8% and black 42.0% for uniforms, white walls 46.8%, warm lighting 59.6%; 77.2% disagreed that darker colours look less clean. Across the three countries people agreed that neutral colours are preferable, that unusual colours reduce trust and that bright colours may raise anxiety.",
+   "limit": "One setting (a dental clinic), students, a convenience sample; nationals and expatriate residents not told apart; stated choices, not behaviour"
+  },
+  {
+   "id": "griber-2019",
+   "url": "https://serval.unil.ch/resource/serval:BIB_4017451451AE.P001/REF",
+   "who": "Griber, Jonauskaite and Mohr, 2019 (in Russian)",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "103 Russian speakers living in Russia, aged 19 to 78, tied feelings to colour words. Red: love, anger, pride. Orange and yellow: amusement and joy. Green: pleasure. Light blue (goluboy): relief. Dark blue (siny): mixed, with regret and sadness. White: relief and pride. Brown, grey and black: disappointment, sadness, contempt. The authors read pride for red, white and blue as the flag.",
+   "limit": "103 people; colour words, not colour samples; read through a page reader's account of the Russian text"
+  },
+  {
+   "id": "jonauskaite-2023",
+   "url": "https://serval.unil.ch/resource/serval:BIB_FD9AE6EFF07A.P001/REF",
+   "who": "Jonauskaite and others, British Journal of Psychology, 2023",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "7,393 adults aged 16 to 88 in 31 countries, among them India (103), Russia (161), Saudi Arabia (213), the United Kingdom (289), China (205) and the United States (271). Which feeling goes with which colour word was nearly the same at every age (.93 to .99). Older people tied fewer feelings to a colour, but stronger and more positive ones.",
+   "limit": "Colour words, not samples; online; no Emirati, Egyptian, Australian or Canadian sample; the first 100,000 characters of the page were read"
+  },
+  {
+   "id": "chattopadhyay-2010",
+   "url": "https://amitavac.com/cms/cache/2014/07/Chattopadhyay-Darke-and-Gorn-Color-Book-Chapter-2010-print.pdf",
+   "who": "Chattopadhyay, Darke and Gorn, book chapter, 2010 (an author's own copy)",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "Two studies with Canadian and Hong Kong Chinese students. Blue was liked over red in every group. For an occasion with a colour custom people chose the custom: red wrapping for New Year by 77% in Hong Kong against 33% of Caucasian Canadians; green for St Patrick's Day by 84% against 21%. With no custom (a birthday) the groups chose alike.",
+   "limit": "Two cultures, students, two hues in the first study; hue only, not lightness or strength"
+  },
+  {
+   "id": "marckhgott-2019",
+   "url": "https://dx.doi.org/10.1007/s11002-019-09488-6",
+   "who": "Marckhgott and Kamleitner, Marketing Letters, 2019",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "Three experiments (136, 240 and 231 people). A matt pack made a food seem more natural than a glossy one, only where the product seemed artificial (ketchup, a soda) and carried no claim of being natural; through that it raised expected taste and intention to buy. Premium and price were not measured.",
+   "limit": "Food only, plastic packs, unknown brands, students and an online panel; small to moderate effects"
+  },
+  {
+   "id": "spence-2021",
+   "url": "https://pdfs.semanticscholar.org/5116/a118e481f9c29dcfaae712cd7df0ced39227.pdf",
+   "who": "Spence, Foods, 2021 (a review)",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "A review of five papers, about fifteen experiments, on glossy against matt food packs. Gloss draws the eye and is tied to fatty, less healthy food; one study found shoppers read it as a sales tactic and trusted the brand less. Gloss raised intention to buy home and personal care goods but not the price people would pay. Gold is tied to no product category. Meanings differ by country: silver packs read as dairy in the United States and as seafood in Norway.",
+   "limit": "One author's review of a handful of Western studies, one of them only a short conference paper; a single study with real sales"
+  },
+  {
+   "id": "css-color-4",
+   "url": "https://www.w3.org/TR/css-color-4/",
+   "who": "W3C, CSS Color Module Level 4, Candidate Recommendation Draft of 17 December 2026",
+   "opened": "2026-12-29",
+   "how": "page reader, and the owner's browser for the later sections",
+   "gave": "The smallest difference a person notices between two colours is given as 0.02 in OkLCh. The colours a wide-gamut screen (Display P3) can show fill about one and a half times the volume of the standard sRGB, so a colour chosen on one screen can be out of reach on another.",
+   "limit": "A draft standard for screens; it says nothing about print"
+  },
+  {
+   "id": "fespa-2023",
+   "url": "https://fespa.com/en/news-media/egp-extended-gamut-printing-and-digital-wide-format-presses",
+   "who": "Sherfield, for FESPA (a print trade federation), 2023",
+   "opened": "2026-12-29",
+   "how": "page reader",
+   "gave": "Standard four-colour inks cannot reproduce some vivid greens, oranges and blues. On coated stock four-colour printing matches about 70% of Pantone colours; adding orange, green and violet inks reaches up to 90%. Brands often print their colour as a specially mixed ink on a fifth unit, which costs time and money.",
+   "limit": "A trade article, not a study; the figures are the writer's own"
+  }
+ ],
+ "not_read": [
+  "Bottomley and Doyle (2006): still the abstract and others' accounts. The authors' university repository holds no full text, the research-sharing site refused the visit, and a copy on a course site is neither the authors' nor the publisher's and was not opened",
+  "Madden, Hewett and Roth (2000): still others' accounts, now one more (a 2010 chapter says it found mainly likeness in hue preference across cultures)",
+  "Aslam's review of colour across culture groups (2006): its tables were not reached",
+  "Ou and others (2011), on the harmony of three colours as the average of its pairs: seen as an abstract in a search result only, not used",
+  "Australia: no study found. India, Russia, the United Arab Emirates and the United Kingdom: small samples now on file, none of the country as a whole",
+  "Gold and metal foil: no experiment read that shows it raising what people will pay; the figures in circulation are sellers' own. A 2025 paper on gloss and bids could not be opened",
+  "Print: no measured comparison of a brand colour on screen and on a given stock was made; the print flag is a prompt, not a gamut calculation",
+  "Counts of logo colours by industry exist only on printers' and design marketplaces' own pages; none is a study and none is used here",
+  "A 2026 study of pairs of thirteen hues (Forni and others) was found and not read"
+ ],
+ "together": {
+  "what": "Which colours go together. The studies are of pairs. The classic schemes of a colour wheel (opposites, triads) are not what people judged to go together.",
+  "findings": [
+   {
+    "says": "Colours of the same or a neighbouring hue go together best; the further apart two hues are, the less they are judged to go together and the less the pair is liked",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "A difference in lightness is what makes a pair liked; two colours of nearly the same lightness lose",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "Lighter and less saturated pairs are judged more harmonious; pairs of cool hues are liked more than pairs of warm hues",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "A strong colour works as the small thing, not as the ground: saturated colours were the best-liked figures and saturated grounds the worst",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "A small figure is liked more against a ground of a different hue, mostly when the two are close in lightness: contrast of hue is for making one thing stand out, not for the whole",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "Opposite hues gave no general gain in harmony or liking; orange with blue was the one exception found. Saturated red made the most disliked and least harmonious pairs, worst on another saturated colour",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "Four patterns of harmony in pairs: alike in hue and chroma, different in lightness, high lightness, and an effect of hue",
+    "source": "ou-luo-2008"
+   }
+  ],
+  "near_deg": 30,
+  "far_deg": 120,
+  "light_gap_min": 0.15,
+  "numbers_are": "this plugin's own: neighbouring hues are within 30 degrees of hue angle, far ones beyond 120, and a lightness gap under 0.15 (of 1) is called small. The studies give directions, not thresholds. Tried on 10,743 rated sets of five colours (odonovan-2011): the count of strong colours and of pairs with two strong colours went clearly with lower ratings (-.44 and -.41); far hues went weakly with lower ratings (-.16) and near hues weakly with higher (+.12); a small step in lightness between two colours hardly mattered pair by pair (-.06) and counted only when most pairs lacked one."
+ },
+ "regions": {
+  "what": "What a colour means changes less between countries than people say, and more for some colours than others. Read the limit of each line: most of this is students answering about colour words.",
+  "everywhere": [
+   {
+    "says": "Nations agree closely on which feelings go with which colour words (average .88 across 30 nations)",
+    "source": "jonauskaite-2020"
+   },
+   {
+    "says": "Blue is the safest liked colour: first or second choice in all eight countries of one study; blue, green and white read as peaceful and calm in all eight; black and brown as sad and stale in most; red as active and hot",
+    "source": "madden-2000"
+   },
+   {
+    "says": "Light colours go with positive feeling and dark with negative, across 132 studies",
+    "source": "jonauskaite-mohr-2025"
+   },
+   {
+    "says": "Purple and yellow are the colours whose meaning differs most between nations; liking for blue, brown, gold, orange, purple and yellow differs by country",
+    "source": "jonauskaite-2020"
+   },
+   {
+    "says": "Where an occasion has a colour custom, people choose the custom even over a colour they like more; where it has none, people of different cultures choose alike, and blue leads",
+    "source": "chattopadhyay-2010"
+   },
+   {
+    "says": "Which feeling goes with which colour word is nearly the same from age 16 to 88 (.93 to .99); older people tie fewer but stronger and more positive feelings to a colour",
+    "source": "jonauskaite-2023"
+   }
+  ],
+  "by_region": {
+   "india": {
+    "read": [
+     {
+      "says": "In one state (Kerala), young adults liked blue most and black least; blue read as royal, white as faith and trust, green as faith and safety",
+      "source": "kerala-2020"
+     },
+     {
+      "says": "81 young Indian design students preferred cool colours over warm, as British students did; the women also liked pink, with a lean to warm colours",
+      "source": "bonnardel-2018"
+     },
+     {
+      "says": "India (103 adults) is one of 31 countries in a study where the feelings tied to colour words kept one pattern at every age",
+      "source": "jonauskaite-2023"
+     },
+     {
+      "says": "A model of which five-colour sets are liked predicted Indian online raters about as well as American ones (error 0.54 against 0.58)",
+      "source": "odonovan-2011"
+     }
+    ],
+    "not_read": "No study of India as a whole was found: what was read is one state, 81 design students, 103 online adults and online raters. What saffron, red or white mean in a given community, state or ceremony was not studied here: ask someone from that audience."
+   },
+   "uae": {
+    "read": [
+     {
+      "says": "250 students in the UAE, choosing for a clinic: blue and black for uniforms, white walls, warm light; most did not find darker colours less clean. Neutral colours were judged preferable and unusual ones to reduce trust",
+      "source": "gcc-2026"
+     },
+     {
+      "says": "Neighbours, not the same audience - 409 Saudi students liked dark blue, dark red and light blue most and dark yellow and dark orange least; men put dark blue first, women dark red and light blue",
+      "source": "al-rasheed-2022"
+     },
+     {
+      "says": "Neighbours - Saudi and English men chose alike (blue-green); Saudi women peaked in red-pink where English women peaked in purple and blue-green",
+      "source": "al-rasheed-2015"
+     },
+     {
+      "says": "In a small Saudi sample: blue for reliability, black then white for quality, grey then white for cheap, brown least liked",
+      "source": "saudi-2013"
+     },
+     {
+      "says": "In Egypt yellow was not linked with joy, and Egypt agreed least with the world pattern (.68)",
+      "source": "jonauskaite-2020"
+     }
+    ],
+    "not_read": "One study has a sample in the United Arab Emirates (250 students, one setting); it did not tell nationals from expatriate residents. The Saudi and Egyptian samples are neighbours, not the same audience."
+   },
+   "china": {
+    "read": [
+     {
+      "says": "White is linked with sadness as well as relief",
+      "source": "jonauskaite-2020"
+     },
+     {
+      "says": "Hong Kong, China and Taiwan shared the calm blue-green-white group and the liking for blue",
+      "source": "madden-2000"
+     },
+     {
+      "says": "In Hong Kong 77% chose red wrapping for a New Year gift and 21% green for St Patrick's Day: the custom decides where there is one",
+      "source": "chattopadhyay-2010"
+     }
+    ],
+    "not_read": "The belief that red always sells in China was not tested here; one paper's title says it does not always, and it was not read."
+   },
+   "europe": {
+    "read": [
+     {
+      "says": "Germans preferred a blue site and trusted a yellow one less; yellow was liked least by Germans, Canadians and Japanese alike",
+      "source": "cyr-2010"
+     },
+     {
+      "says": "In Greece purple is linked with sadness",
+      "source": "jonauskaite-2020"
+     }
+    ],
+    "not_read": "Country by country differences inside Europe were not read."
+   },
+   "canada": {
+    "read": [
+     {
+      "says": "Canadians rated a grey site and a blue site above a yellow one, and liked grey more than Germans and Japanese did",
+      "source": "cyr-2010"
+     },
+     {
+      "says": "Canadian students of European and of Chinese descent both liked blue over red; for an occasion with a colour custom each followed the custom they knew (green for St Patrick's Day by 84% and 79%)",
+      "source": "chattopadhyay-2010"
+     }
+    ],
+    "not_read": "French-speaking Canada was not read separately."
+   },
+   "united_states": {
+    "read": [
+     {
+      "says": "Blue is the most liked single colour and a yellow-green the least; dark orange (brown) and dark yellow (olive) the least liked darks; saturated colours liked over muted ones when seen alone",
+      "source": "palmer-schloss-2010"
+     }
+    ],
+    "not_read": "Most of the studies in this file are American; that is a limit on everything else, not extra knowledge of the United States."
+   },
+   "japan": {
+    "read": [
+     {
+      "says": "Yellow was liked less than blue on a shop site, against the researchers' own expectation",
+      "source": "cyr-2010"
+     },
+     {
+      "says": "American likings for colours predicted Japanese ones less well than they predicted American ones",
+      "source": "palmer-schloss-2010"
+     }
+    ],
+    "not_read": "The older studies of a liking for white in East Asia were not read."
+   },
+   "africa": {
+    "read": [
+     {
+      "says": "In Nigeria red is linked with fear as well as love and anger",
+      "source": "jonauskaite-2020"
+     }
+    ],
+    "not_read": "One nation of one study."
+   },
+   "russia": {
+    "read": [
+     {
+      "says": "103 Russian speakers: red is love, anger and pride; orange and yellow amusement and joy; green pleasure; light blue (goluboy) relief, dark blue (siny) mixed with regret and sadness; white relief and pride; brown, grey and black disappointment and sadness",
+      "source": "griber-2019"
+     },
+     {
+      "says": "Russia (161 adults) is one of 31 countries in a study where the feelings tied to colour words kept one pattern at every age",
+      "source": "jonauskaite-2023"
+     }
+    ],
+    "not_read": "Colour words only, from 103 and 161 people. Nothing was read on which colours are liked, on combinations or on packs in Russia."
+   },
+   "united_kingdom": {
+    "read": [
+     {
+      "says": "80 British students preferred cool colours over warm; the women also liked pink, with a lean to cool colours",
+      "source": "bonnardel-2018"
+     },
+     {
+      "says": "38 English students peaked in blue-green and liked yellow-red least; the women's peak moved towards purple",
+      "source": "al-rasheed-2015"
+     },
+     {
+      "says": "The United Kingdom (289 adults) is one of 31 countries in a study where the feelings tied to colour words kept one pattern at every age",
+      "source": "jonauskaite-2023"
+     }
+    ],
+    "not_read": "Two small groups of students and an online sample. Nothing was read on British shoppers or on packs."
+   },
+   "australia": {
+    "read": [],
+    "not_read": "Nothing was read. A page of favourite-colour figures for Australia cites surveys that could not be traced to their makers; it is not used."
+   }
+  },
+  "aliases": {
+   "us": "united_states",
+   "usa": "united_states",
+   "uk": "united_kingdom",
+   "gulf": "uae",
+   "saudi": "uae",
+   "middle_east": "uae",
+   "germany": "europe",
+   "greece": "europe",
+   "eu": "europe",
+   "hong_kong": "china",
+   "taiwan": "china",
+   "nigeria": "africa"
+  }
+ },
+ "fit": {
+  "what": "Which colour suits which kind of product and which brand character. The strongest finding is not 'blue means trust': it is that a colour is judged right when it matches what the product is for and what the brand is trying to be.",
+  "product": {
+   "does_a_job": {
+    "colours": [
+     "grey",
+     "black",
+     "blue",
+     "green"
+    ],
+    "examples": "tools, tyres, a service, software, finance",
+    "source": "bottomley-doyle-2006"
+   },
+   "pleasure_or_show": {
+    "colours": [
+     "red",
+     "yellow",
+     "pink",
+     "violet"
+    ],
+    "examples": "perfume, ice cream, a restaurant, fashion, a night out",
+    "source": "bottomley-doyle-2006"
+   }
+  },
+  "character": {
+   "sincerity": {
+    "colours": [
+     "white",
+     "pink"
+    ],
+    "partly": [
+     "yellow"
+    ],
+    "against": [],
+    "saturation": "low",
+    "saturation_read": "from the abstract; not confirmed in the tables read",
+    "source": "labrecque-milne-2012"
+   },
+   "excitement": {
+    "colours": [
+     "red"
+    ],
+    "partly": [
+     "orange"
+    ],
+    "not_found": [
+     "yellow"
+    ],
+    "against": [],
+    "saturation": "high",
+    "saturation_read": "confirmed in the text read: stronger colour raised it, lightness made no difference",
+    "source": "labrecque-milne-2012"
+   },
+   "competence": {
+    "colours": [
+     "blue"
+    ],
+    "not_found": [
+     "brown"
+    ],
+    "against": [],
+    "saturation": "high",
+    "saturation_read": "from the abstract; not confirmed in the tables read",
+    "source": "labrecque-milne-2012"
+   },
+   "sophistication": {
+    "colours": [
+     "black",
+     "purple",
+     "pink"
+    ],
+    "against": [
+     "orange"
+    ],
+    "saturation": "low",
+    "saturation_read": "from the abstract; not confirmed in the tables read",
+    "source": "labrecque-milne-2012"
+   },
+   "ruggedness": {
+    "colours": [
+     "brown"
+    ],
+    "partly": [
+     "green"
+    ],
+    "against": [
+     "purple",
+     "pink"
+    ],
+    "saturation": "high",
+    "saturation_read": "confirmed in the text read: stronger and darker colour raised it",
+    "source": "labrecque-milne-2012"
+   }
+  },
+  "also": [
+   {
+    "says": "Premium is a match, not a colour: the same red or green read as more or less premium depending on the product and what was claimed for it",
+    "source": "lyons-wien-2018"
+   },
+   {
+    "says": "A colour that appeals raises trust in a site and satisfaction with it",
+    "source": "cyr-2010"
+   },
+   {
+    "says": "A more saturated colour makes a thing look bigger and pulls the eye",
+    "source": "hagtvedt-brasel-2017"
+   }
+  ],
+  "industry_counts": "Lists of 'the colours of finance' or 'the colours of food' come from printers and design marketplaces counting logos. They show what rivals already use, which is a reason to look elsewhere as much as a reason to follow. None is used here; list the real rivals' colours instead (brandbook.py propose)."
+ },
+ "quiet": {
+  "what": "What makes a brand read as high in status without the word. Four findings, each from experiments, each with a limit; with the five studies already on file (prestige.py colours).",
+  "findings": [
+   {
+    "says": "Muted, less saturated colour raised a luxury brand's judged status, because it made the brand seem long-established",
+    "source": "zhou-2025"
+   },
+   {
+    "says": "Darker colour raised judged status; the effect faded when attention was drawn to it",
+    "source": "urbina-2025"
+   },
+   {
+    "says": "Saturated colour makes a thing look bigger and louder; muted colour makes it look smaller and quieter",
+    "source": "hagtvedt-brasel-2017"
+   },
+   {
+    "says": "Lighter, less saturated pairs of near hues are the ones judged to go together",
+    "source": "schloss-palmer-2011"
+   },
+   {
+    "says": "Black, purple and pink were the hues linked with sophistication, and low saturation strengthened it",
+    "source": "labrecque-milne-2012"
+   },
+   {
+    "says": "Liked and high in status are different things: dark sets were the worst rated by people at large, while darker colour raised judged status. The darkest sets were rated lowest of all",
+    "source": "odonovan-2011"
+   }
+  ],
+  "reading": "Put together, and this joining is the plugin's own: few colours; one of them dark or deep; the others muted; near hues; a clear step in lightness between ground and ink; the one strong colour, if any, kept small. The effect of darkness faded when it was pointed out, which fits the rule the brand already has: the feeling is shown and never named. Measured on rated sets, the quiet set that also holds one light colour was rated a little above average (3.03 against 2.98); without one it loses that.",
+  "muted_chroma_max": 0.09,
+  "deep_lightness_max": 0.35,
+  "numbers_are": "this plugin's own: a colour under 0.09 of chroma is called muted, one under 0.35 of lightness deep and one over 0.85 light. The studies compared more against less, not a threshold.",
+  "light_lightness_min": 0.85
+ },
+ "seen_by_all": {
+  "what": "Colour that everyone can read.",
+  "contrast": {
+   "text": 4.5,
+   "large_text": 3.0,
+   "graphic": 3.0,
+   "source": "wcag-contrast"
+  },
+  "cvd": {
+   "who": "about 1 in 12 men and 1 in 200 women of Northern European ancestry have a red-green deficiency; fewer in most other populations",
+   "source": "medlineplus-cvd",
+   "matrices_source": "machado-2009",
+   "matrices": {
+    "no_red_cones": [
+     [
+      0.152286,
+      1.052583,
+      -0.204868
+     ],
+     [
+      0.114503,
+      0.786281,
+      0.099216
+     ],
+     [
+      -0.003882,
+      -0.048116,
+      1.051998
+     ]
+    ],
+    "no_green_cones": [
+     [
+      0.367322,
+      0.860646,
+      -0.227968
+     ],
+     [
+      0.280085,
+      0.672501,
+      0.047413
+     ],
+     [
+      -0.01182,
+      0.04294,
+      0.968881
+     ]
+    ],
+    "no_blue_cones": [
+     [
+      1.255528,
+      -0.076749,
+      -0.178779
+     ],
+     [
+      -0.078411,
+      0.930809,
+      0.147602
+     ],
+     [
+      0.004733,
+      0.691367,
+      0.3039
+     ]
+    ]
+   },
+   "apart_min": 0.08,
+   "apart_is": "this plugin's own number: two colours closer than 0.08 in the even colour space, after the change, are said to risk reading as one. An estimate, not a test on people."
+  },
+  "oklab": {
+   "source": "ottosson-oklab",
+   "m1": [
+    [
+     0.4122214708,
+     0.5363325363,
+     0.0514459929
+    ],
+    [
+     0.2119034982,
+     0.6806995451,
+     0.1073969566
+    ],
+    [
+     0.0883024619,
+     0.2817188376,
+     0.6299787005
+    ]
+   ],
+   "m2": [
+    [
+     0.2104542553,
+     0.793617785,
+     -0.0040720468
+    ],
+    [
+     1.9779984951,
+     -2.428592205,
+     0.4505937099
+    ],
+    [
+     0.0259040371,
+     0.7827717662,
+     -0.808675766
+    ]
+   ]
+  },
+  "jnd": {
+   "oklch": 0.02,
+   "source": "css-color-4",
+   "says": "Two colours closer than 0.02 in OkLCh are not told apart; this plugin calls two colours apart at 0.08, four such steps, and too alike in a set under 0.05."
+  }
+ },
+ "hue_names": {
+  "bounds": [
+   [
+    20,
+    "pink"
+   ],
+   [
+    45,
+    "red"
+   ],
+   [
+    75,
+    "orange"
+   ],
+   [
+    110,
+    "yellow"
+   ],
+   [
+    175,
+    "green"
+   ],
+   [
+    215,
+    "turquoise"
+   ],
+   [
+    285,
+    "blue"
+   ],
+   [
+    330,
+    "purple"
+   ],
+   [
+    360,
+    "pink"
+   ]
+  ],
+  "grey_chroma_max": 0.03,
+  "is": "this plugin's own names for ranges of hue angle, for talking about a colour; brown is a dark orange and olive a dark yellow"
+ },
+ "sets": {
+  "what": "Sets of three or more colours. One large study of rated five-colour sets, measured again for this plugin, and one palette maker tested on people.",
+  "findings": [
+   {
+    "says": "Following a colour-wheel scheme (opposites, triads, neighbours) did not make a set of five rated higher",
+    "source": "odonovan-2011"
+   },
+   {
+    "says": "Overall lightness was the strongest sign of a liked set and dark sets were rated poorly; a wide range of lightness helped, colours scattered unevenly across it did not",
+    "source": "odonovan-2011"
+   },
+   {
+    "says": "Colours too alike lose, and so do sets unlike anything people are used to; two or three hues did best among designers",
+    "source": "odonovan-2011"
+   },
+   {
+    "says": "The colours people like singly (blues, purples) are not the ones liked in sets (warm hues with blues and cyans)",
+    "source": "odonovan-2011"
+   },
+   {
+    "says": "Taste is not one thing: raters agreed with each other about half the time, and four fifths of the time once grouped into ten kinds of taste",
+    "source": "odonovan-2011"
+   },
+   {
+    "says": "The better a set scores on the pair findings, the more it is liked and the more its colours are confused: liked and easy to tell apart pull against each other",
+    "source": "gramazio-2017"
+   }
+  ],
+  "set": {
+   "strong_max": 1,
+   "range_min": 0.3,
+   "range_max": 0.7,
+   "mean_lightness_min": 0.5,
+   "closest_min": 0.05,
+   "source": "odonovan-2011"
+  },
+  "measured": {
+   "what": "The study's 10,743 sets (average rating 2.98 of 5), measured on 29 December 2026 with this plugin's own colour arithmetic.",
+   "by_strong_colours": [
+    [
+     0,
+     3.11
+    ],
+    [
+     1,
+     2.92
+    ],
+    [
+     2,
+     2.84
+    ],
+    [
+     3,
+     2.77
+    ],
+    [
+     4,
+     2.69
+    ],
+    [
+     5,
+     2.57
+    ]
+   ],
+   "by_lightness_range": [
+    [
+     "under 0.1",
+     2.64
+    ],
+    [
+     "0.3 to 0.4",
+     3.01
+    ],
+    [
+     "0.4 to 0.6",
+     3.04
+    ],
+    [
+     "0.7 to 0.8",
+     2.88
+    ],
+    [
+     "over 0.8",
+     2.62
+    ]
+   ],
+   "by_mean_lightness": [
+    [
+     "under 0.3",
+     2.33
+    ],
+    [
+     "0.4 to 0.5",
+     2.87
+    ],
+    [
+     "0.6 to 0.8",
+     3.04
+    ]
+   ],
+   "by_closest_two": [
+    [
+     "under 0.02",
+     2.62
+    ],
+    [
+     "0.05 to 0.12",
+     3.03
+    ],
+    [
+     "over 0.2",
+     2.67
+    ]
+   ],
+   "by_flags": [
+    [
+     0,
+     4175,
+     3.15
+    ],
+    [
+     1,
+     4161,
+     2.94
+    ],
+    [
+     2,
+     1839,
+     2.81
+    ],
+    [
+     3,
+     541,
+     2.63
+    ],
+    [
+     4,
+     27,
+     2.53
+    ]
+   ],
+   "top_and_bottom": "63% of the best-rated fifth raise none of the four flags; 10% of the worst-rated fifth raise none.",
+   "second_set": "On the 44,986 sets rated on the designers' site the same count ran from 3.24 with no flag to 2.72 with four, a weaker link (-.10 against -.44); there overall lightness did not help.",
+   "limit": "The four numbers were chosen after looking at the first set, so for it this is a description; only the second set is a check, and its sets include the first's. Both are five bars on black with no product, no brand and no use."
+  },
+  "numbers_are": "this plugin's own, read off the measured sets: at most one strong colour, a lightness range between 0.3 and 0.7, an average lightness of 0.5 or more, and no two colours closer than 0.05. They describe what a crowd liked on a screen in 2010; they are flags to look at, not rules a brand must meet."
+ },
+ "finish": {
+  "what": "Matt, gloss and metal on a pack or in print. Thin: a few experiments, mostly on food.",
+  "findings": [
+   {
+    "says": "A matt pack made a food seem more natural than a glossy one, only where the product seemed artificial and made no claim of being natural; expected taste and intention to buy rose with it",
+    "source": "marckhgott-2019"
+   },
+   {
+    "says": "Gloss draws the eye and is tied to fatty, indulgent food; in one study shoppers read it as a sales tactic and trusted the brand less",
+    "source": "spence-2021"
+   },
+   {
+    "says": "Gloss raised intention to buy home and personal care goods but not the price people would pay",
+    "source": "spence-2021"
+   },
+   {
+    "says": "Gold is tied to no product category, and what a metal colour means differs by country (silver: dairy in the United States, seafood in Norway)",
+    "source": "spence-2021"
+   }
+  ],
+  "reading": "The plugin's own joining: a finish is chosen for what the product must seem (natural and honest: matt; indulgent or eye-catching: gloss), not as a sign of price.",
+  "not_read": "No experiment was read in which gold or metal foil raised what people will pay. The percentages in circulation come from foil makers, label sellers and packaging firms and are not used. One study of foil on chocolate was paid for by a foil maker and was not read. A 2025 paper on gloss raising bids for new goods could not be opened."
+ },
+ "print": {
+  "what": "The same colour on a screen and on paper.",
+  "findings": [
+   {
+    "says": "Screens differ: a wide-gamut screen shows about one and a half times the colours of a standard one, so a colour chosen on one can be out of reach on another",
+    "source": "css-color-4"
+   },
+   {
+    "says": "Four-colour print cannot reach some vivid greens, oranges and blues, and matches about 70% of Pantone colours on coated stock",
+    "source": "fespa-2023"
+   },
+   {
+    "says": "A brand colour is often printed as its own mixed ink on a fifth unit, which costs time and money",
+    "source": "fespa-2023"
+   }
+  ],
+  "strong_chroma": 0.2,
+  "reading": "The plugin's own: a brand colour is recorded with its print reference (the ink, or the profile the printer proofed) beside its screen value; and a colour above 0.2 of chroma is flagged to be proofed, because strong colours are the ones four-colour print most often misses. The flag is a prompt to ask the printer, not a gamut calculation."
+ }
+}

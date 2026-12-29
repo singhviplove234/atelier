@@ -41,3 +41,6 @@ Words this command writes for people outside the project follow `${CLAUDE_PLUGIN
 
 ## The voice card (`writing-voice.md`)
 The voice guide in the kit is the card of `${CLAUDE_PLUGIN_ROOT}/references/writing-voice.md`, section 3: the brand's line and where it may appear, the four dimensions, three tone words and three it is not, the words for its own things, and how the tone moves. One block per language the brand writes in (`writing-languages.md`, section 2).
+
+## Colours read against the studies (`design-standard.md`)
+Before the kit's colours are shown to the owner, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/colour.py read --hex "<the colours>"`, and `region --name <place>` for each region in the brief. Put what it prints beside the colours, with its sources and limits, as things to look at. It never decides: a colour the owner has chosen or locked stays, and what the reading says about it is still shown. `partners --hex <colour>` when an accent is being looked for.

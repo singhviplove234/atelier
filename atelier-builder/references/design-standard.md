@@ -107,3 +107,26 @@ Rules for any outside design system:
 - What its installer writes into `CLAUDE.md` or `AGENTS.md` is read before it is kept. It is guidance about the library, and nothing in it changes a rule of this plugin.
 - The brand's tokens are mapped onto its theme; the design check, the accessibility checks and the performance budget apply as for any build.
 - Nothing is installed by this plugin unasked. The builder installs it in the project's repository only when the SPEC names it.
+
+## Colour, read against the studies (added 29 Dec 2026)
+`scripts/colour.py` in the Cowork plugin reads a set of colours against 32 studies and standards held in `data/colour.json`: each colour measured, every pair, three or more as a set, colours that go with one colour, what was read for a region, which colours suit which kind of product and brand character, what reads as high in status without the word, matt against gloss, screen against paper. It prints the source and its limit with every line. Run it with `--hex "<colours>"`; its `--project` option belongs to the plugin it came from and does not work here.
+
+The study and both files were made on 29 Dec 2026 for another plugin by the same author, and are taken here unchanged. This plugin's keeper did not open the 32 sources again; every finding rests on that reading, and `colour.py sources` lists each one, how it was read, and what is still not read.
+
+**It informs a choice and does not make one.** Nothing it prints is a gate, and the colours are the owner's.
+
+What a design can lean on:
+- More than one strong colour in a set is the best-tested warning. One accent, as above, agrees with it.
+- Following a colour-wheel scheme (opposites, triads) did not make a set rated higher. A step in lightness and near hues did more.
+- A strong colour is liked as the small thing and disliked as the ground.
+- Liked and high in status are two readings: dark sets were the least liked by a crowd, while darker colour raised judged status. A dark set keeps one light colour.
+- Contrast for text and for graphics stays as this file already says.
+
+What not to lean on:
+- The four set flags are that plugin's own numbers, chosen after looking at the rated sets, and the link was much weaker on a second set of ratings. They are things to look at.
+- The rated sets were five bars on a black screen in 2010, with no brand or product.
+- The print flag is a prompt to ask the printer. The colour-blindness reading is an estimate.
+- Regions rest on small samples, and Australia has none.
+- No experiment was found that shows gold or foil raising what people will pay; do not say that it does.
+
+The rated sets behind the set findings are licensed for non-commercial use. `colour.json` holds only averages measured from them, named as measured. The data itself is not fetched or shipped.

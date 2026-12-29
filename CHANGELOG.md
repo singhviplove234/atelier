@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.36.0 - colour read against the studies
+- **`scripts/colour.py` and `data/colour.json`:** a set of colours read against 32 studies and standards - pairs, sets, partners, regions, product and brand character, status, finish, print - each line with its source and limit. It informs and never decides.
+- The findings on sets of colours are averages measured from the rated colour sets of O'Donovan, Agarwala and Hertzmann (2011), which are licensed CC BY-NC-SA. The data itself is not included.
+
 ## 2.35.0 - not checked is not a pass
 - **`writecheck.py`:** for a language with no phrase list it ends with NOT CHECKED and exit code 3.
 
