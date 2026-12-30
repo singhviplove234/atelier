@@ -51,3 +51,6 @@ For every bug - found by a user, by a review, by monitoring or by the builder it
 3. **Fix the cause, not the symptom,** then run the new test (now passing) and the whole of `verify`.
 4. **The test stays** in the suite, named for the behaviour it protects, so the same bug cannot come back unnoticed.
 The build result lists each fix as `fix: <what> · test: <file> (failed before, passes now)`. A fix reported without its test is not accepted.
+
+## H. Motion check (added 30 Dec 2026)
+Before the result is written, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/motioncheck.py <the source folder>` (`motion.md` E). A `FIX` line is fixed, or reported in the result as not fixed with the reason. `LOOK` lines go in the result's `notes:` as `motion: <n> to look at`, each one answered in a few words: kept and why, or changed. Exit 2 is reported as not run, and is not read as clean. The check reads text; the screen is still watched with motion on and with the device asking for less.

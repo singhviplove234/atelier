@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.37.0 - generation during design, motion against its sources, a bulletin on Vite
+- **Generation (`generation.md`):** rules for a picture, clip, sound or 3D object made by a model during design, through a connected Higgsfield tool: the cost agreed before each job, each result checked, each kept asset recorded in the project folder, and what a generated asset never stands in for. Nothing was generated for this release.
+- **Motion (`motion.md`, `scripts/motioncheck.py`):** which kind of motion suits which job, timing from Material Design 3 and Nielsen Norman Group, eight rules read from Apple, W3C, web.dev and MDN on 30 Dec 2026, and a read-only check of a project's style and screen files.
+- **Bulletin SB-007:** Vite's development server opened to the network (CVE-2026-140097), with the fixed versions from Vite's own advisory.
+
 ## 2.36.0 - colour read against the studies
 - **`scripts/colour.py` and `data/colour.json`:** a set of colours read against 32 studies and standards - pairs, sets, partners, regions, product and brand character, status, finish, print - each line with its source and limit. It informs and never decides.
 - The findings on sets of colours are averages measured from the rated colour sets of O'Donovan, Agarwala and Hertzmann (2011), which are licensed CC BY-NC-SA. The data itself is not included.

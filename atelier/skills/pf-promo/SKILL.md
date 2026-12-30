@@ -33,3 +33,6 @@ On a `status: ok` video result: show the file path, duration and resolution; rec
 - Put anything on screen that the project's brief and SPEC do not contain, or any asset or sound the user does not own or have licensed.
 - Publish, post or upload the video.
 - Treat this as a gate or a required stage — a product is complete without it.
+
+## Generated clips and sound (`generation.md`)
+A clip, a voice or music made by a model for the film follows `${CLAUDE_PLUGIN_ROOT}/references/generation.md`, and the film keeps to rules N4 and N5 of `motion.md`. The brief pack lists each generated file with its row from `GENERATED.md`.

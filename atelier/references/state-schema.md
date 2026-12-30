@@ -202,3 +202,6 @@ Three rules about a project's records. Each answers a fault seen on a real run a
 
 ## Writing (added 29 Dec 2026)
 - Texts made by `/pf-write` are saved in the project folder under `writing/`, each with the last output of the check beside it. A `log` entry with `stage: "write"` records each one (`writing.md`).
+
+## Generation (added 30 Dec 2026)
+- `generation`: `{ "tool": "", "allowed": "ask", "ceiling": null, "spent": 0 }`. `tool` is the generation tool that was connected when one was last used. `allowed` is `ask`, or `no` when the owner has said no generation for this project. `ceiling` is the credits he agreed for the project. `spent` is added up from `design/generated/GENERATED.md` (`generation.md`).

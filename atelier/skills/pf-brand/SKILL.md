@@ -44,3 +44,6 @@ The voice guide in the kit is the card of `${CLAUDE_PLUGIN_ROOT}/references/writ
 
 ## Colours read against the studies (`design-standard.md`)
 Before the kit's colours are shown to the owner, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/colour.py read --hex "<the colours>"`, and `region --name <place>` for each region in the brief. Put what it prints beside the colours, with its sources and limits, as things to look at. It never decides: a colour the owner has chosen or locked stays, and what the reading says about it is still shown. `partners --hex <colour>` when an accent is being looked for.
+
+## Pictures for the kit (`generation.md`)
+Mood stills, patterns and illustration for the kit may be made by a model under `${CLAUDE_PLUGIN_ROOT}/references/generation.md`: the cost first, the owner's yes for each job, every kept file listed in `GENERATED.md`. The logo stays under `brand.md`: a generated mark is a sketch until it is redrawn as a clean vector and looked at beside existing marks.

@@ -42,3 +42,6 @@ So that the live tracker can show what is happening, this plugin logs each step 
 
 ## The design-match checker
 `scripts/design-check.py` compares each built screen with the image of its approved design and says how alike they are, which third of the page differs most and whether the page length changed. It reads two folders of images, uses only Python's standard library, makes no network call and writes nothing. The number guides the reviewer; it does not replace reading the screen.
+
+## The motion checker
+`scripts/motioncheck.py` reads a project's style and screen files for motion that breaks a sourced rule: a layout property that is animated, or motion with no answer to a request for less motion. It also lists things for a person to look at, such as a loop that never ends or a transition longer than half a second. It uses only Python's standard library, makes no network call and writes nothing. It reads text and cannot see the page move.

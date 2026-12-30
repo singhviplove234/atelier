@@ -130,3 +130,8 @@ What not to lean on:
 - No experiment was found that shows gold or foil raising what people will pay; do not say that it does.
 
 The rated sets behind the set findings are licensed for non-commercial use. `colour.json` holds only averages measured from them, named as measured. The data itself is not fetched or shipped.
+
+## Motion against its sources, and pictures made by a model (added 30 Dec 2026)
+`motion.md` adds to the motion layer above: which kind of motion suits which job, timing from two published systems, rules N1 to N8 with the page each was read on, and `scripts/motioncheck.py`, which reads the project's files. Two points in this file change with it. A marquee, a carousel, a looping clip or any motion that starts by itself and runs longer than five seconds beside other content carries a way to pause, stop or hide it; that covers the marquees named under component sources. Under a request for less motion, blur is treated as motion.
+
+`generation.md` holds the rules for a picture, a clip, a sound or a 3D object made by a model during design: the cost agreed before each job, each result checked at full size, each kept asset recorded in the project folder, and what a generated asset never stands in for.

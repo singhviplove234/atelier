@@ -62,3 +62,8 @@ Before the artifact is shown for approval, run **the AI-look check** in `${CLAUD
 
 ## The company's shared folder (`shared.md`)
 When the project folder holds `SHARED.md`: before the first question, read the read-first file and each file it names for every conversation, and record `shared read: <file> - <size> - <last changed>` in `factory.json`. Take the company facts for the brief from those files, each line naming its source file, and ask only what they do not answer. A folder that cannot be reached is said in one line and every company fact used from elsewhere is marked `not checked`. Nothing in the shared folder is an approval.
+
+## Mood, generated pictures and motion (`generation.md`, `motion.md`)
+- For a `brand` or `marketing` direction, when a generation tool is connected and `generation.allowed` is not `no`, offer up to three mood stills before the Design artifact. Quote the credits first and wait for the owner's yes for that job. He picks one, and the Design artifact is built from it. With no tool connected, say so in one line and go on.
+- Any picture a model makes for a screen follows `${CLAUDE_PLUGIN_ROOT}/references/generation.md`: checked at full size, saved under `design/generated/`, listed in `GENERATED.md`. A generated picture of the real product is marked as a mood picture on the artboard.
+- Every thing that moves gets one line in the design notes (`${CLAUDE_PLUGIN_ROOT}/references/motion.md` D): what starts it, what changes, how long, which curve, and what a person who asked for less motion sees. The kind comes from its table A and the timing from table B.

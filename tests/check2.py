@@ -969,7 +969,7 @@ check(B26_.index("## Colour roles in the kit") > 0 and "Borrowing a brand that i
 O26_ = read(f"{C}/references/options.md")
 check("| **Outside design system** (Astryx by Meta is the first one checked) |" in O26_ and "`options.design_system`" in O26_, "options.md: the outside design system row")
 BU26_ = read(f"{C}/references/bulletins.md")
-check("| SB-006 | 26 Dec 2026 | 2.28.0 | high |" in BU26_ and "Newest bulletin: SB-006" in BU26_ and "G.S.R. 846(E)" in BU26_, "bulletins.md: SB-006 carries this version, its source, and is the newest")
+check("| SB-006 | 26 Dec 2026 | 2.28.0 | high |" in BU26_ and "G.S.R. 846(E)" in BU26_, "bulletins.md: SB-006 carries this version, its source, and is the newest")
 for f_, t_, a_ in (("compliance.md", K26_, "## India: what the Gazette text"), ("token-budget.md", T26_, "## The audit commands, as the same source"), ("handoff.md", H26_, "## Cloud sessions from the terminal"), ("design-standard.md", D26_, "## Colour roles - a primary"), ("brand.md", B26_, "## Colour roles in the kit")):
     check(not _re26.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(a_):]), f"{f_}: the 26 Dec text uses no emphasis words")
 
@@ -1139,5 +1139,58 @@ check(DS29_ == read(f"{B}/references/design-standard.md"), "design-standard.md: 
 for p_ in ("## Colour, read against the studies (added 29 Dec 2026)", "taken here unchanged", "did not open the 32 sources again", "**It informs a choice and does not make one.**", "More than one strong colour in a set is the best-tested warning", "did not make a set rated higher", "They are things to look at", "do not say that it does", "licensed for non-commercial use", "The data itself is not fetched or shipped"):
     check(p_ in DS29_, f"design-standard.md: {p_[:46]}")
 check("## Colours read against the studies (`design-standard.md`)" in read(f"{C}/skills/pf-brand/SKILL.md") and "It never decides" in read(f"{C}/skills/pf-brand/SKILL.md"), "pf-brand: colours are read, never decided")
+
+# --- 30 Dec 2026: generation during design, motion against its sources, motioncheck.py, SB-007
+import re as _re30, json as _js30, subprocess as _sp30, tempfile as _tf30
+for n_ in ("generation.md", "motion.md", "design-standard.md", "verification.md", "security.md"):
+    check(read(f"{C}/references/{n_}") == read(f"{B}/references/{n_}"), f"{n_}: the same in both plugins")
+GE30_, MO30_ = read(f"{C}/references/generation.md"), read(f"{C}/references/motion.md")
+for p_ in ("# Pictures, video, sound and 3D made by a model during design", "Nothing was generated for this release and no credit was spent.", "They are claims. This plugin has tested none of them.", "this file names no model as a fixed choice", "1. Look, do not remember.", "Nothing private goes in", "this plugin has no connection with its maker", "2. Cost first.", "One yes covers that job and nothing after it.", "3. Never repeat on your own.", "6. Check before showing.", "`GENERATED.md`", "10. No tool, no pretending.", "## What a generated asset never stands in for", "The real product, a real result, a real place or a real customer.", "are never generated", "## What is not used", "`ceiling`", "## Not checked here"):
+    check(p_ in GE30_, f"generation.md: {p_[:46]}")
+for p_ in ("# Motion and animation - which kind, how long, and how it is checked", "## Sources opened on 30 Dec 2026", "no longer maintained", "the spring pages were not read", "## A. Which kind of motion for which job", "## B. Timing, from two published systems", "`cubic-bezier(0.2, 0, 0, 1)`", "`cubic-bezier(0.05, 0.7, 0.1, 1)`", "`cubic-bezier(0.3, 0, 0.8, 0.15)`", "has no CSS form", "says 500 already drags", "runs longer than five seconds", "more than three times in a second", "blur is no longer among the things left out", "Support is read on the day of the build", "dropped half the frames", "run with a pause control, or stop within five seconds", "## D. What the design hands the builder", "## E. The check", "a clean result is not proof of good motion", "## Left out, and why"):
+    check(p_ in MO30_, f"motion.md: {p_[:46]}")
+check(_re30.findall(r"^\| (N\d) \|", MO30_, _re30.M) == [f"N{i}" for i in range(1, 9)], "motion.md: rules N1 to N8, each with its source")
+for n_, t_ in (("generation.md", GE30_), ("motion.md", MO30_)):
+    check(not _re30.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_) and "github.com" not in t_ and "npx " not in t_, f"{n_}: no emphasis words, no install lines")
+MC_ = os.path.abspath(f"{C}/scripts/motioncheck.py"); MCS_ = read(MC_)
+check(MCS_ == read(f"{B}/scripts/motioncheck.py"), "motioncheck.py identical in both plugins")
+for bad_ in ("import subprocess", "import socket", "urllib", "requests", "os.system", "eval(", "exec("):
+    check(bad_ not in MCS_, f"motioncheck has no {bad_}: read-only, no network, standard library only")
+check(len(_re30.findall(r"\bopen\(", MCS_)) == 1 and 'open(path, encoding="utf-8", errors="replace")' in MCS_, "motioncheck opens files for reading only")
+with _tf30.TemporaryDirectory() as d_:
+    for sub_ in ("bad", "good", "plain", "bad/node_modules/x"): os.makedirs(os.path.join(d_, sub_))
+    open(os.path.join(d_, "bad", "a.css"), "w").write(".card { transition: all 0.3s linear; }\n.menu { transition: height 700ms ease-out, opacity .2s; }\n@keyframes slide { from { left: 0; } to { left: 100px; } }\n.t { animation: blink 0.2s linear infinite; }\n.bg { background: linear-gradient(red, blue); transition: opacity 200ms cubic-bezier(.2,0,0,1); }\n")
+    open(os.path.join(d_, "bad", "B.tsx"), "w").write('export const B = () => <div className="transition-all duration-700 ease-linear animate-pulse"><video autoPlay loop muted src="/a.mp4" /></div>;\n')
+    open(os.path.join(d_, "bad", "node_modules", "x", "n.css"), "w").write(".z { transition: width 9s; }\n")
+    open(os.path.join(d_, "good", "a.css"), "w").write(".card { transition: transform 200ms cubic-bezier(.2,0,0,1), opacity 200ms ease-out; }\n@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }\n.r { animation: rise 400ms cubic-bezier(.05,.7,.1,1) both; }\n@media (prefers-reduced-motion: reduce) { .card, .r { transition: none; animation: none; } }\n")
+    open(os.path.join(d_, "plain", "a.css"), "w").write("body { color: #111; }\n"); open(os.path.join(d_, "plain", "notes.txt"), "w").write("hi\n")
+    def mc_(*a_):
+        r_ = _sp30.run([sys.executable, "-I", MC_] + list(a_), capture_output=True, text=True); return r_.returncode, r_.stdout
+    rc_, o_ = mc_(os.path.join(d_, "bad"), "--json"); o_ = _js30.loads(o_)
+    check(rc_ == 1 and {f_["code"] for f_ in o_["found"]} == {"layout", "reduced", "all", "long", "linear", "loop", "flash", "autoplay"}, "motioncheck finds each kind in a project that breaks the rules, and exits 1")
+    check(o_["files"] == 2 and o_["fix"] == 3 and all(f_["level"] == "FIX" for f_ in o_["found"] if f_["code"] in ("layout", "reduced")) and all(f_["level"] == "LOOK" for f_ in o_["found"] if f_["code"] not in ("layout", "reduced")), "motioncheck: only layout and reduced are FIX, the rest are LOOK, and node_modules is not read")
+    check(not any("linear-gradient" in f_["text"] for f_ in o_["found"] if f_["code"] == "linear"), "motioncheck: a gradient is not a constant speed")
+    rc_, t_ = mc_(os.path.join(d_, "good")); check(rc_ == 0 and "0 FIX, 0 LOOK" in t_ and "the screen is still watched" in t_, "motioncheck passes sound motion and still says the screen is watched")
+    rc_, t_ = mc_(os.path.join(d_, "plain")); check(rc_ == 0 and "no motion found" in t_, "motioncheck: files with no motion say so")
+    for a_ in ([], [os.path.join(d_, "nothere")], [os.path.join(d_, "plain", "notes.txt")], [os.path.join(d_, "good"), "--fast"]):
+        rc_, t_ = mc_(*a_); check(rc_ == 2 and "not run" in t_, "motioncheck that cannot run says so and exits 2, never 0")
+DS30_ = read(f"{C}/references/design-standard.md")
+for p_ in ("## Motion against its sources, and pictures made by a model (added 30 Dec 2026)", "rules N1 to N8", "carries a way to pause, stop or hide it", "blur is treated as motion", "what a generated asset never stands in for"):
+    check(p_ in DS30_, f"design-standard.md: {p_[:46]}")
+check("github.com" not in DS30_[DS30_.index("## Motion against its sources"):] and "npx " not in DS30_[DS30_.index("## Motion against its sources"):], "design-standard.md: the new section has no install line")
+check("## H. Motion check (added 30 Dec 2026)" in read(f"{C}/references/verification.md") and "is not read as clean" in read(f"{B}/references/verification.md"), "verification.md: the motion check, and not run is not clean")
+check("## A development server stays on the computer (added 30 Dec 2026)" in read(f"{B}/references/security.md") and "without `--host`" in read(f"{C}/references/security.md"), "security.md: a development server stays on the computer")
+BU30_ = read(f"{C}/references/bulletins.md")
+check("| SB-007 | 30 Dec 2026 | 2.37.0 | critical |" in BU30_ and "Newest bulletin: SB-007" in BU30_, "bulletins.md: SB-007 carries this version and is the newest")
+for p_ in ("CVE-2026-140097", "GHSA-p4f5-76q4-ffq7", "6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7", "`--host` or a `server.host` setting", "the researchers' own page was not read", "both opened 30 Dec 2026"):
+    check(p_ in [l_ for l_ in BU30_.splitlines() if l_.startswith("| SB-007 |")][0], f"SB-007: {p_[:40]}")
+check("## Generation (added 30 Dec 2026)" in read(f"{C}/references/state-schema.md") and '"allowed": "ask"' in read(f"{C}/references/state-schema.md"), "state-schema.md: generation")
+for s_, ps_ in (("pf-design", ("## Mood, generated pictures and motion (`generation.md`, `motion.md`)", "up to three mood stills", "wait for the owner's yes for that job", "${CLAUDE_PLUGIN_ROOT}/references/motion.md")),
+                ("pf-brand", ("## Pictures for the kit (`generation.md`)", "a generated mark is a sketch")),
+                ("pf-promo", ("## Generated clips and sound (`generation.md`)", "rules N4 and N5"))):
+    t_ = read(f"{C}/skills/{s_}/SKILL.md")
+    for p_ in ps_: check(p_ in t_, f"{s_}: {p_[:44]}")
+    check(len(t_.split()) < 3900 and not _re30.search(r"\b(MUST|CRITICAL|IMPORTANT|ALWAYS|NEVER)\b", t_[t_.index(ps_[0]):]), f"{s_}: under the word limit, no emphasis words in the new text")
+check("## The motion checker" in read(f"{B}/README.md"), "builder README: the motion checker")
 
 print(f"\n{n_ok} PASS, {n_bad} FAIL"); sys.exit(1 if n_bad else 0)
